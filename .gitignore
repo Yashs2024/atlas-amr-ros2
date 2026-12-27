@@ -1,0 +1,23 @@
+# Atlas AMR workspace — build outputs and caches
+build/
+install/
+log/
+
+# ROS bag and database artifacts (local only; never commit)
+*.bag
+*.db.sqlite3
+.bag/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# Editor artifacts
+*.swp
+*.swo
+*~
+.DS_Store
+.ros/
