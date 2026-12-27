@@ -1,9 +1,9 @@
 TASKS.md — Atlas AMR
 
-Project status: PLANNING — no implementation or tests executed.
-Current milestone: M0 (not started).
-Next task: M0.1 environment inspection, only after the owner asks to begin.
-Authoritative design: PROJECT_CONTEXT.md; detailed commands and gates: PLAN.md.
+Project status: M0 and M1 complete. M1 checkpoint prepared for owner approval.
+Current milestone: M1 (description). M1.1 DONE. M1.2 DONE. M1.3 DONE. M1.4 DONE. M1.5 DONE. M1.G DONE.
+Next task: await owner approval before starting M2.
+Authoritative design: PROJECT_CONTEXT.md (sections 2.1, 3.1); review notes: ai_reviews/GEMINI_M1_DESIGN.md and ai_reviews/CLAUDE_M1_REVIEW.md; detailed commands and gates: PLAN.md.
 
 Task workflow
 
@@ -216,7 +216,82 @@ DONE
 2026-12-27 — created src/amr_description/package.xml and src/amr_description/CMakeLists.txt (ament_cmake skeleton, no URDF/Gazebo/nav yet). source /opt/ros/jazzy/setup.bash && colcon build --symlink-install --packages-select amr_description --parallel-workers 2 -> Finished <<< amr_description [1.12s], Summary: 1 package finished. source install/setup.bash && ros2 pkg prefix amr_description -> /home/yash_surve/amr_ws/install/amr_description. Acceptance met: ros2 pkg prefix amr_description resolves.
 
 Commit: pending (awaiting approval)
-Blocker/next action: await owner approval before creating URDF geometry (M1.2) or committing
+Blocker/next action: await owner approval before committing or starting M1.3
+
+—
+
+M1.2
+
+DONE
+
+2026-12-27 — created urdf/materials.xacro (robot-rooted xacro library; defines amr_materials macro with chassis/wheel/caster/pedestal/laser materials) and urdf/amr.urdf.xacro (robot name="atlas", massless base_link, chassis_link box 0.36x0.30x0.12 at z=0.09, left/right_wheel_link continuous axis 0 1 0 at y=±0.17 z=0.05, caster_link sphere r=0.015 at x=-0.145 z=0.015, pedestal_link cylinder r=0.03 h=0.05 at z=0.175, laser_link box at z=0.22 via pedestal offset 0.045). Applied Claude Major #1: wheel inertial rpy="0 0 0", mass=0.35, ixx=izz=0.0002545, iyy=0.0004375 (spin on link-Y); visual/collision rotated rpy=-1.570796 only. Chassis/caster/laser inertial deferred to M1.3 per owner scope. Updated CMakeLists.txt: install(DIRECTORY urdf/ DESTINATION share/${PROJECT_NAME}/urdf) with trailing slash (fixes nested urdf/urdf on prior build). Commands: source /opt/ros/jazzy/setup.bash && colcon build --symlink-install --packages-select amr_description --parallel-workers 2 -> Finished [0.22s], Summary: 1 package finished. xacro src/amr_description/urdf/amr.urdf.xacro > /tmp/atlas.urdf -> exit 0 (162 lines). check_urdf /tmp/atlas.urdf -> "Successfully Parsed XML", root base_link has 5 children (caster_link, chassis_link, left_wheel_link, pedestal_link->laser_link, right_wheel_link), exit 0. Verified expanded values: wheel inertial ixx=izz=0.0002545 iyy=0.0004375 rpy=0 0 0; wheel joints y=±0.17 z=0.05 axis 0 1 0; caster x=-0.145 z=0.015; pedestal z=0.175; laser z=0.22; ground contact z=0 for wheels/caster. Acceptance met: xacro expansion + check_urdf valid tree.
+
+Commit: pending (awaiting approval)
+Blocker/next action: await owner approval; defer chassis/caster/laser mass+inertia and automated test_urdf.py (Claude Major #3) and launch/RViz (M1.4) to M1.3/M1.4 per scope; M2 requirement: record acceleration limits + pitch testing (Claude Major #4)
+
+—
+
+M1.3
+
+DONE
+
+2026-12-27 — Verified the interrupted edits. The laser lookup already used _joints(urdf_root). Running python3 -m pytest -p no:cacheprovider -q src/amr_description/test/test_urdf.py reproduced 1 failure and 6 passes. The hierarchy check collected parent names, yielding only base_link. It now checks each child's actual parent. The chassis inertial origin now uses the box center height (0.09 m) with the approved rear bias (-0.045 m). The pedestal is part of chassis_link, and the cylindrical laser housing attaches directly to base_link.
+
+Clean Jazzy shell (env -i, Bash --noprofile --norc, source /opt/ros/jazzy/setup.bash). Initial AMENT_PREFIX_PATH=/opt/ros/jazzy. Only this workspace's install/local_setup.bash was added for manual package lookup and Xacro expansion.
+
+- colcon build --symlink-install --packages-select amr_description --parallel-workers 2 --cmake-clean-cache → 1 package finished.
+- xacro src/amr_description/urdf/amr.urdf.xacro > /tmp/atlas-m13.EosO19pK/atlas.urdf → exit 0. check_urdf /tmp/atlas-m13.EosO19pK/atlas.urdf → Successfully Parsed XML, base_link has 5 direct children.
+- colcon test --packages-select amr_description --return-code-on-test-failure --event-handlers console_direct+ → 8 pytest cases passed, 1/1 CTest passed.
+- colcon test-result --verbose → Summary: 9 tests, 0 errors, 0 failures, 0 skipped (includes the CTest wrapper).
+
+Static checks: visual and collision shapes and origins match. Both wheels have radius 0.05 m, width 0.035 m, centers (0, ±0.17, 0.05) m, separation 0.34 m, axis +Y and unrotated inertial frames. Wheel-to-chassis gap is 0.0025 m per side. Wheels and caster touch z=0, chassis clearance is 0.03 m. Physical links have positive mass and valid diagonal inertia tensors. Total mass 5.00 kg, composite CoM (-0.0389, 0, 0.0881) m in base_link. In-memory negative checks rejected a centered chassis mass, rotated wheel inertia, raised wheel collision and mismatched wheel width.
+
+Commit: pending owner approval. Existing uncommitted M1 work preserved.
+Blocker/next action: M1.3 acceptance met. M1.4 implementation complete; graphical acceptance and M1.5 approval remain pending. M2 must record acceleration limits, chassis pitch and caster contact during acceleration and braking.
+
+—
+
+M1.4
+
+DONE
+
+2026-12-27 — Created src/amr_description/launch/display.launch.py and src/amr_description/rviz/description.rviz. The launch expands amr.urdf.xacro with xacro through FindExecutable/Command and wraps the result in launch_ros.parameter_descriptions.ParameterValue with value_type=str. It launches robot_state_publisher with use_sim_time false; gui:=true selects joint_state_publisher_gui, gui:=false selects joint_state_publisher; rviz:=true/false controls the RViz2 node. The RViz config uses base_link as Fixed Frame and includes Grid, RobotModel and TF displays. Updated package.xml with joint_state_publisher and CMakeLists.txt installs launch/ and rviz/.
+
+Clean Jazzy shell (env -i, Bash --noprofile --norc, source /opt/ros/jazzy/setup.bash): colcon build --symlink-install --packages-select amr_description --parallel-workers 2 --cmake-clean-cache → 1 package finished. ros2 pkg prefix amr_description → /home/yash_surve/amr_ws/install/amr_description. colcon test ... → all 8 URDF pytest cases passed; colcon test-result --verbose → 9 tests, 0 errors, 0 failures, 0 skipped.
+
+Headless runtime verification: gui:=false rviz:=false produced /joint_state_publisher and /robot_state_publisher; gui:=true rviz:=false produced /joint_state_publisher_gui and /robot_state_publisher. use_sim_time was false for the robot_state_publisher and both joint publisher branches; the robot_description parameter contained 5677 characters. An offscreen rviz:=true attempt could not initialize RViz and rviz2 exited with code -6 in the current headless environment, so no graphical acceptance claim is made.
+
+2026-12-27 — Corrected description.rviz so Transformation.Current uses rviz_default_plugins/TF. Removed the camera fields from the transformer and retained Orbit under Views.Current. In a clean Jazzy shell, colcon build --symlink-install --packages-select amr_description --parallel-workers 2 finished one package. After sourcing install/setup.bash, the installed YAML matched the source and retained base_link as the fixed frame. Jazzy's plugin manifest confirmed TF as a FrameTransformer and Orbit as a ViewController. colcon test --packages-select amr_description --return-code-on-test-failure passed. colcon test-result --verbose reported 9 tests, 0 errors, 0 failures, 0 skipped.
+
+Interactive GUI verification is complete: the Atlas model, sliders, base_link fixed frame, Grid, RobotModel and TF displays were verified. The stale duplicate robot_state_publisher process issue and the RViz transformer configuration issue were resolved. The launch now produces exactly one robot_state_publisher in either gui branch, and rviz:=false does not start an RViz node.
+
+Graphical acceptance command:
+source /opt/ros/jazzy/setup.bash
+source /home/yash_surve/amr_ws/install/setup.bash
+ros2 launch amr_description display.launch.py gui:=true rviz:=true
+
+Commit: pending owner approval.
+Blocker/next action: M1.4 graphical acceptance complete. M1.5 verification and M1.G checkpoint follow below.
+
+—
+
+M1.5
+
+DONE
+
+2026-12-27 — Final isolated gui:=false rviz:=false launch showed exactly one /robot_state_publisher and one /joint_state_publisher, with no /rviz2 node. /joint_states published. tf2_echo confirmed base_link -> laser_link at translation z=0.220 m and base_link -> left_wheel_link at y=+0.170 m, z=0.050 m. The GUI joint-state and TF verification also passed. view_frames generated docs/images/frames_2026-12-27_20.55.43.pdf and docs/images/frames_2026-12-27_20.55.43.gv. The TF graph contains base_link as root and chassis_link, left_wheel_link, right_wheel_link, caster_link and laser_link as direct children. Moving wheel transforms were reported at approximately 10.267 Hz; fixed transforms were reported by robot_state_publisher.
+
+Acceptance met: no duplicate robot_state_publisher, no duplicate TF authority, no unexpected RViz node in headless launch, joint states publish, and the TF tree is complete and rooted at base_link.
+
+—
+
+M1.G
+
+DONE
+
+2026-12-27 — M1 acceptance was finalized using owner-verified GUI model/sliders/TF evidence, isolated joint-state and TF evidence, the automated URDF suite, and a fresh TF graph artifact. No robot geometry was changed during M1 finalization. Existing URDF geometry remains unchanged and the launch/RViz configuration is corrected. Final clean build passed one package; all 8 pytest cases passed and colcon test-result reported 9 tests, 0 errors, 0 failures, 0 skipped.
+
+Blocker/next action: prepare the M1 Git checkpoint for owner approval. Do not start M2.
 
 Issue template
 

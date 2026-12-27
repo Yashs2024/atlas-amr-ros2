@@ -4,7 +4,7 @@ Autonomous indoor warehouse inspection and waypoint patrol robot simulation, bui
 
 ## Status
 
-Planning and M0 baseline only. No robot code, packages, worlds or launch files have been implemented yet.
+M0 and M1 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model, display launch and RViz2 configuration.
 
 ## Platform
 
@@ -39,8 +39,8 @@ Recorded in `PROJECT_CONTEXT.md` section 2.1:
 
 ## Milestones
 
-- M0 — Environment and new workspace baseline (in progress)
-- M1 — Minimal robot description
+- M0 — Environment and new workspace baseline (complete)
+- M1 — Minimal robot description (complete)
 - M2 — Simulated drive, physics, differential drive, odometry
 - M3 — LiDAR and repeatable warehouse world
 - M4 — SLAM Toolbox mapping and saved map
@@ -62,6 +62,44 @@ source install/setup.bash
 ```
 
 Do not source another ROS workspace or modify `.bashrc`. This repository is simulation-only unless explicitly authorized.
+
+## M1 display verification
+
+Build and source the description package:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd ~/amr_ws
+colcon build --symlink-install --packages-select amr_description --parallel-workers 2
+source install/setup.bash
+```
+
+Interactive RViz launch:
+
+```bash
+ros2 launch amr_description display.launch.py gui:=true rviz:=true
+```
+
+Headless launch branch checks:
+
+```bash
+ros2 launch amr_description display.launch.py gui:=false rviz:=false
+ros2 launch amr_description display.launch.py gui:=true rviz:=false
+```
+
+M1 verifies the `base_link` fixed frame, `/joint_states`, the wheel and laser TF transforms and the complete robot description.
+
+Useful TF and validation commands:
+
+```bash
+ros2 topic echo /joint_states --once
+ros2 run tf2_ros tf2_echo base_link left_wheel_link
+ros2 run tf2_ros tf2_echo base_link laser_link
+ros2 run tf2_tools view_frames
+colcon test --packages-select amr_description --return-code-on-test-failure
+```
+
+The TF graph artifact is stored in `docs/images/frames_2026-12-27_20.55.43.pdf` and `docs/images/frames_2026-12-27_20.55.43.gv`.
 
 ## License
 
