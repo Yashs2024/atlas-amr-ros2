@@ -1,8 +1,8 @@
 TASKS.md — Atlas AMR
 
-Project status: M0, M1 (`145c5ff`), M2/M2.G (`4e83d51`) and M3/M3.G complete.
-Current milestone: M3 (perception and world). M3.1 DONE. M3.2 DONE. M3.3 DONE. M3.4 DONE. M3.G DONE.
-Next task: M4 (SLAM) awaits explicit owner approval.
+Project status: M0, M1 (`145c5ff`), M2/M2.G (`4e83d51`) and M3/M3.G (`b1b18cb`) complete; M4/M4.G complete.
+Current milestone: M4 (SLAM). M4.1 DONE. M4.2 DONE. M4.3 DONE. M4.4 DONE. M4.G DONE.
+Next task: M5 (AMCL localization) — awaits owner approval.
 Authoritative design: PROJECT_CONTEXT.md (sections 2.1, 3.1); review notes: ai_reviews/GEMINI_M1_DESIGN.md, ai_reviews/CLAUDE_M1_REVIEW.md, ai_reviews/CLAUDE_M2_REVIEW.md and ai_reviews/HYDROGEN_M2_INVESTIGATION.md; detailed commands and gates: PLAN.md.
 
 Task workflow
@@ -586,7 +586,61 @@ M3.G — DONE (2026-12-28)
 - Documented limitations: Per-message TF publisher-GID attribution was unavailable in the installed Jazzy `rclpy` diagnostic API, so TF ownership is supported by the live publisher graph (`ros_gz_bridge` + `robot_state_publisher`), observed parent frames, and launch/bridge config rather than per-message GID tags. `scan_time` and `time_increment` are `0.0` in bridged `/scan` messages, so scan rate was computed from timestamps.
 - Checkpoint commit authorized: `feat(perception): integrate lidar and warehouse simulation`. Do not push remotely or start M4 without explicit approval.
 
-Issue template
+—
+
+M4.1
+
+DONE (2026-12-28, uncommitted).
+
+- Reviewed `ai_reviews/GEMINI_M4_DESIGN.md` against installed Jazzy `slam_toolbox` (`/opt/ros/jazzy/share/slam_toolbox/config/mapper_params_online_async.yaml` and `launch/online_async_launch.py`). All proposed parameter keys match installed Jazzy defaults; root key `slam_toolbox:` matches the lifecycle node name.
+- Created `src/amr_navigation` (`ament_cmake`, `Apache-2.0`): `package.xml` (`slam_toolbox`, `nav2_map_server`, `rviz2`, `launch`, `launch_ros`, `ament_index_python`, lint test deps), `CMakeLists.txt` (installs `config/`, `launch/`, `maps/`, `rviz/`), `config/slam.yaml` (`odom`/`map`/`base_link`, `/scan`, `resolution: 0.05`, `min/max_laser_range: 0.12/8.0`, `minimum_travel_distance: 0.20`, `minimum_travel_heading: 0.25`, `map_update_interval: 2.0`, `transform_timeout: 0.5`, `loop_match_minimum_chain_size: 8`), `launch/mapping.launch.py` (includes `online_async_launch.py` with `autostart=true`, `use_lifecycle_manager=false`, `use_sim_time=true`; no Gazebo/bridge/RSP/AMCL/map_server/RViz), `maps/.gitkeep`, and `rviz/.gitkeep`.
+- Clean Jazzy build & tests: `colcon build --symlink-install --packages-select amr_navigation --parallel-workers 2 --cmake-clean-cache` finished in `2.40 s`; `ros2 pkg prefix amr_navigation` resolved to `/home/yash_surve/amr_ws/install/amr_navigation`; `colcon test --packages-select amr_navigation --parallel-workers 2 --return-code-on-test-failure` passed (`28` total results, `0` errors, `0` failures, `0` skipped).
+- Standalone SLAM smoke test (`docs/diagnostics/diag_m41_slam_smoke.py`, `docs/results/m41_slam_smoke.json`, `ROS_DOMAIN_ID=141`): launched `simulation.launch.py world:=warehouse gui:=false rviz:=false` + `mapping.launch.py`. Verified `/slam_toolbox` lifecycle `active [3]`, no duplicate Gazebo or `robot_state_publisher`, matching `/scan` QoS (`ros_gz_bridge` `BEST_EFFORT`/`VOLATILE` ↔ `slam_toolbox` `BEST_EFFORT`/`VOLATILE`), sole `/map` publisher (`slam_toolbox`, `RELIABLE`/`TRANSIENT_LOCAL`), `OccupancyGrid` `frame_id=map`, `resolution=0.05`, `161×106` cells (`1514` known, `80` occupied, `1434` free), `map -> odom` TF resolved cleanly (`[0,0,0]` / `[0,0,0,1]`), and clean `SIGINT` shutdown (`mapping` `0.616 s`, `simulation` `0.368 s`, `rc=0`, `0` survivors).
+- No `rviz/mapping.rviz`, production saved map, AMCL, Nav2, or commit created.
+
+—
+
+M4.2
+
+DONE (2026-12-28, uncommitted).
+
+- Created `src/amr_navigation/rviz/mapping.rviz`: Fixed Frame `map`; `Grid`; `Map` (`/map`, Reliability `Reliable`, Durability `Transient Local`); `LaserScan` (`/scan`, Best Effort/Volatile, size 0.03 m); `RobotModel` (`/robot_description`, Reliable/Transient Local); `TF` (names + axes); optional `Odometry` (`/odom`, Reliable) disabled by default to avoid accumulated arrows.
+- Clean Jazzy build & tests: `colcon build --symlink-install --packages-select amr_navigation --parallel-workers 2 --cmake-clean-cache` finished in `5.45 s`; `ros2 pkg prefix amr_navigation` resolved; `colcon test --packages-select amr_navigation --parallel-workers 2 --return-code-on-test-failure` passed (`28` total results, `0` errors, `0` failures, `0` skipped); `rviz/mapping.rviz` installed under `share/amr_navigation/rviz`.
+- Integrated workflow verified: Terminal T1 `simulation.launch.py world:=warehouse gui:=false rviz:=false` (sole Gazebo, bridge, RSP, `use_sim_time:=true`); Terminal T2 `mapping.launch.py` (`slam_toolbox` `active [3]`, `autostart=true`, `use_lifecycle_manager=false`, no second lifecycle manager); Terminal T3 `rviz2 -d <install>/share/amr_navigation/rviz/mapping.rviz --ros-args -p use_sim_time:=true`. Exactly one `/map` publisher (`slam_toolbox`, `RELIABLE`/`TRANSIENT_LOCAL`), matching `/scan` QoS between `ros_gz_bridge` and `slam_toolbox`, full `map -> odom -> base_link -> laser_link` TF chain, clean `SIGINT` shutdown (`mapping` `0.616 s`, `simulation` `0.368 s`, `rc=0`, `0` survivors).
+- Standalone SLAM capability retained via `mapping.launch.py` (no Gazebo/bridge/RSP/AMCL/map_server/RViz). No production saved map, AMCL, Nav2, full warehouse exploration, or commit created.
+
+—
+
+M4.3
+
+DONE (2026-12-28, owner-completed manual warehouse exploration).
+
+- Owner manually drove Atlas around the warehouse perimeter and shelf corridors, revisiting the start region, then saved the map with `nav2_map_server map_saver_cli`:
+  `source /opt/ros/jazzy/setup.bash && source install/setup.bash && ros2 run nav2_map_server map_saver_cli -f ~/amr_ws/src/amr_navigation/maps/warehouse --ros-args -p use_sim_time:=true`
+- Artifacts created: `src/amr_navigation/maps/warehouse.pgm` (20351 bytes) and `src/amr_navigation/maps/warehouse.yaml` (131 bytes).
+
+M4.4
+
+DONE (2026-12-28).
+
+- `warehouse.yaml`: `image: warehouse.pgm` (relative path OK), `mode: trinary`, `resolution: 0.050`, `origin: [-4.136, -3.101, 0]`, `negate: 0`, `occupied_thresh: 0.65`, `free_thresh: 0.196`. Origin/bounds agree with `warehouse.sdf` (walls at ±4.1/±3.1; interior x∈[-4.0,+4.0], y∈[-3.0,+3.0]).
+- `warehouse.pgm`: 164 × 124 pixels at 0.05 m → 8.2 × 6.2 m physical extent. Cell distribution: free 16,727 (≥250), occupied 1,512 (==0), unknown 2,097 (==205).
+- Corridor continuity: flood fill from spawn-center pixel (row 62, col 83) reached 16,708 of 16,727 free cells (99.89%); 19 unreachable free cells are isolated pockets near obstacles/map edge — navigable corridors are connected.
+- No inaccessible obstacle interior misclassified as free; unknown cells remain unexplored, not painted as free.
+- Map installed by `amr_navigation` CMake (`install(DIRECTORY maps/ ...)`), verified present under `share/amr_navigation/maps/`.
+- Isolated `map_server` validation: loaded `warehouse.yaml`, activated lifecycle, published `/map` OccupancyGrid with `frame_id=map`, `resolution=0.05`, `width=164`, `height=124`, `origin [-4.136, -3.101, 0]`, orientation identity. Clean shutdown after test; AMCL and full Nav2 stack not run.
+- No map geometry modified/painted; original mapping evidence preserved.
+
+—
+
+M4.G
+
+DONE (2026-12-28, owner-approved commit authorized).
+
+- Gate review: TF chain `map -> odom -> base_link -> laser_link` verified during M4.2 integration; map screenshot provided by owner; recorded mapping route from owner-completed manual warehouse exploration preserved as mapping evidence (not committed).
+- All M4 tasks DONE: M4.1 scaffold, M4.2 RViz config + standalone SLAM integration, M4.3 owner-completed map save, M4.4 map validation (geometry, connectivity, installation, map-server loading, regression tests).
+- Clean Jazzy two-worker build passed `amr_navigation`; `colcon test` passed 28 tests, 0 errors/failures/skips.
+- Commit: `feat(mapping): integrate SLAM Toolbox and save warehouse map`. Do not push remotely. M5 (AMCL localization) not started.
 
 Task ID:
 

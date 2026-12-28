@@ -4,7 +4,7 @@ Autonomous indoor warehouse inspection and waypoint patrol robot simulation, bui
 
 ## Status
 
-M0, M1, M2 and M3 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model (including the optional Gazebo `gpu_lidar`), and `amr_simulation` provides the integrated Gazebo Harmonic warehouse world, ROS–Gazebo bridge and RViz2 verification.
+M0, M1, M2, M3 and M4 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model (including the optional Gazebo `gpu_lidar`), and `amr_simulation` provides the integrated Gazebo Harmonic warehouse world, ROS–Gazebo bridge and RViz2 verification.
 
 ## Platform
 
@@ -43,7 +43,7 @@ Recorded in `PROJECT_CONTEXT.md` section 2.1:
 - M1 — Minimal robot description (complete)
 - M2 — Simulated drive, physics, differential drive, odometry (complete)
 - M3 — LiDAR and repeatable warehouse world (complete)
-- M4 — SLAM Toolbox mapping and saved map
+- M4 — SLAM Toolbox mapping and saved map (complete)
 - M5 — Offline map loading and AMCL localization
 - M6 — Nav2 single-goal navigation and costmaps
 - M7 — Original C++ velocity guard
@@ -157,12 +157,27 @@ Added an optional planar `gpu_lidar` (`atlas_lidar`) on `laser_link` (`gazebo:=t
 - Per-message TF publisher-GID attribution was unavailable in the installed Jazzy `rclpy` diagnostic API; ownership is supported by the live publisher graph (`ros_gz_bridge` + `robot_state_publisher`), observed parent frames, and config.
 - `scan_time` and `time_increment` are `0.0` in bridged `/scan` messages.
 
+## M4 mapping results
+
+Map saved with `nav2_map_server map_saver_cli` (owner-completed manual warehouse exploration):
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/amr_ws/install/setup.bash
+ros2 run nav2_map_server map_saver_cli -f ~/amr_ws/src/amr_navigation/maps/warehouse --ros-args -p use_sim_time:=true
+```
+
+- Artifacts: `src/amr_navigation/maps/warehouse.pgm` and `src/amr_navigation/maps/warehouse.yaml` (installed by `amr_navigation` CMake into `share/amr_navigation/maps/`).
+- `warehouse.yaml`: `image: warehouse.pgm` (relative), `mode: trinary`, `resolution: 0.050`, `origin: [-4.136, -3.101, 0]`, `negate: 0`, `occupied_thresh: 0.65`, `free_thresh: 0.196`.
+- `warehouse.pgm`: 164 × 124 px at 0.05 m → 8.2 × 6.2 m extent. Cells: free 16,727, occupied 1,512, unknown 2,097.
+- Corridor continuity: flood fill from spawn center reached 16,708/16,727 free cells (99.89%); corridors connected.
+- Validated with isolated `map_server` (lifecycle configure + activate): published `/map` OccupancyGrid `frame_id=map`, `resolution=0.05`, `width=164`, `height=124`, `origin [-4.136, -3.101, 0]`, identity orientation. AMCL/full Nav2 not run. No map geometry modified.
+
 Recommended daily launch (headless Gazebo + RViz):
 
 ```bash
 ros2 launch amr_simulation simulation.launch.py world:=warehouse gui:=false rviz:=true
 # M2 regression world: world:=empty_warehouse
-```
 
 ## License
 

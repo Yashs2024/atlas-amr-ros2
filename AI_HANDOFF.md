@@ -1,6 +1,6 @@
 # Atlas AMR — AI Handoff
 
-Current task: M3 and M3.G complete and owner-approved (2026-12-28); M4 awaits explicit approval.
+Current task: M4/SLAM complete (2026-12-28, committed); M5 (AMCL localization) awaits approval.
 
 Completed:
 - ROS 2 Jazzy environment verified.
@@ -288,8 +288,14 @@ M3.G closure (2026-12-28):
 - Documented limitations: per-message TF publisher-GID attribution was unavailable in the installed Jazzy `rclpy` diagnostic API (ownership supported by live graph, parent frames, and config); `scan_time`/`time_increment` are `0.0` on bridged `/scan`.
 - Owner authorized checkpoint commit: `feat(perception): integrate lidar and warehouse simulation`.
 
+M4.1 amr_navigation & SLAM Toolbox setup (2026-12-28, uncommitted):
+- Verified all `ai_reviews/GEMINI_M4_DESIGN.md` keys against installed Jazzy `slam_toolbox` (`mapper_params_online_async.yaml` and `online_async_launch.py`).
+- Created `src/amr_navigation` (`package.xml`, `CMakeLists.txt`, `config/slam.yaml`, `launch/mapping.launch.py`, `maps/.gitkeep`, `rviz/.gitkeep`). Standalone launch starts only `slam_toolbox` lifecycle node (`autostart=true`, `use_sim_time=true`, `odom`/`map`/`base_link`, `/scan`, `0.05 m/cell`).
+- Clean Jazzy two-worker build and `colcon test` passed (`28` total results, `0` failures).
+- Smoke test (`docs/diagnostics/diag_m41_slam_smoke.py`, `docs/results/m41_slam_smoke.json`): `/slam_toolbox` `active [3]`, `/scan` QoS matched (`BEST_EFFORT`/`VOLATILE`), sole `/map` publisher (`RELIABLE`/`TRANSIENT_LOCAL`, `161×106` cells, `0.05 m`, `1514` known), `map -> odom` TF resolved, zero duplicate sim/RSP nodes, clean `SIGINT` shutdown (`0.616 s`/`0.368 s`, `0` survivors).
+
 Next action:
-Create M3 checkpoint commit without pushing. M4 (SLAM) awaits explicit owner approval.
+Owner review of M4.1 before M4.2 (`rviz/mapping.rviz` and dynamic map-update verification). No map saved, no AMCL/Nav2, no commit.
 
 M3.2 LaserScan ROS-Gazebo bridge (2026-12-28, uncommitted):
 - Appended `/scan` ↔ `/model/atlas/scan` `GZ_TO_ROS` entry to `src/amr_simulation/config/bridge.yaml`: `sensor_msgs/msg/LaserScan` / `gz.msgs.LaserScan`, `qos_profile: SENSOR_DATA` (best-effort/volatile sensor QoS). Preserved existing clock/cmd_vel/odom/tf/joint_states directions and publisher ownership.
@@ -320,3 +326,24 @@ M3.4 validation (2026-12-28)
 - Full measurements and caveats are in TASKS.md and docs/results/m34_*.
   RViz screenshot is docs/images/m34_scan_overlay.png.
 - M3.4 and M3.G marked DONE (see closure note above).
+
+M4.2 — Standalone mapping + RViz config complete (2026-12-28, uncommitted):
+- Created `src/amr_navigation/rviz/mapping.rviz`: Fixed Frame `map`; `Grid`; `Map` (`/map`, Reliable/Transient Local); `LaserScan` (`/scan`, Best Effort/Volatile, 0.03 m); `RobotModel` (`/robot_description`, Reliable/Transient Local); `TF`; optional `Odometry` (`/odom`, Reliable) disabled by default.
+- Reused existing `launch/mapping.launch.py` (`online_async_launch.py`, `autostart=true`, `use_lifecycle_manager=false`, `use_sim_time=true`, `/scan`, `odom`/`map`/`base_link`, resolution 0.05) and `config/slam.yaml`; no changes to either.
+- Clean Jazzy build (`amr_navigation`) and `colcon test`: 28 results, 0 errors/failures/skips.
+- Verified integrated workflow: T1 `simulation.launch.py world:=warehouse gui:=false rviz:=false` (sole Gazebo/bridge/RSP, sim time); T2 `mapping.launch.py` (`/slam_toolbox` lifecycle `active [3]`, single SLAM instance, no second lifecycle manager); T3 `rviz2 -d .../mapping.rviz --ros-args -p use_sim_time:=true`. Sole `/map` publisher (`slam_toolbox`, RELIABLE/TRANSIENT_LOCAL), `/scan` QoS matched between bridge and SLAM Toolbox, full `map -> odom -> base_link -> laser_link` TF chain resolved, clean `SIGINT` shutdown (`mapping` 0.616 s, `simulation` 0.368 s, rc=0, 0 survivors).
+- Standalone SLAM capability retained (no Gazebo/bridge/RSP/AMCL/map_server/RViz in `mapping.launch.py`). No production saved map, full warehouse exploration, AMCL, Nav2, or commit created.
+
+Next action:
+Owner review of M4 evidence (map saved, validated, loadable via map_server) before M4.G commit. No commit created. M5 (AMCL localization) not started.
+
+M4.3 — Owner-completed manual warehouse exploration and map save (2026-12-28, uncommitted):
+- Owner teleoperated Atlas around perimeter and shelf corridors, revisiting start region.
+- Map saved: `source /opt/ros/jazzy/setup.bash && source install/setup.bash && ros2 run nav2_map_server map_saver_cli -f ~/amr_ws/src/amr_navigation/maps/warehouse --ros-args -p use_sim_time:=true`
+- Artifacts: `src/amr_navigation/maps/warehouse.pgm` (20351 bytes) and `warehouse.yaml` (131 bytes), saved directly under `src/amr_navigation/maps/`.
+
+M4.4 — Map validation (2026-12-28, uncommitted):
+- `warehouse.yaml`: relative `image: warehouse.pgm`, `mode: trinary`, `resolution: 0.050`, `origin: [-4.136, -3.101, 0]`, `negate: 0`, `occupied_thresh: 0.65`, `free_thresh: 0.196`. Bounds agree with `warehouse.sdf` walls (±4.1/±3.1).
+- `warehouse.pgm`: 164 × 124 px at 0.05 m → 8.2 × 6.2 m extent. Cells: free 16,727, occupied 1,512, unknown 2,097.
+- Corridor continuity: flood fill from spawn center reached 16,708/16,727 free cells (99.89%); connected corridors, no obstacle interior misclassified as free.
+- Isolated `map_server` validation: lifecycle configure + activate, published `/map` OccupancyGrid `frame_id=map`, `resolution=0.05`, `width=164`, `height=124`, `origin [-4.136, -3.101, 0]`, identity orientation. Clean shutdown; AMCL/full Nav2 not run. No map geometry modified/painted; original mapping evidence preserved.
