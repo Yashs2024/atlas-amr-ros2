@@ -5,8 +5,9 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def launch_gazebo(context):
+    world_name = LaunchConfiguration('world').perform(context)
     world_file = PathJoinSubstitution([
-        FindPackageShare(package='amr_simulation'), 'worlds', 'empty_warehouse.sdf'
+        FindPackageShare(package='amr_simulation'), 'worlds', f'{world_name}.sdf'
     ])
     args = ['gz', 'sim', '-r']
     if LaunchConfiguration('gui').perform(context) == 'false':
@@ -29,6 +30,12 @@ def generate_launch_description():
             default_value='true',
             choices=['true', 'false'],
             description='Launch the Gazebo GUI',
+        ),
+        DeclareLaunchArgument(
+            'world',
+            default_value='warehouse',
+            choices=['warehouse', 'empty_warehouse'],
+            description='Gazebo world name (matches worlds/<world>.sdf)',
         ),
         OpaqueFunction(function=launch_gazebo),
     ])

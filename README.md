@@ -4,7 +4,7 @@ Autonomous indoor warehouse inspection and waypoint patrol robot simulation, bui
 
 ## Status
 
-M0, M1 and M2 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model, and `amr_simulation` provides the integrated Gazebo Harmonic, bridge and RViz verification.
+M0, M1, M2 and M3 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model (including the optional Gazebo `gpu_lidar`), and `amr_simulation` provides the integrated Gazebo Harmonic warehouse world, ROS–Gazebo bridge and RViz2 verification.
 
 ## Platform
 
@@ -41,8 +41,8 @@ Recorded in `PROJECT_CONTEXT.md` section 2.1:
 
 - M0 — Environment and new workspace baseline (complete)
 - M1 — Minimal robot description (complete)
-- M2 — Simulated drive, physics, differential drive, odometry
-- M3 — LiDAR and repeatable warehouse world
+- M2 — Simulated drive, physics, differential drive, odometry (complete)
+- M3 — LiDAR and repeatable warehouse world (complete)
 - M4 — SLAM Toolbox mapping and saved map
 - M5 — Offline map loading and AMCL localization
 - M6 — Nav2 single-goal navigation and costmaps
@@ -138,7 +138,30 @@ awaits explicit approval.
 Run the installed simulation after sourcing Jazzy and this workspace.
 
 ```bash
-ros2 launch amr_simulation simulation.launch.py gui:=true rviz:=true
+ros2 launch amr_simulation simulation.launch.py world:=warehouse gui:=true rviz:=true
+```
+
+## M3 perception and warehouse results
+
+Added an optional planar `gpu_lidar` (`atlas_lidar`) on `laser_link` (`gazebo:=true` only: `360` samples, `±3.141593 rad`, `10 Hz`, `0.12–8.0 m`, `0.01 m` resolution, Gaussian noise `stddev=0.01 m`, `gz_frame_id=laser_link`), bridged `/model/atlas/scan` → `/scan` with `SENSOR_DATA` QoS (`BEST_EFFORT`/`VOLATILE`), and created the `8 × 6 m` static primitive `warehouse.sdf` (`9` models, `Sensors`/`ogre2`, shadows disabled). Minimum aisle width is `1.20 m` (north cross-aisle; central aisle `2.10 m`, outer corridors `1.35 m`, west pilaster gap `1.30 m`, east end `1.60 m`), and spawn `(0, 0, 0)` clears the nearest obstacle by `1.05 m`.
+
+**Measured automated results (2026-12-28):**
+- Clean Jazzy two-worker build and `colcon test` passed (`20` tests, `0` errors, `0` failures, `0` skipped).
+- All `937` `/scan` messages across sustained/smoke runs had `360` ranges, `laser_link` frame, `10.000 Hz` simulation rate, strictly increasing timestamps, and `0` NaNs.
+- Stationary cardinal means matched analytical `4.00 / 4.00 / 3.00 / 1.05 m` targets within `±0.05 m` (`4.0017 / 3.9978 / 3.0017 / 1.0439 m` GUI-off; `3.9980 / 4.0007 / 2.9997 / 1.0485 m` GUI-on). A `1.00830 m` forward move updated East/West/North to `2.9910 / 5.0099 / 1.0476 m`.
+- Over 60 wall seconds with RViz active: `warehouse` GUI-off achieved `7.503 Hz` wall / `RTF 0.7503` / `806672 KiB` peak summed RSS / `0.416 s` `SIGINT` shutdown; GUI-on achieved `4.987 Hz` wall / `RTF 0.4987` / `1399500 KiB` peak summed RSS / `0.869 s` shutdown (zero survivors).
+- Artifacts: [m34_scan_overlay.png](docs/images/m34_scan_overlay.png), [m34_scan_measurements.csv](docs/results/m34_scan_measurements.csv), [m34_validation_summary.json](docs/results/m34_validation_summary.json), [m33_warehouse_smoke.csv](docs/results/m33_warehouse_smoke.csv), and [m31_native_lidar_smoke.csv](docs/results/m31_native_lidar_smoke.csv).
+
+**Owner-reported verification & known limitations:**
+- The owner manually completed and confirmed the warehouse corridor loop and accepted the GUI performance (`RTF 0.4987`).
+- Per-message TF publisher-GID attribution was unavailable in the installed Jazzy `rclpy` diagnostic API; ownership is supported by the live publisher graph (`ros_gz_bridge` + `robot_state_publisher`), observed parent frames, and config.
+- `scan_time` and `time_increment` are `0.0` in bridged `/scan` messages.
+
+Recommended daily launch (headless Gazebo + RViz):
+
+```bash
+ros2 launch amr_simulation simulation.launch.py world:=warehouse gui:=false rviz:=true
+# M2 regression world: world:=empty_warehouse
 ```
 
 ## License

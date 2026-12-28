@@ -1,5 +1,10 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription
+from launch.actions import (
+    DeclareLaunchArgument,
+    ExecuteProcess,
+    IncludeLaunchDescription,
+    OpaqueFunction,
+)
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import (
@@ -11,6 +16,34 @@ from launch.substitutions import (
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
+
+
+def make_spawn_action(context):
+    world_name = LaunchConfiguration('world').perform(context)
+    return [ExecuteProcess(
+        cmd=[
+            'bash',
+            '-lc',
+            (
+                'attempt=0; '
+                f'until gz topic -e -t /world/{world_name}/clock -n 1 '
+                '>/dev/null 2>&1; do '
+                'attempt=$((attempt + 1)); '
+                'if [ "$attempt" -ge 100 ]; then '
+                'echo "Timed out waiting for Gazebo world clock"; exit 1; '
+                'fi; '
+                'sleep 0.1; '
+                'done; '
+                'exec ros2 run ros_gz_sim create '
+                f'-world {world_name} '
+                '-topic /robot_description '
+                '-name atlas '
+                '-allow_renaming false '
+                '-x 0 -y 0 -z 0'
+            ),
+        ],
+        output='screen',
+    )]
 
 
 def generate_launch_description():
@@ -32,6 +65,7 @@ def generate_launch_description():
 
     gui = LaunchConfiguration('gui')
     rviz = LaunchConfiguration('rviz')
+    world = LaunchConfiguration('world')
 
     robot_description = ParameterValue(
         Command([
@@ -47,6 +81,7 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(world_launch),
         launch_arguments={
             'gui': gui,
+            'world': world,
         }.items(),
     )
 
@@ -85,31 +120,6 @@ def generate_launch_description():
         output='screen',
     )
 
-    spawn_atlas = ExecuteProcess(
-        cmd=[
-            'bash',
-            '-lc',
-            (
-                'attempt=0; '
-                'until gz topic -e -t /world/empty_warehouse/clock -n 1 '
-                '>/dev/null 2>&1; do '
-                'attempt=$((attempt + 1)); '
-                'if [ "$attempt" -ge 100 ]; then '
-                'echo "Timed out waiting for Gazebo world clock"; exit 1; '
-                'fi; '
-                'sleep 0.1; '
-                'done; '
-                'exec ros2 run ros_gz_sim create '
-                '-world empty_warehouse '
-                '-topic /robot_description '
-                '-name atlas '
-                '-allow_renaming false '
-                '-x 0 -y 0 -z 0'
-            ),
-        ],
-        output='screen',
-    )
-
     return LaunchDescription([
         DeclareLaunchArgument(
             'gui',
@@ -123,9 +133,15 @@ def generate_launch_description():
             choices=['true', 'false'],
             description='Launch RViz2',
         ),
+        DeclareLaunchArgument(
+            'world',
+            default_value='warehouse',
+            choices=['warehouse', 'empty_warehouse'],
+            description='Gazebo world name (matches worlds/<world>.sdf)',
+        ),
         gazebo,
         bridge,
         robot_state_publisher,
-        spawn_atlas,
+        OpaqueFunction(function=make_spawn_action),
         rviz,
     ])

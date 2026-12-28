@@ -1,0 +1,286 @@
+[
+  {
+    "mode": "warehouse_server",
+    "initial_cardinals": {
+      "east": 4.0017307043075565,
+      "west": 3.9977815747261047,
+      "north": 3.001712274551392,
+      "south": 1.043872457742691
+    },
+    "first_fields": {
+      "mode": "warehouse_server",
+      "phase": "stationary",
+      "wall_s": 34420.530973728,
+      "stamp_s": 2.6,
+      "frame": "laser_link",
+      "count": 360,
+      "angle_min": -3.1415929794311523,
+      "angle_max": 3.1415929794311523,
+      "angle_increment": 0.017501911148428917,
+      "range_min": 0.11999999731779099,
+      "range_max": 8.0,
+      "scan_time": 0.0,
+      "time_increment": 0.0,
+      "intensities": 360,
+      "nans": 0,
+      "neg_inf": 0,
+      "pos_inf": 0,
+      "east": 3.9927098751068115,
+      "west": 3.991042137145996,
+      "north": 3.0106310844421387,
+      "south": 1.0381265878677368
+    },
+    "sustained_wall_s": 60.02819081099733,
+    "rate_sim_hz": 10.0,
+    "rate_wall_hz": 7.503150742987446,
+    "rtf_stamps": 0.7503150742987447,
+    "rss_sum_peak_kib": 806672,
+    "system_min_available_kib": 3952104,
+    "scan_publishers": [
+      "ros_gz_bridge"
+    ],
+    "scan_subscribers": [
+      [
+        "rviz2",
+        "2"
+      ],
+      [
+        "m34_validation",
+        "2"
+      ]
+    ],
+    "nodes": [
+      "ros_gz_bridge",
+      "robot_state_publisher",
+      "rviz2",
+      "transform_listener_impl_57a4b4961e60",
+      "m34_validation"
+    ],
+    "tf_publishers": [
+      "ros_gz_bridge",
+      "robot_state_publisher"
+    ],
+    "laser_tf": "geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.22), rotation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=0.0, w=1.0))",
+    "movement_m": 1.008299999997376,
+    "moving_cardinals": {
+      "east": 2.990945518016815,
+      "west": 5.009869861602783,
+      "north": 1.0475785791873933,
+      "south": 1.0510772049427033
+    },
+    "stop_v": 0.0,
+    "scans": 558,
+    "nans": 0,
+    "status": "PASS",
+    "shutdown_rc": 0,
+    "shutdown_s": 0.41612500499468297,
+    "survivors": {},
+    "escalation": false,
+    "tf_observed_parents": {
+      "caster_link": [
+        "base_link"
+      ],
+      "chassis_link": [
+        "base_link"
+      ],
+      "laser_link": [
+        "base_link"
+      ],
+      "left_wheel_link": [
+        "base_link"
+      ],
+      "right_wheel_link": [
+        "base_link"
+      ],
+      "base_link": [
+        "odom"
+      ]
+    },
+    "rtf_method": "scan simulation-stamp elapsed / steady wall elapsed",
+    "rss_note": "sum of test-owned process RSS, shared pages may be counted twice"
+  },
+  {
+    "mode": "warehouse_gui",
+    "initial_cardinals": {
+      "east": 3.997960889339447,
+      "west": 4.000722908973694,
+      "north": 2.9996606945991515,
+      "south": 1.0484803915023804
+    },
+    "first_fields": {
+      "mode": "warehouse_gui",
+      "phase": "stationary",
+      "wall_s": 34504.089570963,
+      "stamp_s": 3.1,
+      "frame": "laser_link",
+      "count": 360,
+      "angle_min": -3.1415929794311523,
+      "angle_max": 3.1415929794311523,
+      "angle_increment": 0.017501911148428917,
+      "range_min": 0.11999999731779099,
+      "range_max": 8.0,
+      "scan_time": 0.0,
+      "time_increment": 0.0,
+      "intensities": 360,
+      "nans": 0,
+      "neg_inf": 0,
+      "pos_inf": 0,
+      "east": 3.9935672283172607,
+      "west": 3.998204231262207,
+      "north": 2.986074924468994,
+      "south": 1.0559083223342896
+    },
+    "sustained_wall_s": 60.01685727400036,
+    "rate_sim_hz": 10.0,
+    "rate_wall_hz": 4.986584009375146,
+    "rtf_stamps": 0.49865840093751457,
+    "rss_sum_peak_kib": 1399500,
+    "system_min_available_kib": 3566712,
+    "scan_publishers": [
+      "ros_gz_bridge"
+    ],
+    "scan_subscribers": [
+      [
+        "rviz2",
+        "2"
+      ],
+      [
+        "m34_validation",
+        "2"
+      ]
+    ],
+    "nodes": [
+      "ros_gz_bridge",
+      "robot_state_publisher",
+      "rviz2",
+      "transform_listener_impl_5ed5e1c1f030",
+      "m34_validation"
+    ],
+    "tf_publishers": [
+      "ros_gz_bridge",
+      "robot_state_publisher"
+    ],
+    "laser_tf": "geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.22), rotation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=0.0, w=1.0))",
+    "scans": 319,
+    "nans": 0,
+    "status": "PASS",
+    "shutdown_rc": 0,
+    "shutdown_s": 0.8686337360049947,
+    "survivors": {},
+    "escalation": false,
+    "tf_observed_parents": {
+      "caster_link": [
+        "base_link"
+      ],
+      "chassis_link": [
+        "base_link"
+      ],
+      "laser_link": [
+        "base_link"
+      ],
+      "left_wheel_link": [
+        "base_link"
+      ],
+      "right_wheel_link": [
+        "base_link"
+      ],
+      "base_link": [
+        "odom"
+      ]
+    },
+    "rtf_method": "scan simulation-stamp elapsed / steady wall elapsed",
+    "rss_note": "sum of test-owned process RSS, shared pages may be counted twice"
+  },
+  {
+    "mode": "empty_warehouse_server",
+    "initial_cardinals": {
+      "east": Infinity,
+      "west": Infinity,
+      "north": Infinity,
+      "south": Infinity
+    },
+    "first_fields": {
+      "mode": "empty_warehouse_server",
+      "phase": "stationary",
+      "wall_s": 34573.346821107,
+      "stamp_s": 2.6,
+      "frame": "laser_link",
+      "count": 360,
+      "angle_min": -3.1415929794311523,
+      "angle_max": 3.1415929794311523,
+      "angle_increment": 0.017501911148428917,
+      "range_min": 0.11999999731779099,
+      "range_max": 8.0,
+      "scan_time": 0.0,
+      "time_increment": 0.0,
+      "intensities": 360,
+      "nans": 0,
+      "neg_inf": 0,
+      "pos_inf": 360,
+      "east": Infinity,
+      "west": Infinity,
+      "north": Infinity,
+      "south": Infinity
+    },
+    "sustained_wall_s": 5.010286199998518,
+    "rate_sim_hz": 10.000000000000002,
+    "rate_wall_hz": 8.045765381308426,
+    "rtf_stamps": 0.8045765381308424,
+    "rss_sum_peak_kib": 781104,
+    "system_min_available_kib": 3984844,
+    "scan_publishers": [
+      "ros_gz_bridge"
+    ],
+    "scan_subscribers": [
+      [
+        "rviz2",
+        "2"
+      ],
+      [
+        "m34_validation",
+        "2"
+      ]
+    ],
+    "nodes": [
+      "ros_gz_bridge",
+      "robot_state_publisher",
+      "rviz2",
+      "transform_listener_impl_629133fda960",
+      "m34_validation"
+    ],
+    "tf_publishers": [
+      "ros_gz_bridge",
+      "robot_state_publisher"
+    ],
+    "laser_tf": "geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.22), rotation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=0.0, w=1.0))",
+    "scans": 60,
+    "nans": 0,
+    "status": "PASS",
+    "shutdown_rc": 0,
+    "shutdown_s": 0.4157577109945123,
+    "survivors": {},
+    "escalation": false,
+    "tf_observed_parents": {
+      "caster_link": [
+        "base_link"
+      ],
+      "chassis_link": [
+        "base_link"
+      ],
+      "laser_link": [
+        "base_link"
+      ],
+      "left_wheel_link": [
+        "base_link"
+      ],
+      "right_wheel_link": [
+        "base_link"
+      ],
+      "base_link": [
+        "odom"
+      ]
+    },
+    "rtf_method": "scan simulation-stamp elapsed / steady wall elapsed",
+    "rss_note": "sum of test-owned process RSS, shared pages may be counted twice"
+  }
+]

@@ -326,3 +326,32 @@ def test_composite_mass_and_com(urdf_root):
     assert -0.145 <= com_x <= 0.0, "composite CoM must lie within footprint"
     assert com_y == pytest.approx(0.0, abs=1e-9)
     assert com_z == pytest.approx(0.0881, abs=1e-9)
+
+
+def test_gazebo_lidar_sensor(urdf_root, gazebo_urdf_root):
+    """Default stays sensor-free; Gazebo attaches 360-deg 10 Hz gpu_lidar to laser_link."""
+    assert urdf_root.findall(".//sensor") == []
+
+    laser_gz = [
+        g for g in gazebo_urdf_root.findall("gazebo")
+        if g.get("reference") == "laser_link"
+    ]
+    assert len(laser_gz) == 1
+    sensor = laser_gz[0].find("sensor")
+    assert sensor is not None
+    assert sensor.get("type") == "gpu_lidar"
+    assert sensor.findtext("update_rate") == "10"
+    assert sensor.findtext("topic") == "/model/atlas/scan"
+    assert sensor.findtext("gz_frame_id") == "laser_link"
+    horiz = sensor.find("ray/scan/horizontal")
+    assert horiz.findtext("samples") == "360"
+    assert float(horiz.findtext("min_angle")) == pytest.approx(-3.141593, abs=1e-6)
+    assert float(horiz.findtext("max_angle")) == pytest.approx(3.141593, abs=1e-6)
+    rng = sensor.find("ray/range")
+    assert float(rng.findtext("min")) == pytest.approx(0.12)
+    assert float(rng.findtext("max")) == pytest.approx(8.0)
+    assert float(rng.findtext("resolution")) == pytest.approx(0.01)
+    noise = sensor.find("ray/noise")
+    assert noise.findtext("type") == "gaussian"
+    assert float(noise.findtext("mean")) == pytest.approx(0.0)
+    assert float(noise.findtext("stddev")) == pytest.approx(0.01)

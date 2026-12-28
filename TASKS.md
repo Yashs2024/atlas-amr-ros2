@@ -1,8 +1,8 @@
 TASKS.md — Atlas AMR
 
-Project status: M0 and M1 complete (commit 145c5ff); M2 and M2.G complete and approved.
-Current milestone: M2 (physics and odometry). M2.1 DONE. M2.2 DONE. M2.3 DONE. M2.4 DONE. M2.5 DONE. C1 DONE. M2.G DONE.
-Next task: M2 checkpoint authorized and pending creation. M3 awaits explicit approval.
+Project status: M0, M1 (`145c5ff`), M2/M2.G (`4e83d51`) and M3/M3.G complete.
+Current milestone: M3 (perception and world). M3.1 DONE. M3.2 DONE. M3.3 DONE. M3.4 DONE. M3.G DONE.
+Next task: M4 (SLAM) awaits explicit owner approval.
 Authoritative design: PROJECT_CONTEXT.md (sections 2.1, 3.1); review notes: ai_reviews/GEMINI_M1_DESIGN.md, ai_reviews/CLAUDE_M1_REVIEW.md, ai_reviews/CLAUDE_M2_REVIEW.md and ai_reviews/HYDROGEN_M2_INVESTIGATION.md; detailed commands and gates: PLAN.md.
 
 Task workflow
@@ -521,6 +521,70 @@ Known limitations remain. JointStatePublisher ignores the requested 25 Hz here, 
 M2.G — DONE
 
 Owner approved closure on 2026-12-28. Controlled-motion video was manually recorded. The final numerical evidence, unresolved historical yaw anomaly, Harmonic joint-state frequency limitation and GUI timeout evidence remain documented. The M2 checkpoint is authorized; M3 requires explicit approval.
+
+—
+
+M3.1
+DONE (2026-12-28, uncommitted).
+
+- Design check against `ai_reviews/GEMINI_M3_DESIGN.md`: `GEMINI_M3_DESIGN.md` deferred `gz-sim-sensors-system` to `warehouse.sdf` (`M3.3`) while keeping `empty_warehouse.sdf` unchanged. Because `TASKS.md` `M3.1` requires the world Sensors system and live native Gazebo scan before `M3.2`/`M3.3`, `gz-sim-sensors-system` (`<render_engine>ogre2</render_engine>`) was added to `src/amr_simulation/worlds/empty_warehouse.sdf` while preserving all M2 physics, DiffDrive, and `shell=False` shutdown behavior. No `warehouse.sdf`, `/scan` ROS bridge, SLAM, or Nav2 files were added.
+- Added optional `gpu_lidar` (`atlas_lidar`) on `laser_link` inside `src/amr_description/urdf/amr.gazebo.xacro` (`gazebo:=true` only): `always_on=true`, `visualize=false`, `pose="0 0 0 0 0 0"`, `update_rate=10`, `topic=/model/atlas/scan`, `gz_frame_id=laser_link`, `360` horizontal samples (`-3.141593` to `+3.141593` rad, `1` vertical), `0.12–8.0 m` range (`0.01 m` resolution), Gaussian noise (`mean=0.0`, `stddev=0.01`). Extended `src/amr_description/test/test_urdf.py` (`test_gazebo_lidar_sensor`) to verify default `gazebo:=false` remains sensor-free and `gazebo:=true` matches all sensor specs.
+- Clean Jazzy build & validation: `colcon build --symlink-install --packages-up-to amr_simulation --parallel-workers 2 --cmake-clean-cache` passed both packages. Both `gazebo:=false` and `gazebo:=true` Xacro expansions passed `check_urdf`; `gz sdf -p` preserved `<pose>0 0 0.22 0 0 0</pose>` and `<gz_frame_id>laser_link</gz_frame_id>`; `gz sdf --check` passed on both the converted model SDF and `empty_warehouse.sdf`. `colcon test --packages-select amr_description amr_simulation --parallel-workers 2 --return-code-on-test-failure` passed `20` results (`0` errors, `0` failures, `0` skipped).
+- Native Gazebo smoke test (`docs/diagnostics/diag_m31_native_lidar.py`, `docs/results/m31_native_lidar_smoke.csv`): launched `simulation.launch.py gui:=false rviz:=false` (`ROS_DOMAIN_ID=135`), spawned temporary static boxes (`+X` face at `2.00 m`, `+Y` face at `1.50 m`), and captured `15` native `/model/atlas/scan` (`gz.msgs.LaserScan`) messages. Verified `frame_id=laser_link`, `count=360`, `angle=[-3.141593, 3.141593]`, `range=[0.12, 8.0]`, steady `0.100 s` (`10.0 Hz`; `10.123 Hz` including initial `0.083 s` sample), `+X` mean `2.0003 m` (`1.9889–2.0147 m`), `+Y` mean `1.4972 m` (`1.4689–1.5103 m`), `-Y/-X = Infinity`, `0` NaNs, and `0` surviving processes after `SIGINT` shutdown.
+
+M3.2
+
+DONE
+
+2026-12-28 — Appended `/scan` ↔ `/model/atlas/scan` `GZ_TO_ROS` entry (`sensor_msgs/msg/LaserScan` / `gz.msgs.LaserScan`, `qos_profile: SENSOR_DATA`) to `src/amr_simulation/config/bridge.yaml`, preserving existing directions/publisher ownership. Added LaserScan (`/scan`, Best Effort/Volatile, 0.03 m) to `src/amr_simulation/rviz/simulation.rviz` while retaining Fixed Frame `odom`, RobotModel, TF and Grid. Clean Jazzy two-worker build passed `amr_description`+`amr_simulation`; `colcon test` passed 20 tests, 0 errors/failures/skips. Next: bounded native + `/scan` verification and regression rerun before M3.G commit.
+
+M3.3
+
+DONE (2026-12-28, uncommitted).
+
+- Added `src/amr_simulation/worlds/warehouse.sdf` (`<world name="warehouse">`, 1 ms physics, `Physics`/`UserCommands`/`SceneBroadcaster`/`Sensors` with `ogre2`, `<cast_shadows>false</cast_shadows>`, 9 static primitives: `ground_plane`, `wall_north`/`south`/`east`/`west` for `8 × 6 m` interior, `shelf_north_west`, `shelf_north_east`, `shelf_south`, `west_pilaster`; all solid through `z=0.22 m` scan plane). Preserved `empty_warehouse.sdf` untouched.
+- Aisle clearances (Atlas footprint `0.36 × 0.38 m`): central aisle `2.10 m`, north/south outer corridors `1.35 m`, north cross-aisle `1.20 m`, west end aisle `1.30–1.80 m`, east end aisle `1.60–2.20 m`, spawn `(0, 0, 0)` nearest clearance `1.05 m` (`shelf_south`).
+- Parameterized `world` (`warehouse`|`empty_warehouse`, default `warehouse`) in `src/amr_simulation/launch/world.launch.py` and `src/amr_simulation/launch/simulation.launch.py` (preserving `gui`, `rviz`, `shell=False` shutdown, dynamic `/world/<world>/clock` wait and `-world <world>` spawn).
+- Validation: `gz sdf --check` passed both `warehouse.sdf` and `empty_warehouse.sdf`; clean Jazzy two-worker build passed both packages; `colcon test` passed `20` tests (`0` errors, `0` failures, `0` skipped).
+- Bounded warehouse smoke test (`docs/diagnostics/diag_m33_warehouse_smoke.py`, `docs/results/m33_warehouse_smoke.csv`, `ROS_DOMAIN_ID=137`): single publisher on `/clock`, `/odom`, `/joint_states`, `/scan`, `/tf_static` and 2 on `/tf` (bridge + RSP); `20` `/scan` messages with `frame_id=laser_link`, `count=360`, `rate_sim=10.000 Hz`, `0` NaNs; cardinal means: `0° (+X East)=4.0021 m` (exp `4.00`), `180° (-X West)=3.9999 m` (exp `4.00`), `+90° (+Y North)=3.0043 m` (exp `3.00`), `-90° (-Y South shelf)=1.0478 m` (exp `1.05`). Sampled RTF `0.5999` (measured while a separate pre-existing `empty_warehouse.sdf` GUI session was running on the host). `warehouse` launch exited with `rc=0` in `5.724 s` on `SIGINT`; the 5 remaining `empty_warehouse` processes were pre-existing and left untouched.
+- Manual commands: `ros2 launch amr_simulation simulation.launch.py world:=warehouse gui:=true rviz:=true` (or `gui:=false rviz:=true`); M2 regression: `world:=empty_warehouse`.
+
+M3.4 — sensor and RViz validation
+
+DONE (2026-12-28). Bounded automated scan, geometry, display, motion, and shutdown checks passed, and the owner manually completed and confirmed the warehouse corridor loop.
+
+Confirmed M3 fixes were limited to simulation.rviz. TF/LaserScan blocks and the visualization manager Enabled field had invalid YAML indentation, reproduced with yaml.safe_load. Corrected indentation and added the Odometry display required by TASKS.md and PLAN.md. The file parses with Grid, RobotModel, TF, LaserScan and Odometry enabled, Fixed Frame odom, TF transformer, Orbit view, /scan Best Effort/Volatile and /odom Reliable. RViz rendered the model and red scan overlay with Global Status OK. Only the live camera view was zoomed out for inspection. The saved camera settings were preserved.
+
+Stopped the identified pre-existing project launch (PID 148703) with SIGINT. A host process listing confirmed zero project simulations before testing. Each new run used one simulation, a separate Gazebo partition and ROS domain 169. Existing M3.1 native and M3.3 cardinal evidence was reused. Temporary validation harness /tmp/atlas-m34.2YnPnmOW/validate.py extended the existing smoke-test patterns. Early diagnostic callback failures were due to unsupported publisher-GID metadata in installed rclpy, and their launches shut down cleanly. Final ownership checks use the live publisher graph, observed frame parents and unchanged bridge/RSP configuration.
+
+Geometry inspection confirmed nine static primitives, matching box visual/collision bounds and solid obstacles through z=0.22 m. Interior is 8 × 6 m. Central aisle is 2.10 m, outer corridors 1.35 m, north cross-aisle 1.20 m, west pilaster gap 1.30 m and east end gap 1.60 m. Minimum 1.20 m exceeds the 0.85 m project requirement. With the planned 0.36 × 0.38 m footprint, centered side margin is 0.41 m and turning diameter is 0.52345 m. Spawn center is 1.05 m from the nearest obstacle, giving 0.86 m side clearance for that footprint. The design's future 0.34 m radial guard envelope has 0.26 m centering margin per side in the narrowest aisle.
+
+| Run, RViz enabled throughout | Sustained wall seconds | Scan Hz simulated | Scan Hz wall | Effective RTF | Shutdown seconds |
+| --- | --- | --- | --- | --- | --- |
+| warehouse, GUI disabled | 60.028 | 10.000 | 7.503 | 0.7503 | 0.416 |
+| warehouse, GUI enabled | 60.017 | 10.000 | 4.987 | 0.4987 | 0.869 |
+| empty_warehouse, GUI disabled | 5.010 | 10.000 | 8.046 | 0.8046 | 0.416 |
+
+RTF is simulation-stamp elapsed divided by monotonic wall elapsed over the same sustained scan window. GUI-off warehouse met the design threshold >=0.70. GUI performance is reported as observed. Peak summed process RSS was 806672 KiB server-only and 1399500 KiB with GUI, including RViz. Minimum system MemAvailable was 3952104 and 3566712 KiB respectively, against MemTotal 7802056 KiB. Available-memory-based occupancy remained below 75%. No tested sensor or renderer process crashed. Shared pages may be counted more than once in summed RSS. No kernel-wide OOM audit was performed.
+
+All 937 scans across the three runs had 360 ranges, laser_link frame, strictly increasing simulation stamps, no NaNs or negative infinities. Warehouse had finite cardinal returns. Positive infinity in empty_warehouse represented open space as expected. Angle bounds were ±3.141593 rad and increment 0.01750191 rad, with range limits 0.12–8.0 m and 360 intensities. scan_time and time_increment are both zero in these bridge messages, so frequency was measured from timestamps instead of those fields.
+
+At stationary warehouse spawn, GUI-off means over 20 scans were East 4.00173, West 3.99778, North 3.00171 and South 1.04387 m. GUI-on means were 3.99796, 4.00072, 2.99966 and 1.04848 m. All were within ±0.05 m of the analytical 4, 4, 3, 1.05 m targets.
+
+A bounded +0.15 m/s command moved the robot 1.00830 m along the central aisle. Explicit zero stopped measured linear velocity at 0. East/West means became 2.99095/5.00987 m and North became 1.04758 m at the northeast shelf, within the required 0.05 m transition tolerance. odom -> laser_link resolved during movement. Scan observations and the visual overlay agreed with the warehouse geometry.
+
+One /scan publisher (ros_gz_bridge) and a live rviz2 Best Effort subscription were verified in every mode. Expected TF parents were odom -> base_link and base_link -> the five model links. /tf had only ros_gz_bridge and robot_state_publisher publishers. Bridge configuration supplies odom -> base_link and RSP supplies the URDF children. laser_link was at base_link z=0.22 m with identity rotation. Per-message publisher-GID attribution was unavailable in this diagnostic API, so the data records graph ownership and parent structure.
+
+All three GPU LiDAR + RViz runs ended with launch return 0 after PID-only SIGINT, without signal escalation or survivors identified by inherited partition tags. A delayed host process check confirmed cleanup. Screenshot docs/images/m34_scan_overlay.png shows the enabled displays, robot and warehouse scan outline. Measurements are in docs/results/m34_scan_measurements.csv, m34_validation_summary.json, m34_geometry.json and m34_validation_runtime.log.
+
+Clean Jazzy env -i with only /opt/ros/jazzy/setup.bash before build. colcon build --symlink-install --parallel-workers 2 --cmake-clean-cache passed both packages. colcon test --parallel-workers 2 --return-code-on-test-failure passed both packages. colcon test-result --verbose reported 20 tests, 0 errors, 0 failures, 0 skipped.
+
+M3.G — DONE (2026-12-28)
+
+- Owner-reported evidence: Owner confirmed a successful manual warehouse corridor loop and accepted the documented GUI performance limitation (`RTF 0.4987`, `4.987 Hz` wall scan rate with Gazebo GUI + RViz2 enabled). These manual observations are recorded separately from automated measurements.
+- Measured automated evidence: `20` passing tests (`0` errors, `0` failures, `0` skipped); `937` valid `/scan` messages across `warehouse` GUI-off (`10.000 Hz` sim, `7.503 Hz` wall, `RTF 0.7503`, `806672 KiB` peak summed RSS), `warehouse` GUI-on (`10.000 Hz` sim, `4.987 Hz` wall, `RTF 0.4987`, `1399500 KiB` peak summed RSS), and `empty_warehouse` GUI-off (`10.000 Hz` sim, `8.046 Hz` wall, `RTF 0.8046`); cardinal means within `±0.05 m` (`4/4/3/1.05 m` targets); `1.00830 m` forward move updated East/West/North rays accurately; clean PID-only `SIGINT` shutdown (`0.416/0.869/0.416 s`, `0` survivors). Artifacts: `docs/images/m34_scan_overlay.png`, `docs/results/m31_native_lidar_smoke.csv`, `docs/results/m33_warehouse_smoke.csv`, `docs/results/m34_*`, `docs/diagnostics/diag_m31_native_lidar.py`, `docs/diagnostics/diag_m33_warehouse_smoke.py`.
+- Documented limitations: Per-message TF publisher-GID attribution was unavailable in the installed Jazzy `rclpy` diagnostic API, so TF ownership is supported by the live publisher graph (`ros_gz_bridge` + `robot_state_publisher`), observed parent frames, and launch/bridge config rather than per-message GID tags. `scan_time` and `time_increment` are `0.0` in bridged `/scan` messages, so scan rate was computed from timestamps.
+- Checkpoint commit authorized: `feat(perception): integrate lidar and warehouse simulation`. Do not push remotely or start M4 without explicit approval.
 
 Issue template
 

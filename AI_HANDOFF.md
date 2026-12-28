@@ -1,6 +1,6 @@
 # Atlas AMR — AI Handoff
 
-Current task: M2 and M2.G complete; owner-authorized checkpoint pending (2026-12-28).
+Current task: M3 and M3.G complete and owner-approved (2026-12-28); M4 awaits explicit approval.
 
 Completed:
 - ROS 2 Jazzy environment verified.
@@ -268,9 +268,55 @@ Final production acceptance (2026-12-28)
   yaw error remains unexplained and unreproduced. Narrow collision retains the
   approved 15.5 mm visual-face mismatch.
 
+M3.1 LiDAR sensor integration (2026-12-28, uncommitted):
+- Design note: `ai_reviews/GEMINI_M3_DESIGN.md` placed `gz-sim-sensors-system` only in `warehouse.sdf` (M3.3); to satisfy `TASKS.md` M3.1 (live native scan without creating `warehouse.sdf`), `gz-sim-sensors-system` (`<render_engine>ogre2</render_engine>`) was added to `src/amr_simulation/worlds/empty_warehouse.sdf`.
+- Added optional `gpu_lidar` (`atlas_lidar`) to `src/amr_description/urdf/amr.gazebo.xacro` (`gazebo:=true` only) on `laser_link`: `360` samples, `±3.141593 rad`, `10 Hz`, `0.12–8.0 m` (`0.01 m` res), Gaussian noise `0.01 m`, `/model/atlas/scan`, `gz_frame_id=laser_link`, `visualize=false`.
+- Extended `src/amr_description/test/test_urdf.py` (`test_gazebo_lidar_sensor`). Clean Jazzy two-worker build, `check_urdf` (both variants), `gz sdf --check` (model + world), and `colcon test` (`20` tests, `0` failures) passed.
+- Bounded native smoke test (`docs/diagnostics/diag_m31_native_lidar.py`, `docs/results/m31_native_lidar_smoke.csv`) with temporary static boxes (`+X` at `2.00 m`, `+Y` at `1.50 m`) verified `15` native `/model/atlas/scan` scans: `frame_id=laser_link`, `count=360`, `0.100 s` steady interval (`10.123 Hz` incl. first sample), `+X` mean `2.0003 m`, `+Y` mean `1.4972 m`, `-Y/-X=Infinity`, `0` NaNs, and `0` surviving processes after `SIGINT`.
+
+M3.3 warehouse environment (2026-12-28, uncommitted):
+- Created `src/amr_simulation/worlds/warehouse.sdf` (`8 × 6 m` interior, 9 static primitives, `Sensors`/`ogre2`, `<cast_shadows>false</cast_shadows>`), preserving `empty_warehouse.sdf` untouched.
+- Parameterized `world` (`warehouse`|`empty_warehouse`, default `warehouse`) in `world.launch.py` and `simulation.launch.py` (preserving `gui`, `rviz`, `shell=False` shutdown, dynamic clock wait and spawn).
+- Clearances: central `2.10 m`, N/S corridors `1.35 m`, cross-aisle `1.20 m`, west `1.30–1.80 m`, east `1.60–2.20 m`, spawn `(0,0,0)` `1.05 m` from `shelf_south`.
+- `gz sdf --check` (both worlds), clean two-worker build, and `colcon test` (`20` tests, `0` failures) passed.
+- Smoke test (`docs/diagnostics/diag_m33_warehouse_smoke.py`, `docs/results/m33_warehouse_smoke.csv`): single publisher on `/clock`, `/odom`, `/joint_states`, `/scan`, `/tf_static` (2 on `/tf`); `frame_id=laser_link`, `count=360`, `10.000 Hz`, `0` NaNs; `+X=4.0021 m`, `-X=3.9999 m`, `+Y=3.0043 m`, `-Y=1.0478 m`; RTF `0.5999` (with a separate pre-existing `empty_warehouse` GUI session running on the host). `warehouse` launch exited `rc=0` in `5.724 s`.
+- Manual launch: `ros2 launch amr_simulation simulation.launch.py world:=warehouse gui:=true rviz:=true` (or `gui:=false rviz:=true`; M2 regression: `world:=empty_warehouse`).
+
+M3.G closure (2026-12-28):
+- Owner confirmed a successful manual warehouse corridor loop (recorded as owner-reported evidence, separate from automated measurements) and accepted the documented GUI performance limitation (`RTF 0.4987`, `4.987 Hz` wall scan rate with Gazebo GUI + RViz2 enabled).
+- Measured automated evidence: `20` passing tests; `937` valid `/scan` messages (`360` ranges, `laser_link`, `10.000 Hz` sim, `0` NaNs); GUI-off `RTF 0.7503` / `806672 KiB` peak summed RSS / `0.416 s` shutdown; GUI-on `RTF 0.4987` / `1399500 KiB` / `0.869 s`; cardinal means within `±0.05 m`; `1.00830 m` move shifted East/West/North correctly.
+- Documented limitations: per-message TF publisher-GID attribution was unavailable in the installed Jazzy `rclpy` diagnostic API (ownership supported by live graph, parent frames, and config); `scan_time`/`time_increment` are `0.0` on bridged `/scan`.
+- Owner authorized checkpoint commit: `feat(perception): integrate lidar and warehouse simulation`.
+
 Next action:
-M2 and M2.G are complete and owner-approved. Controlled-motion video was
-manually recorded. The historical +10.294% yaw event remains a documented
-unresolved anomaly, not a confirmed root-cause fix. The joint-state frequency
-limitation and GUI timeout are accepted. Create the authorized M2 checkpoint;
-do not push or start M3.
+Create M3 checkpoint commit without pushing. M4 (SLAM) awaits explicit owner approval.
+
+M3.2 LaserScan ROS-Gazebo bridge (2026-12-28, uncommitted):
+- Appended `/scan` ↔ `/model/atlas/scan` `GZ_TO_ROS` entry to `src/amr_simulation/config/bridge.yaml`: `sensor_msgs/msg/LaserScan` / `gz.msgs.LaserScan`, `qos_profile: SENSOR_DATA` (best-effort/volatile sensor QoS). Preserved existing clock/cmd_vel/odom/tf/joint_states directions and publisher ownership.
+- Updated `src/amr_simulation/rviz/simulation.rviz`: added LaserScan display on `/scan` with `Reliability: Best Effort`, `Durability: Volatile`, size 0.03 m; retained Fixed Frame `odom`, RobotModel, TF and Grid.
+- Clean Jazzy two-worker build passed `amr_description` and `amr_simulation`; `colcon test` passed 20 tests, 0 failures. No `warehouse.sdf`, SLAM, or Nav2 changes.
+
+
+M3.4 validation (2026-12-28)
+- Fixed invalid RViz YAML indentation and added the required Odometry display.
+  RobotModel, TF, LaserScan and Odometry rendered with Global Status OK.
+- Stopped the pre-existing Atlas launch and confirmed zero duplicates before tests.
+- Clean two-worker Jazzy build and all 20 regression results passed.
+- Warehouse scan rates over 60 wall seconds were 10.000 Hz simulation time in
+  both modes. With RViz active, GUI-off measured 7.503 Hz wall and RTF 0.7503,
+  GUI-on measured 4.987 Hz wall and RTF 0.4987.
+- All 937 scans across warehouse GUI-off/GUI-on and empty_warehouse smoke runs
+  had 360 ranges, laser_link frame, progressing stamps and zero NaNs.
+  scan_time/time_increment are zero, so stamp deltas supplied the rate.
+- Cardinal means passed ±0.05 m targets. A 1.0083 m forward move changed
+  East/West to 2.99095/5.00987 m and North to the shelf at 1.04758 m.
+  Explicit zero stopped motion and odom -> laser_link resolved while moving.
+- Live /scan publisher/subscriber and expected TF graph ownership were checked.
+  Direct per-message publisher-GID metadata was unavailable in this Jazzy API.
+- Geometry/footprint checks passed. Narrowest aisle 1.20 m, centered side margin
+  0.41 m, spawn footprint clearance 0.86 m.
+- GPU LiDAR + RViz PID-only shutdown passed all three runs in 0.416/0.869/0.416 s,
+  return 0, no escalation or surviving project processes.
+- Full measurements and caveats are in TASKS.md and docs/results/m34_*.
+  RViz screenshot is docs/images/m34_scan_overlay.png.
+- M3.4 and M3.G marked DONE (see closure note above).

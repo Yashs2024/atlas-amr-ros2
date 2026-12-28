@@ -1,0 +1,113 @@
+FILE /tmp/atlas-m34.2YnPnmOW/warehouse_server.log
+[INFO] [launch]: All log files can be found below /tmp/atlas-m34.2YnPnmOW/roslog/2026-12-28-13-55-19-805575-Yash-151035
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [151050]
+[INFO] [parameter_bridge-2]: process started with pid [151051]
+[INFO] [robot_state_publisher-3]: process started with pid [151052]
+[INFO] [bash-4]: process started with pid [151053]
+[INFO] [rviz2-5]: process started with pid [151054]
+[robot_state_publisher-3] [INFO] [1798466120.131628541] [robot_state_publisher]: Robot initialized
+[rviz2-5] [INFO] [1798466120.450026524] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-5] [INFO] [1798466120.450314072] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[rviz2-5] [INFO] [1798466120.532983179] [rviz2]: Stereo is NOT SUPPORTED
+[parameter_bridge-2] [INFO] [1798466121.172251248] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466121.174934573] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /model/atlas/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466121.180609070] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/odometry (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466121.185178802] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466121.190854306] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466121.196350414] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[bash-4] [INFO] [1798466122.853525722] [ros_gz_sim]: Waiting messages on topic [/robot_description].
+[bash-4] [INFO] [1798466123.218046796] [ros_gz_sim]: Entity creation successful.
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="atlas"]/link[@name="base_link"]/sensor[@name="atlas_lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[INFO] [bash-4]: process has finished cleanly [pid 151053]
+[rviz2-5] [INFO] [1798466140.595393342] [rviz2]: Message Filter dropping message: frame 'laser_link' at time 0.774 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[parameter_bridge-2] [INFO] [1798466190.761893448] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [rviz2-5]: sending signal 'SIGINT' to process[rviz2-5]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[rviz2-5] [INFO] [1798466204.218233340] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-3] [INFO] [1798466204.220019056] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1798466204.221974404] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 151051]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 151052]
+[INFO] [rviz2-5]: process has finished cleanly [pid 151054]
+[INFO] [gazebo-1]: process has finished cleanly [pid 151050]
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
+
+
+FILE /tmp/atlas-m34.2YnPnmOW/warehouse_gui.log
+[INFO] [launch]: All log files can be found below /tmp/atlas-m34.2YnPnmOW/roslog/2026-12-28-13-56-45-747564-Yash-151604
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [151608]
+[INFO] [parameter_bridge-2]: process started with pid [151609]
+[INFO] [robot_state_publisher-3]: process started with pid [151610]
+[INFO] [bash-4]: process started with pid [151611]
+[INFO] [rviz2-5]: process started with pid [151612]
+[robot_state_publisher-3] [INFO] [1798466206.117378880] [robot_state_publisher]: Robot initialized
+[rviz2-5] [INFO] [1798466206.565606217] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-5] [INFO] [1798466206.565933601] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[rviz2-5] [INFO] [1798466206.668379874] [rviz2]: Stereo is NOT SUPPORTED
+[parameter_bridge-2] [INFO] [1798466207.171716862] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466207.258559632] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /model/atlas/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466207.265965337] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/odometry (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466207.272562714] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466207.279414267] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466207.285646339] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[bash-4] [INFO] [1798466209.101657319] [ros_gz_sim]: Waiting messages on topic [/robot_description].
+[bash-4] [INFO] [1798466209.808025848] [ros_gz_sim]: Entity creation successful.
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="atlas"]/link[@name="base_link"]/sensor[@name="atlas_lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[INFO] [bash-4]: process has finished cleanly [pid 151611]
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="atlas"]/link[@name="base_link"]/sensor[@name="atlas_lidar"]/gz_frame_id:<data-string>:L169]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[rviz2-5] [INFO] [1798466233.035394313] [rviz2]: Message Filter dropping message: frame 'laser_link' at time 1.228 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [rviz2-5]: sending signal 'SIGINT' to process[rviz2-5]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[rviz2-5] [INFO] [1798466276.160269449] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-3] [INFO] [1798466276.161388420] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1798466276.163294098] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 151609]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 151610]
+[INFO] [rviz2-5]: process has finished cleanly [pid 151612]
+[INFO] [gazebo-1]: process has finished cleanly [pid 151608]
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
+
+
+FILE /tmp/atlas-m34.2YnPnmOW/empty_warehouse_server.log
+[INFO] [launch]: All log files can be found below /tmp/atlas-m34.2YnPnmOW/roslog/2026-12-28-13-57-58-044220-Yash-152157
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [152161]
+[INFO] [parameter_bridge-2]: process started with pid [152162]
+[INFO] [robot_state_publisher-3]: process started with pid [152163]
+[INFO] [bash-4]: process started with pid [152164]
+[INFO] [rviz2-5]: process started with pid [152165]
+[robot_state_publisher-3] [INFO] [1798466278.404957614] [robot_state_publisher]: Robot initialized
+[rviz2-5] [INFO] [1798466278.724832850] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-5] [INFO] [1798466278.725125369] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[rviz2-5] [INFO] [1798466278.800256000] [rviz2]: Stereo is NOT SUPPORTED
+[parameter_bridge-2] [INFO] [1798466279.454742471] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466279.458599552] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /model/atlas/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466279.463442573] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/odometry (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466279.467899764] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466279.473968100] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798466279.478191606] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[bash-4] [INFO] [1798466281.145799271] [ros_gz_sim]: Waiting messages on topic [/robot_description].
+[bash-4] [INFO] [1798466281.514090596] [ros_gz_sim]: Entity creation successful.
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="atlas"]/link[@name="base_link"]/sensor[@name="atlas_lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[INFO] [bash-4]: process has finished cleanly [pid 152164]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [rviz2-5]: sending signal 'SIGINT' to process[rviz2-5]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[rviz2-5] [INFO] [1798466290.401827497] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-3] [INFO] [1798466290.404535147] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1798466290.407672370] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 152162]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 152163]
+[INFO] [gazebo-1]: process has finished cleanly [pid 152161]
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
+[INFO] [rviz2-5]: process has finished cleanly [pid 152165]
