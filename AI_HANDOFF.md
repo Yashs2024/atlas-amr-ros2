@@ -1,6 +1,6 @@
 # Atlas AMR — AI Handoff
 
-Current task: M4/SLAM complete (2026-12-28, committed); M5 (AMCL localization) awaits approval.
+Current task: M5 (AMCL localization) complete and committed (2026-12-28); M6 (Nav2 navigation) awaits explicit approval.
 
 Completed:
 - ROS 2 Jazzy environment verified.
@@ -347,3 +347,53 @@ M4.4 — Map validation (2026-12-28, uncommitted):
 - `warehouse.pgm`: 164 × 124 px at 0.05 m → 8.2 × 6.2 m extent. Cells: free 16,727, occupied 1,512, unknown 2,097.
 - Corridor continuity: flood fill from spawn center reached 16,708/16,727 free cells (99.89%); connected corridors, no obstacle interior misclassified as free.
 - Isolated `map_server` validation: lifecycle configure + activate, published `/map` OccupancyGrid `frame_id=map`, `resolution=0.05`, `width=164`, `height=124`, `origin [-4.136, -3.101, 0]`, identity orientation. Clean shutdown; AMCL/full Nav2 not run. No map geometry modified/painted; original mapping evidence preserved.
+
+M5.1 — AMCL & map_server localization setup (2026-12-28, uncommitted):
+- Verified `ai_reviews/GEMINI_M5_DESIGN.md` against Jazzy `nav2_bringup` (`localization_launch.py`, `nav2_params.yaml`). Two Jazzy integration findings: `use_composition` requires `'False'`/`'True'` for `PythonExpression(['not ', use_composition])`, and `yaml_filename` must be unset under `map_server:` in `amcl.yaml` so `localization_launch.py`'s `{'yaml_filename': map}` override is not shadowed. (`lifecycle_manager_localization` also uses `nav2_bringup`'s inline `4.0 s` `bond_timeout` default.)
+- Updated `src/amr_navigation/package.xml` (`nav2_amcl`, `nav2_bringup`, `nav2_lifecycle_manager`, `nav2_rviz_plugins`), created `src/amr_navigation/config/amcl.yaml` (`DifferentialMotionModel`, `LikelihoodFieldModel`, `300–1000` particles, `/scan`, `map`/`odom`/`base_link`, `tf_broadcast: true`) and `src/amr_navigation/launch/localization.launch.py` (standalone, `use_sim_time:=true`, default `maps/warehouse.yaml`, no SLAM/sim/Nav2 planners).
+- Clean Jazzy 2-worker build passed `amr_navigation` (`1.30 s`); `colcon test` passed `29` results (`0` errors/failures/skips).
+- Smoke test (`docs/diagnostics/diag_m51_loc_smoke.py`, `docs/results/m51_loc_smoke.json`): `/map_server` and `/amcl` `active [3]`; sole `/map` (`164x124`, `0.05 m`) and `/scan` QoS matched; `/initialpose` -> `/amcl_pose` `(0.00876, -0.04403)` and `map -> odom` TF valid; zero `slam_toolbox`/duplicates; clean `SIGINT` shutdown (`0.315 s` / `0.265 s`, `0` survivors).
+
+Next action:
+Owner review of M5.1 before M5.2 (`rviz/localization.rviz` and interactive alignment). No commit created.
+
+M5.2 — localization.rviz & initial pose smoke test (2026-12-28, uncommitted):
+- Verified Jazzy RViz plugins: `nav2_rviz_plugins/ParticleCloud` (`nav2_rviz_plugins::ParticleCloudDisplay` on `/particle_cloud`, `nav2_msgs/msg/ParticleCloud`, `BEST_EFFORT`/`VOLATILE`), `rviz_default_plugins/PoseWithCovariance` (`/amcl_pose`, `geometry_msgs/msg/PoseWithCovarianceStamped`), and `rviz_default_plugins/SetInitialPose` (`2D Pose Estimate` on `/initialpose`).
+- Added `rviz_common`, `rviz_default_plugins`, `tf2_ros` `<exec_depend>` entries to `src/amr_navigation/package.xml`.
+- Created `src/amr_navigation/rviz/localization.rviz` (Fixed Frame `map`, `rviz_default_plugins/TF`, `Orbit` view) with `Grid`, `Map`, `LaserScan`, `RobotModel`, `TF`, `ParticleCloud`, `AMCL Pose` (`PoseWithCovariance`), and `SetInitialPose` tool.
+- Clean Jazzy 2-worker build (`1.61 s`) and `colcon test` passed (`29` results, `0` errors/failures/skips).
+- Smoke test (`docs/diagnostics/diag_m52_loc_smoke.py`, `docs/results/m52_loc_smoke.json`): `/map_server` and `/amcl` `active [3]`; `/initialpose` -> `/amcl_pose` `(-0.01379, -0.03781)` and `/particle_cloud` `1000` particles (`BEST_EFFORT`/`VOLATILE` match); `map -> odom -> base_link` TFs resolved; clean `SIGINT` shutdown (`0.315 s` / `0.315 s`, `0` survivors).
+
+Next action:
+Owner interactive RViz `2D Pose Estimate` scan-alignment check, then approval for M5.3. No commit created.
+
+
+Final M5 validation (2026-12-28)
+- Clean two-worker build passed all three packages and all 29 regressions.
+- Frozen independent wall-feature world-to-map alignment is (0.0237484,
+  0.0259283, -0.00489350), with 29 mm perimeter RMS and held-out shelf
+  95th-percentile residual 53 mm. No per-maneuver fit.
+- Timestamp-matched post-settle pose errors passed tested T2/T3/T4/T6 bounds.
+  Straight final error 0.03140 m / 0.00857 rad. Combined 0.04881 m / 0.00649 rad.
+  Controlled incorrect-pose recovery ended at 0.04632 m / 0.00437 rad,
+  converging in 3.850 sim / 9.310 wall seconds.
+- Stationary holds requested no-motion updates, causing covariance collapse and
+  tiny negative roundoff after restarts. Ordinary-update repeat remains required.
+- Two PID-only localization restarts and all final shutdowns returned 0.
+  Map hashes stayed static, AMCL alone supplied map->odom, SLAM was absent,
+  lifecycle states active, scan QoS compatible and RViz displays subscribed.
+- Sustained RTF 0.41881 failed the >=0.65 target over 60 wall seconds.
+- T5 corridor loop and full 2–3 m T6 corner route were deferred within time budget.
+- Measurements/scripts are preserved in docs/results/m5_* and docs/diagnostics.
+  TASKS.md lists exact thresholds, uncertainty, covariance artifacts and gaps.
+- M5.G remains open. Owner review and later checkpoint authorization are required
+  before explicit M6 approval.
+
+M5 Gate Completion (2026-12-28):
+- Ordinary motion-triggered covariance (`diag_m5_gate_completion.py`, `190` `/amcl_pose` msgs, no `/request_nomotion_update`): 100% finite, symmetric (`1.78e-15`), PSD (`min_eig_xy=0.000883`), zero numerical warnings; restart ordinary nudge `0.06283 m` / `0.02014 rad`, positive cov `[0.11137, 0.01093, 0.01148]`.
+- T5 corridor loop (~16 m, frozen alignment): `xy_rmse=0.04909 m` (<=0.10), `xy_max=0.13740 m` (<=0.15), `yaw_max=0.01944 rad` (<=0.12).
+- T6 2.5 m corner recovery: converged to `0.0636 m` XY, `0.0018 rad` yaw, `sigma_yaw=0.0826 rad`.
+- Weighted particle unimodality: T5/T6 settled clouds (`301` particles) had `weighted_xy_rms` `0.09797`/`0.08089 m`, circular resultant `R` `0.9978`/`0.9966`, and `99.34%` core weight (note: design doc has no numeric threshold).
+- Final TF graph saved (`docs/results/m5_final_tf_frames.pdf`/`.gv`), unique `map->odom` from `amcl`, `0` survivors.
+- Clean 60 s RTF (`diag_m5_rtf_clean.py`): headless no-RViz `0.66909` (passes `>=0.65`); `headless_with_rviz` `0.62200` (`rviz2 rc=-6` was startup `xcb` missing `DISPLAY` under `env -i`, not a runtime/shutdown defect; with display, RViz exited `rc=0` in `0.366 s`).
+- M5 and M5.G marked DONE (owner-approved). Commit `feat(localization): integrate AMCL and validate warehouse localization` created; M6 awaits explicit approval.

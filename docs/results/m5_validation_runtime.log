@@ -1,0 +1,493 @@
+FILE analysis.log
+stationary_convergence {'stamp': 7.6, 'position_error_m': 0.06748598567198896, 'yaw_error_rad': 0.007999389715000582, 'sigma_xy_m': 0.04042666871989469, 'sigma_yaw_rad': 0.005317145049678946, 'cov_x': 0.0015853346121175809, 'cov_y': 4.898093167053077e-05, 'cov_yaw': 2.8272031479325328e-05, 'samples': 21, 'xy_rmse_m': 0.08356001358753704}
+nudge_forward {'stamp': 8.5, 'position_error_m': 0.06460402534147927, 'yaw_error_rad': 0.0016895776781575833, 'sigma_xy_m': 0.05076277070800363, 'sigma_yaw_rad': 0.03696391987859933, 'cov_x': 0.0025150513873253783, 'cov_y': 6.180750262797265e-05, 'cov_yaw': 0.0013663313727915107, 'samples': 1, 'xy_rmse_m': 0.06460402534147927}
+nudge_forward_settle {'stamp': 9.6, 'position_error_m': 0.05373526527167617, 'yaw_error_rad': 0.0030847073297617378, 'sigma_xy_m': 0.03587500031124355, 'sigma_yaw_rad': 0.03225737112870392, 'cov_x': 0.001246043079661259, 'cov_y': 4.0972567670465986e-05, 'cov_yaw': 0.0010405379921349413, 'samples': 5, 'xy_rmse_m': 0.0588069336240882}
+nudge_turn_settle {'stamp': 10.9, 'position_error_m': 0.053265724004767936, 'yaw_error_rad': 0.003552180420803186, 'sigma_xy_m': 0.048108357373884934, 'sigma_yaw_rad': 0.03683876210148851, 'cov_x': 0.002287415460705461, 'cov_y': 2.699858850796857e-05, 'cov_yaw': 0.0013570943931700658, 'samples': 5, 'xy_rmse_m': 0.05950361634300754}
+heading_restore_settle {'stamp': 12.1, 'position_error_m': 0.053050949735658756, 'yaw_error_rad': 0.0013290401099177451, 'sigma_xy_m': 0.047029800863110864, 'sigma_yaw_rad': 0.02997679008151084, 'cov_x': 0.002086917460550928, 'cov_y': 0.00012488470867293546, 'cov_yaw': 0.0008986079435909667, 'samples': 5, 'xy_rmse_m': 0.054917861262677184}
+straight {'stamp': 22.0, 'position_error_m': 0.03527012721063407, 'yaw_error_rad': 0.00402556902121276, 'sigma_xy_m': 0.09662452257076624, 'sigma_yaw_rad': 0.06941300121896402, 'cov_x': 0.007481951018717403, 'cov_y': 0.0018543473433111123, 'cov_yaw': 0.0048181647382239, 'samples': 16, 'xy_rmse_m': 0.04438053014704025}
+straight_settle {'stamp': 23.0, 'position_error_m': 0.0314027946674453, 'yaw_error_rad': 0.008566953377187936, 'sigma_xy_m': 0.05284771719608977, 'sigma_yaw_rad': 0.04094647609546384, 'cov_x': 0.0019615069075236136, 'cov_y': 0.0008313743053142693, 'cov_yaw': 0.0016766139046363918, 'samples': 5, 'xy_rmse_m': 0.03242276729408651}
+turn_90 {'stamp': 26.1, 'position_error_m': 0.05318493964958537, 'yaw_error_rad': 0.00741263501789291, 'sigma_xy_m': 0.09648327835632861, 'sigma_yaw_rad': 0.07313737087875395, 'cov_x': 0.004837497425350001, 'cov_y': 0.0044715255770347885, 'cov_yaw': 0.005349075019056407, 'samples': 7, 'xy_rmse_m': 0.05027208373206566}
+turn_90_settle {'stamp': 27.1, 'position_error_m': 0.04615042190095979, 'yaw_error_rad': 0.00401186152494537, 'sigma_xy_m': 0.052634642050412156, 'sigma_yaw_rad': 0.034258664419153574, 'cov_x': 0.001141249043453918, 'cov_y': 0.0016291565003210978, 'cov_yaw': 0.001173656087784179, 'samples': 5, 'xy_rmse_m': 0.05096290313577107}
+turn_180 {'stamp': 33.3, 'position_error_m': 0.059641142840489395, 'yaw_error_rad': 0.013415448382910533, 'sigma_xy_m': 0.10772530734114993, 'sigma_yaw_rad': 0.09293792067899961, 'cov_x': 0.006185056888986296, 'cov_y': 0.005419684952758916, 'cov_yaw': 0.008637457100136024, 'samples': 15, 'xy_rmse_m': 0.04944888793723511}
+turn_180_settle {'stamp': 34.2, 'position_error_m': 0.03771455300869589, 'yaw_error_rad': 0.008352245014905613, 'sigma_xy_m': 0.0664368320341034, 'sigma_yaw_rad': 0.03639216207399279, 'cov_x': 0.0019277681542080316, 'cov_y': 0.0024860844965196357, 'cov_yaw': 0.0013243894604197592, 'samples': 5, 'xy_rmse_m': 0.04227786150319707}
+combined {'stamp': 36.1, 'position_error_m': 0.0385453081328549, 'yaw_error_rad': 0.0026326212573604124, 'sigma_xy_m': 0.07810295630810755, 'sigma_yaw_rad': 0.06827882888033342, 'cov_x': 0.001461002145622281, 'cov_y': 0.004639069638443877, 'cov_yaw': 0.0046619984732698535, 'samples': 4, 'xy_rmse_m': 0.03652983241838779}
+combined_settle {'stamp': 37.1, 'position_error_m': 0.048811123964107264, 'yaw_error_rad': 0.006487842419561574, 'sigma_xy_m': 0.0655106107047645, 'sigma_yaw_rad': 0.034253319109438816, 'cov_x': 0.0016183182403093355, 'cov_y': 0.0026733218746018694, 'cov_yaw': 0.0011732898700130465, 'samples': 5, 'xy_rmse_m': 0.046543328957255284}
+recovery_stationary {'stamp': 39.3, 'position_error_m': 0.17602973589966792, 'yaw_error_rad': 0.014845793818434316, 'sigma_xy_m': 0.19588555840599345, 'sigma_yaw_rad': 0.054905921026158516, 'cov_x': 0.0069133381251766934, 'cov_y': 0.031457813866851175, 'cov_yaw': 0.003014660163730756, 'samples': 14, 'xy_rmse_m': 0.18510693295251346}
+recovery_turn {'stamp': 42.3, 'position_error_m': 0.061598122246770526, 'yaw_error_rad': 0.018672572617893124, 'sigma_xy_m': 0.11385762876924312, 'sigma_yaw_rad': 0.09650451354930331, 'cov_x': 0.010767910791591007, 'cov_y': 0.00219564883736377, 'cov_yaw': 0.009313121135387665, 'samples': 7, 'xy_rmse_m': 0.09304969821150033}
+recovery_turn_settle {'stamp': 43.0, 'position_error_m': 0.06392702597659722, 'yaw_error_rad': 0.011069643025861886, 'sigma_xy_m': 0.08338468550105793, 'sigma_yaw_rad': 0.0449550038175477, 'cov_x': 0.005673770979002235, 'cov_y': 0.0012792347971081058, 'cov_yaw': 0.002020952368235728, 'samples': 5, 'xy_rmse_m': 0.06629490582892059}
+recovery_reverse {'stamp': 46.0, 'position_error_m': 0.05340633776165318, 'yaw_error_rad': 0.019028828972318834, 'sigma_xy_m': 0.08235247052784775, 'sigma_yaw_rad': 0.07548939254244212, 'cov_x': 0.004226761679298363, 'cov_y': 0.002555167722741669, 'cov_yaw': 0.005698648386426916, 'samples': 3, 'xy_rmse_m': 0.05099164127282345}
+recovery_reverse_settle {'stamp': 46.8, 'position_error_m': 0.050873115252298845, 'yaw_error_rad': 0.0013197003979232846, 'sigma_xy_m': 0.060390133566247534, 'sigma_yaw_rad': 0.032154729477422324, 'cov_x': 0.0027369907550527373, 'cov_y': 0.0009099774770964797, 'cov_yaw': 0.001033926627766212, 'samples': 5, 'xy_rmse_m': 0.0525776379553571}
+recovery_final {'stamp': 48.5, 'position_error_m': 0.04632141494507218, 'yaw_error_rad': 0.004365151509468035, 'sigma_xy_m': 0.030198411404252463, 'sigma_yaw_rad': 0.0123512448816677, 'cov_x': 0.0006610604111312313, 'cov_y': 0.000250883640209254, 'cov_yaw': 0.00015255325012692255, 'samples': 10, 'xy_rmse_m': 0.050268417250790405}
+restart_0 {'stamp': 53.7, 'position_error_m': 0.07961670661529921, 'yaw_error_rad': 0.006399179374203534, 'sigma_xy_m': 0.0, 'sigma_yaw_rad': 6.664001874625059e-08, 'cov_x': -1.7497114868092467e-13, 'cov_y': -2.220446049250313e-16, 'cov_yaw': 4.440892098500631e-15, 'samples': 17, 'xy_rmse_m': 0.0778019190706803}
+restart_1 {'stamp': 59.3, 'position_error_m': 0.07961670661529921, 'yaw_error_rad': 0.006399179374203534, 'sigma_xy_m': 0.0, 'sigma_yaw_rad': 6.664001874625059e-08, 'cov_x': -1.7497114868092467e-13, 'cov_y': -2.220446049250313e-16, 'cov_yaw': 4.440892098500631e-15, 'samples': 19, 'xy_rmse_m': 0.07447087244389301}
+final_zero {'stamp': 60.1, 'position_error_m': 0.07961670661529921, 'yaw_error_rad': 0.006399179374203534, 'sigma_xy_m': 0.0, 'sigma_yaw_rad': 6.664001874625059e-08, 'cov_x': -1.7497114868092467e-13, 'cov_y': -2.220446049250313e-16, 'cov_yaw': 4.440892098500631e-15, 'samples': 2, 'xy_rmse_m': 0.07961670661529921}
+FAILURES []
+CONVERGENCE {'stationary_init': {'sim_s': 1.3059999999999992, 'wall_s': 3.6989908940013265}, 'incorrect_initialpose': {'sim_s': 3.8500000000000014, 'wall_s': 9.309687610002584}, 'restart_init_0': {'sim_s': 1.2779999999999987, 'wall_s': 3.2710121819982305}, 'restart_init_1': {'sim_s': 1.3440000000000012, 'wall_s': 2.9935213850039872}}
+RELATIVE {'straight': {'matched_start_stamp': 13.0, 'matched_end_stamp': 23.0, 'amcl_displacement_m': 1.9127308860044259, 'ground_truth_displacement_m': 1.8874994957586975, 'relative_yaw_error_rad': 0.006882997428065529}, 'turn_90': {'matched_start_stamp': 23.7, 'matched_end_stamp': 27.1, 'amcl_displacement_m': 0.011551558072443655, 'ground_truth_displacement_m': 0.001020338968669804, 'relative_yaw_error_rad': 0.013304548739396793}, 'turn_180': {'matched_start_stamp': 27.7, 'matched_end_stamp': 34.2, 'amcl_displacement_m': 0.006021564786462133, 'ground_truth_displacement_m': 0.0005177174697491102, 'relative_yaw_error_rad': 0.009089856843807809}, 'combined': {'matched_start_stamp': 34.9, 'matched_end_stamp': 37.1, 'amcl_displacement_m': 0.24238084300866336, 'ground_truth_displacement_m': 0.24244490102104654, 'relative_yaw_error_rad': 0.010520041012327841}}
+
+
+FILE ground_truth.log
+[INFO] [1798476844.687475725] [m5_ground_truth]: Creating GZ->ROS Bridge: [/world/warehouse/pose/info (gz.msgs.Pose_V) -> /world/warehouse/pose/info (geometry_msgs/msg/PoseArray)] (Lazy 0)
+[INFO] [1798476994.257099445] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+
+
+FILE localization_restart_0.log
+[INFO] [launch]: All log files can be found below /tmp/atlas-m5-final/roslog/2026-12-28-16-56-06-087875-Yash-193221
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [193234]
+[INFO] [amcl-2]: process started with pid [193235]
+[INFO] [lifecycle_manager-3]: process started with pid [193236]
+[lifecycle_manager-3] [INFO] [1798476966.798098224] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-3] [INFO] [1798476966.816346841] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[amcl-2] [INFO] [1798476966.850813738] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1798476966.855010061] [amcl]: Creating
+[map_server-1] [INFO] [1798476966.858276392] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1798476966.859662452] [map_server]: Creating
+[lifecycle_manager-3] [INFO] [1798476966.960439517] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1798476966.961171363] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1798476966.962034858] [map_server]: Configuring
+[map_server-1] [INFO] [1798476966.962175283] [map_io]: Loading yaml file: /home/yash_surve/amr_ws/install/amr_navigation/share/amr_navigation/maps/warehouse.yaml
+[map_server-1] [INFO] [1798476966.962844712] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1798476966.962882360] [map_io]: origin[0]: -4.136
+[map_server-1] [INFO] [1798476966.962890447] [map_io]: origin[1]: -3.101
+[map_server-1] [INFO] [1798476966.962897787] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1798476966.962904887] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1798476966.962911527] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1798476966.962919691] [map_io]: mode: trinary
+[map_server-1] [INFO] [1798476966.962928018] [map_io]: negate: 0
+[map_server-1] [INFO] [1798476966.963587961] [map_io]: Loading image_file: /home/yash_surve/amr_ws/install/amr_navigation/share/amr_navigation/maps/warehouse.pgm
+[map_server-1] [INFO] [1798476966.965540836] [map_io]: Read map /home/yash_surve/amr_ws/install/amr_navigation/share/amr_navigation/maps/warehouse.pgm: 164 X 124 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1798476966.995208531] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1798476966.996904449] [amcl]: Configuring
+[amcl-2] [INFO] [1798476966.997078420] [amcl]: initTransforms
+[amcl-2] [INFO] [1798476967.027357684] [amcl]: initPubSub
+[amcl-2] [INFO] [1798476967.059429515] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1798476967.073074245] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1798476967.073707320] [map_server]: Activating
+[map_server-1] [INFO] [1798476967.074360929] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798476967.074849962] [amcl]: Received a 164 X 124 map @ 0.050 m/pix
+[lifecycle_manager-3] [INFO] [1798476967.183892881] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1798476967.184022871] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1798476967.184624623] [amcl]: Activating
+[amcl-2] [INFO] [1798476967.184698692] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1798476967.300913619] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1798476967.301101293] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1798476967.301131055] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[amcl-2] [INFO] [1798476969.654213573] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1798476969.654635757] [amcl]: Setting pose (0.000000): 2.242 -0.690 1.097
+[amcl-2] [INFO] [1798476969.656662490] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476969.928026403] [amcl]: createLaserObject
+[amcl-2] [INFO] [1798476970.057439922] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476970.459343376] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476970.863790940] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476971.267798737] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476971.664179457] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476972.064689761] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476974.425237613] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476974.827775849] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476975.228346155] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476975.629724227] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476976.034790714] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476976.442209304] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476976.839728373] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476977.243043956] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476977.646669767] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476978.047083288] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476978.448245800] [amcl]: Requesting no-motion update
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [lifecycle_manager-3]: sending signal 'SIGINT' to process[lifecycle_manager-3]
+[INFO] [amcl-2]: sending signal 'SIGINT' to process[amcl-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-3] [INFO] [1798476978.623031626] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-3] [INFO] [1798476978.623365398] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-3] [INFO] [1798476978.623518080] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[amcl-2] [INFO] [1798476978.624244283] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-2] [INFO] [1798476978.624581212] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-2] [INFO] [1798476978.624753950] [amcl]: Deactivating
+[amcl-2] [INFO] [1798476978.624883814] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-1] [INFO] [1798476978.626396271] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1798476978.626912540] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1798476978.627113014] [map_server]: Deactivating
+[map_server-1] [INFO] [1798476978.627167571] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798476978.635709140] [amcl]: Cleaning up
+[map_server-1] [INFO] [1798476978.637885862] [map_server]: Cleaning up
+[map_server-1] [INFO] [1798476978.638102283] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798476978.653375607] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-1] [INFO] [1798476978.673266904] [map_server]: Destroying
+[lifecycle_manager-3] [INFO] [1798476978.695143390] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[amcl-2] [INFO] [1798476978.700908665] [amcl]: Destroying
+[INFO] [map_server-1]: process has finished cleanly [pid 193234]
+[INFO] [lifecycle_manager-3]: process has finished cleanly [pid 193236]
+[INFO] [amcl-2]: process has finished cleanly [pid 193235]
+
+
+FILE windows.log
+
+xwininfo: Window id: 0x438 (the root window) (has no name)
+
+  Root window id: 0x438 (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     8 children:
+     0x200089 (has no name): ()  1276x897+234+-28  +234+-28
+        1 child:
+        0x600106 "/home/yash_surve/amr_ws/install/amr_navigation/share/amr_navigation/rviz/localization.rviz* - RViz": ("rviz2" "rviz2")  1200x800+38+59  +272+31
+           1 child:
+           0x600013 "rviz2": ("rviz2" "rviz2")  751x714+433+59  +705+90
+              1 child:
+              0xe00004 (has no name): ()  751x714+0+0  +705+90
+     0xa00001 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0xe00002 (has no name): ()  1x1+0+0  +0+0
+     0x800001 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0xc00002 (has no name): ()  1x1+0+0  +0+0
+     0x600008 "rviz2": ()  1x1+0+0  +0+0
+     0x600004 "Qt Selection Owner for rviz2": ()  3x3+0+0  +0+0
+     0x200027 "Weston WM": ()  10x10+0+0  +0+0
+     0x200002 (has no name): ()  8192x8192+0+0  +0+0
+     0x200001 (has no name): ()  10x10+0+0  +0+0
+
+
+
+FILE validation.log
+{"alignment": {"tx_m": 0.023748427801903033, "ty_m": 0.025928259496984643, "yaw_rad": -0.004893504471488432}, "shutdown": [{"name": "localization_restart_0", "rc": 0, "wall_s": 0.5207599460045458}, {"name": "localization_restart_1", "rc": 0, "wall_s": 0.5723229930008529}, {"name": "localization_restart_1", "rc": 0, "wall_s": 0.5711274429995683}, {"name": "rviz", "rc": 0, "wall_s": 0.36633764599537244}, {"name": "ground_truth", "rc": 0, "wall_s": 0.16476517599949148}, {"name": "simulation", "rc": 0, "wall_s": 0.41575061500043375}], "lifecycle": {"amcl": "active [3]", "map_server": "active [3]"}, "nodes": ["m5_performance_probe", "m5_validation", "map_server", "lifecycle_manager_localization", "ros_gz_bridge", "robot_state_publisher", "m5_ground_truth", "rviz", "transform_listener_impl_57e18dd5f610"], "scan_publishers": [["ros_gz_bridge", "2"]], "scan_subscribers": [["_NODE_NAME_UNKNOWN_", "2"], ["rviz", "2"]], "map_publishers": ["map_server"], "restart_lifecycle_0": {"amcl": "active [3]", "map_server": "active [3]"}, "restart_lifecycle_1": {"amcl": "active [3]", "map_server": "active [3]"}, "tf_parents": {"left_wheel_link": ["base_link"], "right_wheel_link": ["base_link"], "caster_link": ["base_link"], "chassis_link": ["base_link"], "laser_link": ["base_link"], "base_link": ["odom"], "odom": ["map"]}, "tf_publishers": ["amcl", "ros_gz_bridge", "robot_state_publisher"], "map_laser_tf": "geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=2.0132323047254563, y=-0.5820160857542834, z=0.21999999999999997), rotation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=0.4440482982624414, w=0.8960028508940303))", "particle_subscribers": ["rviz"], "amcl_pose_subscribers": ["m5_validation", "rviz"], "phases": [{"name": "stationary_init", "stamp": 4.7940000000000005, "wall": 44431.698533452, "offset": [0.15, -0.1, 0.17]}, {"name": "stationary_convergence", "stamp": 7.672, "wall": 44439.699175947}, {"name": "nudge_forward_settle", "stamp": 9.7, "wall": 44445.505630284}, {"name": "nudge_turn_settle", "stamp": 11.019, "wall": 44448.927379293}, {"name": "heading_restore_settle", "stamp": 12.232, "wall": 44452.267289397}, {"name": "straight_settle", "stamp": 23.14, "wall": 44479.131165977}, {"name": "turn_90_settle", "stamp": 27.205, "wall": 44488.405125153}, {"name": "turn_180_settle", "stamp": 34.403, "wall": 44505.20731921}, {"name": "combined_settle", "stamp": 37.25, "wall": 44512.274245702}, {"name": "incorrect_initialpose", "stamp": 37.25, "wall": 44512.27579522, "offset": [0.4, 0, 0.4]}, {"name": "recovery_stationary", "stamp": 39.381, "wall": 44517.27643769}, {"name": "recovery_turn_settle", "stamp": 43.159, "wall": 44526.612111797}, {"name": "recovery_reverse_settle", "stamp": 46.935, "wall": 44535.700691799}, {"name": "recovery_final", "stamp": 48.625, "wall": 44539.701563408}, {"name": "restart_init_0", "stamp": 51.022, "wall": 44545.26238988, "offset": [0.15, -0.1, 0.17]}, {"name": "restart_0", "stamp": 53.911, "wall": 44552.264831506}, {"name": "restart_init_1", "stamp": 56.156, "wall": 44557.872065594, "offset": [0.15, -0.1, 0.17]}, {"name": "restart_1", "stamp": 59.397, "wall": 44564.87267357}, {"name": "final_zero", "stamp": 60.317, "wall": 44566.879675093}], "maps": [{"hash": "6a6acb3d0f426a0a090889da83c1db2e9b68a3c9b9ee28e84f924f0b1ed6d849", "width": 164, "height": 124, "origin": [-4.136, -3.101], "resolution": 0.05000000074505806}, {"hash": "6a6acb3d0f426a0a090889da83c1db2e9b68a3c9b9ee28e84f924f0b1ed6d849", "width": 164, "height": 124, "origin": [-4.136, -3.101], "resolution": 0.05000000074505806}, {"hash": "6a6acb3d0f426a0a090889da83c1db2e9b68a3c9b9ee28e84f924f0b1ed6d849", "width": 164, "height": 124, "origin": [-4.136, -3.101], "resolution": 0.05000000074505806}, {"hash": "6a6acb3d0f426a0a090889da83c1db2e9b68a3c9b9ee28e84f924f0b1ed6d849", "width": 164, "height": 124, "origin": [-4.136, -3.101], "resolution": 0.05000000074505806}]}
+
+
+FILE rviz.log
+[INFO] [1798476845.497006306] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1798476845.497398445] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[INFO] [1798476845.672528562] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1798476848.495593584] [rviz2]: Trying to create a map of size 164 x 124 using 1 swatches
+[ERROR] [1798476848.516310912] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+rviz/glsl120/indexed_8bit_image.frag
+ GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+[INFO] [1798476850.700850011] [rviz]: Message Filter dropping message: frame 'laser_link' at time 3.965 for reason 'discarding message because the queue is full'
+[INFO] [1798476879.634095638] [rviz]: Message Filter dropping message: frame 'laser_link' at time 4.900 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798476968.958448668] [rviz]: Message Filter dropping message: frame 'laser_link' at time 49.700 for reason 'discarding message because the queue is full'
+[WARN] [1798476977.003706990] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1798476977.449399317] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1798476977.995583528] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1798476978.228381803] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[INFO] [1798476983.636191229] [rviz]: Message Filter dropping message: frame 'laser_link' at time 54.900 for reason 'discarding message because the queue is full'
+[WARN] [1798476989.604619399] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1798476990.035670403] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1798476990.472875818] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1798476990.910854411] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1798476991.126336712] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1798476992.399921553] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1798476992.878456148] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[WARN] [1798476993.310545971] [rviz2]: Negative eigenvalue found for position. Is the covariance matrix correct (positive semidefinite)?
+[INFO] [1798476993.891080392] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+
+
+FILE simulation.log
+[INFO] [launch]: All log files can be found below /tmp/atlas-m5-final/roslog/2026-12-28-16-53-54-530389-Yash-192386
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [192390]
+[INFO] [parameter_bridge-2]: process started with pid [192391]
+[INFO] [robot_state_publisher-3]: process started with pid [192392]
+[INFO] [bash-4]: process started with pid [192393]
+[robot_state_publisher-3] [INFO] [1798476835.230104996] [robot_state_publisher]: Robot initialized
+[parameter_bridge-2] [INFO] [1798476838.400954049] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798476838.407118420] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /model/atlas/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798476838.413442144] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/odometry (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798476838.421850061] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798476838.428636429] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798476838.434935426] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[bash-4] [INFO] [1798476841.058801283] [ros_gz_sim]: Waiting messages on topic [/robot_description].
+[bash-4] [INFO] [1798476842.059496641] [ros_gz_sim]: Waiting messages on topic [/robot_description].
+[bash-4] [INFO] [1798476843.059893521] [ros_gz_sim]: Waiting messages on topic [/robot_description].
+[bash-4] [INFO] [1798476844.060276376] [ros_gz_sim]: Waiting messages on topic [/robot_description].
+[bash-4] [INFO] [1798476844.287330757] [ros_gz_sim]: Entity creation successful.
+[INFO] [bash-4]: process has finished cleanly [pid 192393]
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="atlas"]/link[@name="base_link"]/sensor[@name="atlas_lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[parameter_bridge-2] [WARN] [1798476846.009226759] [ros_gz_bridge]: New subscription discovered on topic '/scan', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[parameter_bridge-2] [INFO] [1798476850.331269490] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[robot_state_publisher-3] [INFO] [1798476994.425420646] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1798476994.426796822] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 192391]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 192392]
+[INFO] [gazebo-1]: process has finished cleanly [pid 192390]
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
+
+
+FILE localization_restart_1.log
+[INFO] [launch]: All log files can be found below /tmp/atlas-m5-final/roslog/2026-12-28-16-56-20-722239-Yash-193321
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [193352]
+[INFO] [amcl-2]: process started with pid [193353]
+[INFO] [lifecycle_manager-3]: process started with pid [193354]
+[lifecycle_manager-3] [INFO] [1798476981.616952289] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-3] [INFO] [1798476981.640125829] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[amcl-2] [INFO] [1798476981.687181359] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1798476981.688881760] [amcl]: Creating
+[lifecycle_manager-3] [INFO] [1798476981.815986138] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1798476981.816085062] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1798476981.816791825] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1798476981.817214262] [map_server]: Creating
+[map_server-1] [INFO] [1798476982.470434138] [map_server]: Configuring
+[map_server-1] [INFO] [1798476982.470773320] [map_io]: Loading yaml file: /home/yash_surve/amr_ws/install/amr_navigation/share/amr_navigation/maps/warehouse.yaml
+[map_server-1] [INFO] [1798476982.471362075] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1798476982.471406027] [map_io]: origin[0]: -4.136
+[map_server-1] [INFO] [1798476982.471414169] [map_io]: origin[1]: -3.101
+[map_server-1] [INFO] [1798476982.471422657] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1798476982.471430279] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1798476982.471437247] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1798476982.471445321] [map_io]: mode: trinary
+[map_server-1] [INFO] [1798476982.471453164] [map_io]: negate: 0
+[map_server-1] [INFO] [1798476982.472083947] [map_io]: Loading image_file: /home/yash_surve/amr_ws/install/amr_navigation/share/amr_navigation/maps/warehouse.pgm
+[map_server-1] [INFO] [1798476982.474164335] [map_io]: Read map /home/yash_surve/amr_ws/install/amr_navigation/share/amr_navigation/maps/warehouse.pgm: 164 X 124 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1798476982.525613502] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1798476982.528027027] [amcl]: Configuring
+[amcl-2] [INFO] [1798476982.528367806] [amcl]: initTransforms
+[amcl-2] [INFO] [1798476982.556922269] [amcl]: initPubSub
+[amcl-2] [INFO] [1798476982.604273823] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1798476982.622974892] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1798476982.623907155] [map_server]: Activating
+[map_server-1] [INFO] [1798476982.626325087] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798476982.627410296] [amcl]: Received a 164 X 124 map @ 0.050 m/pix
+[lifecycle_manager-3] [INFO] [1798476982.743498585] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1798476982.743662228] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1798476982.746230494] [amcl]: Activating
+[amcl-2] [INFO] [1798476982.746321554] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1798476982.867225162] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1798476982.867316540] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1798476982.867336066] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[amcl-2] [INFO] [1798476983.862630793] [amcl]: createLaserObject
+[amcl-2] [WARN] [1798476983.877006557] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[amcl-2] [INFO] [1798476984.222082706] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1798476984.222353843] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 56.164000 but the latest data is at time 56.126000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1798476984.222406368] [amcl]: Setting pose (56.165000): 2.242 -0.690 1.097
+[amcl-2] [INFO] [1798476984.224795602] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476984.626308853] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476985.030756408] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476985.428399776] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476985.834260526] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476986.231771355] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476986.633362956] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476987.034519136] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476987.435198125] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476987.835836132] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476988.237681314] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476988.638487546] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476989.042057994] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476989.442315593] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476989.846824353] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476990.248099134] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476990.648772461] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476991.056061328] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476992.231435457] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476992.635975040] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476993.037191383] [amcl]: Requesting no-motion update
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [lifecycle_manager-3]: sending signal 'SIGINT' to process[lifecycle_manager-3]
+[INFO] [amcl-2]: sending signal 'SIGINT' to process[amcl-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-3] [INFO] [1798476993.328859742] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-3] [INFO] [1798476993.329024683] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-3] [INFO] [1798476993.329970022] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[amcl-2] [INFO] [1798476993.330392506] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-2] [INFO] [1798476993.330548175] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-2] [INFO] [1798476993.330791115] [amcl]: Deactivating
+[amcl-2] [INFO] [1798476993.330852427] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-1] [INFO] [1798476993.334242585] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1798476993.334458581] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1798476993.334608280] [map_server]: Deactivating
+[map_server-1] [INFO] [1798476993.334667190] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798476993.341925480] [amcl]: Cleaning up
+[map_server-1] [INFO] [1798476993.345448774] [map_server]: Cleaning up
+[map_server-1] [INFO] [1798476993.345659514] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798476993.350500009] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-1] [INFO] [1798476993.373398064] [map_server]: Destroying
+[amcl-2] [INFO] [1798476993.381719015] [amcl]: Destroying
+[lifecycle_manager-3] [INFO] [1798476993.387692789] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[INFO] [map_server-1]: process has finished cleanly [pid 193352]
+[INFO] [lifecycle_manager-3]: process has finished cleanly [pid 193354]
+[INFO] [amcl-2]: process has finished cleanly [pid 193353]
+
+
+FILE localization.log
+[INFO] [launch]: All log files can be found below /tmp/atlas-m5-final/roslog/2026-12-28-16-54-05-779393-Yash-192496
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [192642]
+[INFO] [amcl-2]: process started with pid [192643]
+[INFO] [lifecycle_manager-3]: process started with pid [192644]
+[lifecycle_manager-3] [INFO] [1798476846.607931097] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-3] [INFO] [1798476846.624403661] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[amcl-2] [INFO] [1798476846.694214694] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1798476846.697452994] [amcl]: Creating
+[lifecycle_manager-3] [INFO] [1798476847.111480613] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1798476847.111601217] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1798476847.121964769] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1798476847.122489139] [map_server]: Creating
+[map_server-1] [INFO] [1798476847.124253955] [map_server]: Configuring
+[map_server-1] [INFO] [1798476847.125015647] [map_io]: Loading yaml file: /home/yash_surve/amr_ws/install/amr_navigation/share/amr_navigation/maps/warehouse.yaml
+[map_server-1] [INFO] [1798476847.127224085] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1798476847.127302287] [map_io]: origin[0]: -4.136
+[map_server-1] [INFO] [1798476847.127317049] [map_io]: origin[1]: -3.101
+[map_server-1] [INFO] [1798476847.127327291] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1798476847.127335517] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1798476847.127350861] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1798476847.127362986] [map_io]: mode: trinary
+[map_server-1] [INFO] [1798476847.127373104] [map_io]: negate: 0
+[map_server-1] [INFO] [1798476847.129802410] [map_io]: Loading image_file: /home/yash_surve/amr_ws/install/amr_navigation/share/amr_navigation/maps/warehouse.pgm
+[map_server-1] [INFO] [1798476847.140414121] [map_io]: Read map /home/yash_surve/amr_ws/install/amr_navigation/share/amr_navigation/maps/warehouse.pgm: 164 X 124 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1798476847.193676632] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1798476847.194872903] [amcl]: Configuring
+[amcl-2] [INFO] [1798476847.195215904] [amcl]: initTransforms
+[amcl-2] [INFO] [1798476847.255137103] [amcl]: initPubSub
+[amcl-2] [INFO] [1798476847.316035464] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1798476847.353697771] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1798476847.359670869] [map_server]: Activating
+[map_server-1] [INFO] [1798476847.363208393] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798476847.367046257] [amcl]: Received a 164 X 124 map @ 0.050 m/pix
+[lifecycle_manager-3] [INFO] [1798476847.495233724] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1798476847.495398899] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1798476847.496512887] [amcl]: Activating
+[amcl-2] [INFO] [1798476847.496597300] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1798476847.608433898] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1798476847.608652501] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1798476847.608932319] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[amcl-2] [INFO] [1798476848.189096408] [amcl]: createLaserObject
+[amcl-2] [INFO] [1798476850.330587692] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1798476850.333194860] [amcl]: Setting pose (4.806000): 0.174 -0.074 0.165
+[amcl-2] [INFO] [1798476850.338277323] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476850.730859808] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476850.766882546] [amcl]: Message Filter dropping message: frame 'laser_link' at time 3.965 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-2] [INFO] [1798476851.132971779] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476851.536560543] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476851.939870147] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476852.350710789] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476852.748813411] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476853.150462013] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476853.560549698] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476853.958213544] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476854.359817573] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476854.760397119] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476855.167654947] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476855.577057336] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476855.971771878] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476856.372367831] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476856.775653630] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476857.182349043] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476857.585484932] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476857.995302589] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476862.133523625] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476862.536117145] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476862.937922345] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476863.342773038] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476863.742686648] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476865.559774844] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476865.962815447] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476866.362596371] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476866.762875386] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476867.165857435] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476868.898663287] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476869.299303737] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476869.706999456] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476871.927069951] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476872.326839058] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476897.584163547] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476897.986211936] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476898.388982519] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476898.790115696] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476899.191535752] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476908.710866041] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476909.116837925] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476909.516668390] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476909.914017823] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476910.317477333] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476925.508438326] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476925.910065881] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476926.311395941] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476926.713267331] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476927.116116381] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476932.578910510] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476932.980003112] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476933.382342435] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476933.782680512] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476934.183196059] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476934.583512812] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1798476934.585540631] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 37.260000 but the latest data is at time 37.246000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1798476934.587774112] [amcl]: Setting pose (37.261000): 2.761 -0.230 -0.172
+[amcl-2] [INFO] [1798476934.593597293] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476934.986295654] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476935.390047761] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476935.792862183] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476936.194889872] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476936.598351230] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476937.000776610] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476937.400407636] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476937.801433395] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476940.290215874] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476940.691013705] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476941.092590104] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476941.498509303] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476949.003933026] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476949.404965297] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476949.805671126] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476950.206479971] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476950.615661679] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476958.099638728] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476958.495293268] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476958.898879103] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476959.299034038] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476959.700173060] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476960.093001307] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476960.497565915] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476960.903900721] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476961.303888959] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476961.701765337] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476962.105788127] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476962.505921129] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476962.908103855] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476963.306967120] [amcl]: Requesting no-motion update
+[amcl-2] [INFO] [1798476963.712668472] [amcl]: Requesting no-motion update
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [lifecycle_manager-3]: sending signal 'SIGINT' to process[lifecycle_manager-3]
+[INFO] [amcl-2]: sending signal 'SIGINT' to process[amcl-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-3] [INFO] [1798476964.101469385] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-3] [INFO] [1798476964.101672981] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-3] [INFO] [1798476964.101885167] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[map_server-1] [INFO] [1798476964.105815597] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1798476964.105993390] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1798476964.106426763] [map_server]: Deactivating
+[map_server-1] [INFO] [1798476964.106621654] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798476964.107620418] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-2] [INFO] [1798476964.107814530] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-2] [INFO] [1798476964.107912868] [amcl]: Deactivating
+[amcl-2] [INFO] [1798476964.108093661] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-1] [INFO] [1798476964.117919073] [map_server]: Cleaning up
+[map_server-1] [INFO] [1798476964.118098870] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798476964.118681800] [amcl]: Cleaning up
+[amcl-2] [INFO] [1798476964.142037927] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-1] [INFO] [1798476964.171655329] [map_server]: Destroying
+[lifecycle_manager-3] [INFO] [1798476964.173618269] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[amcl-2] [INFO] [1798476964.191818592] [amcl]: Destroying
+[INFO] [lifecycle_manager-3]: process has finished cleanly [pid 192644]
+[INFO] [map_server-1]: process has finished cleanly [pid 192642]
+[INFO] [amcl-2]: process has finished cleanly [pid 192643]

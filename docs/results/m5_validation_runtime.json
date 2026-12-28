@@ -1,0 +1,276 @@
+{
+  "alignment": {
+    "tx_m": 0.023748427801903033,
+    "ty_m": 0.025928259496984643,
+    "yaw_rad": -0.004893504471488432
+  },
+  "shutdown": [
+    {
+      "name": "localization_restart_0",
+      "rc": 0,
+      "wall_s": 0.5207599460045458
+    },
+    {
+      "name": "localization_restart_1",
+      "rc": 0,
+      "wall_s": 0.5723229930008529
+    },
+    {
+      "name": "localization_restart_1",
+      "rc": 0,
+      "wall_s": 0.5711274429995683
+    },
+    {
+      "name": "rviz",
+      "rc": 0,
+      "wall_s": 0.36633764599537244
+    },
+    {
+      "name": "ground_truth",
+      "rc": 0,
+      "wall_s": 0.16476517599949148
+    },
+    {
+      "name": "simulation",
+      "rc": 0,
+      "wall_s": 0.41575061500043375
+    }
+  ],
+  "lifecycle": {
+    "amcl": "active [3]",
+    "map_server": "active [3]"
+  },
+  "nodes": [
+    "m5_performance_probe",
+    "m5_validation",
+    "map_server",
+    "lifecycle_manager_localization",
+    "ros_gz_bridge",
+    "robot_state_publisher",
+    "m5_ground_truth",
+    "rviz",
+    "transform_listener_impl_57e18dd5f610"
+  ],
+  "scan_publishers": [
+    [
+      "ros_gz_bridge",
+      "2"
+    ]
+  ],
+  "scan_subscribers": [
+    [
+      "_NODE_NAME_UNKNOWN_",
+      "2"
+    ],
+    [
+      "rviz",
+      "2"
+    ]
+  ],
+  "map_publishers": [
+    "map_server"
+  ],
+  "restart_lifecycle_0": {
+    "amcl": "active [3]",
+    "map_server": "active [3]"
+  },
+  "restart_lifecycle_1": {
+    "amcl": "active [3]",
+    "map_server": "active [3]"
+  },
+  "tf_parents": {
+    "left_wheel_link": [
+      "base_link"
+    ],
+    "right_wheel_link": [
+      "base_link"
+    ],
+    "caster_link": [
+      "base_link"
+    ],
+    "chassis_link": [
+      "base_link"
+    ],
+    "laser_link": [
+      "base_link"
+    ],
+    "base_link": [
+      "odom"
+    ],
+    "odom": [
+      "map"
+    ]
+  },
+  "tf_publishers": [
+    "amcl",
+    "ros_gz_bridge",
+    "robot_state_publisher"
+  ],
+  "map_laser_tf": "geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=2.0132323047254563, y=-0.5820160857542834, z=0.21999999999999997), rotation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=0.4440482982624414, w=0.8960028508940303))",
+  "particle_subscribers": [
+    "rviz"
+  ],
+  "amcl_pose_subscribers": [
+    "m5_validation",
+    "rviz"
+  ],
+  "phases": [
+    {
+      "name": "stationary_init",
+      "stamp": 4.7940000000000005,
+      "wall": 44431.698533452,
+      "offset": [
+        0.15,
+        -0.1,
+        0.17
+      ]
+    },
+    {
+      "name": "stationary_convergence",
+      "stamp": 7.672,
+      "wall": 44439.699175947
+    },
+    {
+      "name": "nudge_forward_settle",
+      "stamp": 9.7,
+      "wall": 44445.505630284
+    },
+    {
+      "name": "nudge_turn_settle",
+      "stamp": 11.019,
+      "wall": 44448.927379293
+    },
+    {
+      "name": "heading_restore_settle",
+      "stamp": 12.232,
+      "wall": 44452.267289397
+    },
+    {
+      "name": "straight_settle",
+      "stamp": 23.14,
+      "wall": 44479.131165977
+    },
+    {
+      "name": "turn_90_settle",
+      "stamp": 27.205,
+      "wall": 44488.405125153
+    },
+    {
+      "name": "turn_180_settle",
+      "stamp": 34.403,
+      "wall": 44505.20731921
+    },
+    {
+      "name": "combined_settle",
+      "stamp": 37.25,
+      "wall": 44512.274245702
+    },
+    {
+      "name": "incorrect_initialpose",
+      "stamp": 37.25,
+      "wall": 44512.27579522,
+      "offset": [
+        0.4,
+        0,
+        0.4
+      ]
+    },
+    {
+      "name": "recovery_stationary",
+      "stamp": 39.381,
+      "wall": 44517.27643769
+    },
+    {
+      "name": "recovery_turn_settle",
+      "stamp": 43.159,
+      "wall": 44526.612111797
+    },
+    {
+      "name": "recovery_reverse_settle",
+      "stamp": 46.935,
+      "wall": 44535.700691799
+    },
+    {
+      "name": "recovery_final",
+      "stamp": 48.625,
+      "wall": 44539.701563408
+    },
+    {
+      "name": "restart_init_0",
+      "stamp": 51.022,
+      "wall": 44545.26238988,
+      "offset": [
+        0.15,
+        -0.1,
+        0.17
+      ]
+    },
+    {
+      "name": "restart_0",
+      "stamp": 53.911,
+      "wall": 44552.264831506
+    },
+    {
+      "name": "restart_init_1",
+      "stamp": 56.156,
+      "wall": 44557.872065594,
+      "offset": [
+        0.15,
+        -0.1,
+        0.17
+      ]
+    },
+    {
+      "name": "restart_1",
+      "stamp": 59.397,
+      "wall": 44564.87267357
+    },
+    {
+      "name": "final_zero",
+      "stamp": 60.317,
+      "wall": 44566.879675093
+    }
+  ],
+  "maps": [
+    {
+      "hash": "6a6acb3d0f426a0a090889da83c1db2e9b68a3c9b9ee28e84f924f0b1ed6d849",
+      "width": 164,
+      "height": 124,
+      "origin": [
+        -4.136,
+        -3.101
+      ],
+      "resolution": 0.05000000074505806
+    },
+    {
+      "hash": "6a6acb3d0f426a0a090889da83c1db2e9b68a3c9b9ee28e84f924f0b1ed6d849",
+      "width": 164,
+      "height": 124,
+      "origin": [
+        -4.136,
+        -3.101
+      ],
+      "resolution": 0.05000000074505806
+    },
+    {
+      "hash": "6a6acb3d0f426a0a090889da83c1db2e9b68a3c9b9ee28e84f924f0b1ed6d849",
+      "width": 164,
+      "height": 124,
+      "origin": [
+        -4.136,
+        -3.101
+      ],
+      "resolution": 0.05000000074505806
+    },
+    {
+      "hash": "6a6acb3d0f426a0a090889da83c1db2e9b68a3c9b9ee28e84f924f0b1ed6d849",
+      "width": 164,
+      "height": 124,
+      "origin": [
+        -4.136,
+        -3.101
+      ],
+      "resolution": 0.05000000074505806
+    }
+  ]
+}

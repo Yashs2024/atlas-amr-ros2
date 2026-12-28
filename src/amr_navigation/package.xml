@@ -3,7 +3,7 @@
 <package format="3">
   <name>amr_navigation</name>
   <version>0.0.0</version>
-  <description>SLAM mapping configuration and launch files for the Atlas AMR.</description>
+  <description>SLAM mapping and AMCL localization configuration and launch files for the Atlas AMR.</description>
   <maintainer email="yash.surve@todo.todo">Yash Surve</maintainer>
   <license>Apache-2.0</license>
 
@@ -12,9 +12,16 @@
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
+  <exec_depend>nav2_amcl</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>nav2_lifecycle_manager</exec_depend>
   <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>nav2_rviz_plugins</exec_depend>
   <exec_depend>rviz2</exec_depend>
+  <exec_depend>rviz_common</exec_depend>
+  <exec_depend>rviz_default_plugins</exec_depend>
   <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

@@ -1,0 +1,43 @@
+{
+  "lifecycle_map_server": "active [3]",
+  "lifecycle_amcl": "active [3]",
+  "nodes": [
+    "/amcl",
+    "/lifecycle_manager_localization",
+    "/map_server",
+    "/robot_state_publisher",
+    "/ros_gz_bridge"
+  ],
+  "scan_info": "Type: sensor_msgs/msg/LaserScan\n\nPublisher count: 1\n\nNode name: ros_gz_bridge\nNode namespace: /\nTopic type: sensor_msgs/msg/LaserScan\nTopic type hash: RIHS01_64c191398013af96509d518dac71d5164f9382553fce5c1f8cca5be7924bd828\nEndpoint type: PUBLISHER\nGID: 01.0f.d2.da.1a.a1.b7.cc.00.00.00.00.00.00.19.03\nQoS profile:\n  Reliability: BEST_EFFORT\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nSubscription count: 1\n\nNode name: amcl\nNode namespace: /\nTopic type: sensor_msgs/msg/LaserScan\nTopic type hash: RIHS01_64c191398013af96509d518dac71d5164f9382553fce5c1f8cca5be7924bd828\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.d2.da.bd.a1.8f.13.00.00.00.00.00.00.23.04\nQoS profile:\n  Reliability: BEST_EFFORT\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite",
+  "map_info": "Type: nav_msgs/msg/OccupancyGrid\n\nPublisher count: 1\n\nNode name: map_server\nNode namespace: /\nTopic type: nav_msgs/msg/OccupancyGrid\nTopic type hash: RIHS01_8d348150c12913a31ee0ec170fbf25089e4745d17035792a1ba94d6f0bc0cfc7\nEndpoint type: PUBLISHER\nGID: 01.0f.d2.da.bc.a1.a5.48.00.00.00.00.00.00.22.03\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: TRANSIENT_LOCAL\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nSubscription count: 1\n\nNode name: amcl\nNode namespace: /\nTopic type: nav_msgs/msg/OccupancyGrid\nTopic type hash: RIHS01_8d348150c12913a31ee0ec170fbf25089e4745d17035792a1ba94d6f0bc0cfc7\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.d2.da.bd.a1.8f.13.00.00.00.00.00.00.27.04\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: TRANSIENT_LOCAL\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite",
+  "map_summary": {
+    "frame_id": "map",
+    "resolution": 0.05,
+    "width": 164,
+    "height": 124,
+    "origin_x": -4.136,
+    "origin_y": -3.101
+  },
+  "amcl_pose_after_init": {
+    "frame_id": "map",
+    "x": 0.00876,
+    "y": -0.04403,
+    "qz": 0.00356,
+    "qw": 0.99999
+  },
+  "map_odom_tf": {
+    "parent": "map",
+    "child": "odom",
+    "translation": [
+      0.00876,
+      -0.04403,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.00356,
+      0.99999
+    ]
+  }
+}

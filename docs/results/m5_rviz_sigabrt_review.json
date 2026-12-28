@@ -1,0 +1,74 @@
+{
+  "domain_id": 173,
+  "partition": "atlas_sigabrt_review",
+  "mode": "stationary",
+  "rviz_ready": true,
+  "rviz_alive_before_initpose": true,
+  "rviz_log_has_opengl": true,
+  "rviz_log_no_display_error": true,
+  "amcl_pose_count": 1,
+  "particle_cloud_count": 1,
+  "odom_count": 3,
+  "amcl_pose": {
+    "x": 0.026205859445715088,
+    "y": -0.02311315071076058,
+    "z": 0.0,
+    "qx": 0.0,
+    "qy": 0.0,
+    "qz": 0.0006311355666261668,
+    "qw": 0.9999998008339285
+  },
+  "amcl_covariance": {
+    "finite": true,
+    "sym_max_err": 1.734723475976807e-18,
+    "min_eig_6x6": 0.0,
+    "min_eig_xy": 0.184531155921383,
+    "diag_xy_yaw": [
+      0.19227059234899896,
+      0.1847832257309784,
+      0.06094433311203333
+    ],
+    "valid": true
+  },
+  "rviz_alive_after_initpose": true,
+  "wall_s": 60.003,
+  "sim_s": 18.586,
+  "rtf": 0.30975,
+  "mem_peak_pct": 52.7,
+  "amcl_pose_count_final": 6,
+  "particle_cloud_count_final": 6,
+  "rviz_alive_after_rtf": true,
+  "rviz_sigabrt_in_log": false,
+  "rviz_log_tail": "[INFO] [1798479716.633720331] [rviz2]: Stereo is NOT SUPPORTED\n[INFO] [1798479716.634118762] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)\n[INFO] [1798479716.818532633] [rviz2]: Stereo is NOT SUPPORTED\n[INFO] [1798479719.063295063] [rviz2]: Trying to create a map of size 164 x 124 using 1 swatches\n[ERROR] [1798479719.080134543] [rviz2]: rviz/glsl120/indexed_8bit_image.vert\nrviz/glsl120/indexed_8bit_image.frag\n GLSL link result : \nactive samplers with a different type refer to the same texture image unit\n[INFO] [1798479723.962825553] [rviz]: Message Filter dropping message: frame 'laser_link' at time 1.532 for reason 'discarding message because the queue is full'\n[INFO] [1798479753.588298160] [rviz]: Message Filter dropping message: frame 'laser_link' at time 1.700 for reason 'the timestamp on the message is earlier than all the data in the transform cache'\n",
+  "amcl_covariance_final": {
+    "finite": true,
+    "sym_max_err": 1.734723475976807e-18,
+    "min_eig_6x6": 0.0,
+    "min_eig_xy": 0.184531155921383,
+    "diag_xy_yaw": [
+      0.19227059234899896,
+      0.1847832257309784,
+      0.06094433311203333
+    ],
+    "valid": true
+  },
+  "shutdown": [
+    {
+      "name": "rviz",
+      "rc": 0,
+      "wall_s": 0.472
+    },
+    {
+      "name": "loc",
+      "rc": 0,
+      "wall_s": 0.416
+    },
+    {
+      "name": "sim",
+      "rc": 0,
+      "wall_s": 0.416
+    }
+  ],
+  "survivors": [],
+  "clean_shutdown": true
+}

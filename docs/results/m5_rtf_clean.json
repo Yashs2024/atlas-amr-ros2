@@ -1,0 +1,47 @@
+{
+  "headless_no_rviz": {
+    "mode": "headless_no_rviz",
+    "with_rviz": false,
+    "wall_s": 60.001,
+    "sim_s": 40.146,
+    "rtf": 0.66909,
+    "mem_peak_pct": 48.77,
+    "shutdown": [
+      {
+        "name": "loc",
+        "rc": 0,
+        "wall_s": 0.366
+      },
+      {
+        "name": "sim",
+        "rc": 0,
+        "wall_s": 0.365
+      }
+    ]
+  },
+  "headless_with_rviz": {
+    "mode": "headless_with_rviz",
+    "with_rviz": true,
+    "wall_s": 60.002,
+    "sim_s": 37.321,
+    "rtf": 0.622,
+    "mem_peak_pct": 48.73,
+    "shutdown": [
+      {
+        "name": "rviz",
+        "rc": -6,
+        "wall_s": 0.0
+      },
+      {
+        "name": "loc",
+        "rc": 0,
+        "wall_s": 0.416
+      },
+      {
+        "name": "sim",
+        "rc": 0,
+        "wall_s": 0.366
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "lifecycle_map_server": "active [3]",
+  "lifecycle_amcl": "active [3]",
+  "nodes": [
+    "/amcl",
+    "/lifecycle_manager_localization",
+    "/map_server",
+    "/robot_state_publisher",
+    "/ros_gz_bridge"
+  ],
+  "amcl_pose_info": "Type: geometry_msgs/msg/PoseWithCovarianceStamped\n\nPublisher count: 1\n\nNode name: amcl\nNode namespace: /\nTopic type: geometry_msgs/msg/PoseWithCovarianceStamped\nTopic type hash: RIHS01_26432f9803e43727d3c8f668d1fdb3c630f548af631e2f4e31382371bfea3b6e\nEndpoint type: PUBLISHER\nGID: 01.0f.d2.da.40.dd.89.96.00.00.00.00.00.00.25.03\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: TRANSIENT_LOCAL\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nSubscription count: 1\n\nNode name: m52_loc_probe\nNode namespace: /\nTopic type: geometry_msgs/msg/PoseWithCovarianceStamped\nTopic type hash: RIHS01_26432f9803e43727d3c8f668d1fdb3c630f548af631e2f4e31382371bfea3b6e\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.d2.da.81.dc.55.93.00.00.00.00.00.00.15.04\nQoS profile:\n  Reliability: RELIABLE\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite",
+  "particle_cloud_info": "Type: nav2_msgs/msg/ParticleCloud\n\nPublisher count: 1\n\nNode name: amcl\nNode namespace: /\nTopic type: nav2_msgs/msg/ParticleCloud\nTopic type hash: RIHS01_193d8cb88ca2b98cd81ece15342744f054bb398ebfa8f6369914432303f42b11\nEndpoint type: PUBLISHER\nGID: 01.0f.d2.da.40.dd.89.96.00.00.00.00.00.00.24.03\nQoS profile:\n  Reliability: BEST_EFFORT\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite\n\nSubscription count: 1\n\nNode name: m52_loc_probe\nNode namespace: /\nTopic type: nav2_msgs/msg/ParticleCloud\nTopic type hash: RIHS01_193d8cb88ca2b98cd81ece15342744f054bb398ebfa8f6369914432303f42b11\nEndpoint type: SUBSCRIPTION\nGID: 01.0f.d2.da.81.dc.55.93.00.00.00.00.00.00.16.04\nQoS profile:\n  Reliability: BEST_EFFORT\n  History (Depth): UNKNOWN\n  Durability: VOLATILE\n  Lifespan: Infinite\n  Deadline: Infinite\n  Liveliness: AUTOMATIC\n  Liveliness lease duration: Infinite",
+  "amcl_pose_after_init": {
+    "frame_id": "map",
+    "x": -0.01379,
+    "y": -0.03781,
+    "qz": -0.00494,
+    "qw": 0.99999,
+    "cov_x": 0.19127,
+    "cov_y": 0.1784,
+    "cov_yaw": 0.05912
+  },
+  "particle_cloud_after_init": {
+    "frame_id": "map",
+    "num_particles": 1000
+  },
+  "map_odom_tf": {
+    "parent": "map",
+    "child": "odom",
+    "translation": [
+      -0.01379,
+      -0.03781,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      -0.00494,
+      0.99999
+    ]
+  },
+  "map_base_link_tf": {
+    "parent": "map",
+    "child": "base_link",
+    "translation": [
+      -0.01379,
+      -0.03781,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      -0.00494,
+      0.99999
+    ]
+  }
+}

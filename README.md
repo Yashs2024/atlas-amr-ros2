@@ -4,7 +4,7 @@ Autonomous indoor warehouse inspection and waypoint patrol robot simulation, bui
 
 ## Status
 
-M0, M1, M2, M3 and M4 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model (including the optional Gazebo `gpu_lidar`), and `amr_simulation` provides the integrated Gazebo Harmonic warehouse world, ROS–Gazebo bridge and RViz2 verification.
+M0, M1, M2, M3, M4 and M5 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model (including the optional Gazebo `gpu_lidar`), `amr_simulation` provides the integrated Gazebo Harmonic warehouse world, ROS–Gazebo bridge and RViz2 verification, and `amr_navigation` provides SLAM Toolbox mapping, the saved `warehouse` map, and AMCL localization.
 
 ## Platform
 
@@ -44,7 +44,7 @@ Recorded in `PROJECT_CONTEXT.md` section 2.1:
 - M2 — Simulated drive, physics, differential drive, odometry (complete)
 - M3 — LiDAR and repeatable warehouse world (complete)
 - M4 — SLAM Toolbox mapping and saved map (complete)
-- M5 — Offline map loading and AMCL localization
+- M5 — Offline map loading and AMCL localization (complete)
 - M6 — Nav2 single-goal navigation and costmaps
 - M7 — Original C++ velocity guard
 - M8 — Original Python mission manager
@@ -182,3 +182,27 @@ ros2 launch amr_simulation simulation.launch.py world:=warehouse gui:=false rviz
 ## License
 
 Apache-2.0 proposal; review licenses of any reused assets or code.
+
+
+## M5 localization validation
+
+M5 (`amr_navigation` `map_server`, `amcl`, `lifecycle_manager_localization`, `localization.launch.py`, and `localization.rviz`) is complete (2026-12-28).
+
+Launch in three clean Jazzy terminals (`source /opt/ros/jazzy/setup.bash && source ~/amr_ws/install/setup.bash`):
+
+```bash
+ros2 launch amr_simulation simulation.launch.py world:=warehouse gui:=false rviz:=false
+ros2 launch amr_navigation localization.launch.py
+rviz2 -d $(ros2 pkg prefix amr_navigation)/share/amr_navigation/rviz/localization.rviz --ros-args -p use_sim_time:=true
+```
+
+**Verified results (2026-12-28):**
+- Clean Jazzy two-worker build passed all packages; `colcon test` passed `29` results (`0` errors, `0` failures, `0` skipped).
+- Independent perimeter-feature world-to-map alignment (`+0.02375 m, +0.02593 m, -0.00489 rad`, `29 mm` perimeter RMS) kept all tested post-settle errors within limits:
+  - Straight (`2 m`): `0.03140 m` XY, `0.00857 rad` yaw.
+  - Corridor loop (`~16 m` around `shelf_south`, `151` samples): `0.04909 m` XY RMSE (≤0.10), `0.13740 m` max XY (≤0.15), `0.01944 rad` max yaw (≤0.12), final `0.03856 m` / `0.00034 rad`.
+  - Corner recovery (`2.5 m` from `+0.40 m, +0.40 rad` perturbation): converged to `0.0636 m` XY (≤0.15), `0.0018 rad` yaw (≤0.12), `sigma_yaw = 0.0826 rad` (≤0.12).
+- Ordinary motion-triggered covariance (`190` `/amcl_pose` messages without `/request_nomotion_update`): `100%` finite, symmetric (`max_err = 1.78e-15`), PSD (`min_eig_xy = 0.000883`), zero numerical warnings; restart ordinary nudge converged to `0.06283 m` / `0.02014 rad` with positive diagonal `[0.11137, 0.01093, 0.01148]`.
+- Weighted particle concentration after settling (`301` particles): `0.09797 m` / `0.08089 m` weighted XY RMS, circular resultant `R = 0.9978` / `0.9966`, and `99.34%` weight within `(0.30 m, 0.25 rad)` (note: `GEMINI_M5_DESIGN.md` specifies no formal numeric unimodality threshold).
+- TF graph (`docs/results/m5_final_tf_frames.pdf`/`.gv`): unique `map -> odom` from `/amcl`, `odom -> base_link` from `/ros_gz_bridge`, zero `slam_toolbox`, sole `/map` from `/map_server`, clean `SIGINT` shutdown (`0` survivors).
+- Performance & limitations: headless Gazebo + localization (no RViz) measured `RTF = 0.66909` (`48.77%` memory, meets `>= 0.65`). RViz-enabled runs showed lower RTF (`0.41881` with full diagnostics/motion; `0.62200` in an `env -i` run where `rviz2` aborted at startup due to missing `DISPLAY`, not a runtime/shutdown defect — with a valid display, RViz rendered `docs/images/m5_localization_validation.png` at `29 fps` and exited `rc=0` in `0.366 s`), accepted as a documented WSL2 GUI performance limitation. M6 requires explicit approval.
