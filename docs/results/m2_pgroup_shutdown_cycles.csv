@@ -1,0 +1,7 @@
+mode,gui,cycle,spawned,returncode,shutdown_s,escalated_sigterm,escalated_sigkill,survivors_count,survivors
+pgroup_sigint,false,1,True,0,0.266,False,False,0,
+pgroup_sigint,false,2,True,0,0.265,False,False,0,
+pgroup_sigint,false,3,True,0,0.265,False,False,0,
+pgroup_sigint,true,1,True,0,0.92,False,False,0,
+pgroup_sigint,true,2,True,0,0.773,False,False,0,
+pgroup_sigint,true,3,True,0,0.767,False,False,0,

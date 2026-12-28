@@ -1,0 +1,7 @@
+gui,cycle,spawned,clock_ok,returncode,shutdown_s,escalated_sigterm,escalated_sigkill,survivors_count,survivors
+false,1,True,False,0,5.44,True,False,1,99631 gz sim -r -s -v 1 /home/yash_surve/amr_ws/install/amr_simulation/share/amr_simulation/worlds/empty_warehouse.sdf
+false,2,True,True,0,5.435,True,False,1,99822 gz sim -r -s -v 1 /home/yash_surve/amr_ws/install/amr_simulation/share/amr_simulation/worlds/empty_warehouse.sdf
+false,3,True,True,0,5.384,True,False,1,99995 gz sim -r -s -v 1 /home/yash_surve/amr_ws/install/amr_simulation/share/amr_simulation/worlds/empty_warehouse.sdf
+true,1,True,True,0,5.459,True,False,3,100157 gz sim -r -v 1 /home/yash_surve/amr_ws/install/amr_simulation/share/amr_simulation/worlds/empty_warehouse.sdf | 100215 gz sim server | 100218 gz sim gui
+true,2,True,True,0,5.574,True,False,3,100424 gz sim -r -v 1 /home/yash_surve/amr_ws/install/amr_simulation/share/amr_simulation/worlds/empty_warehouse.sdf | 100475 gz sim server | 100478 gz sim gui
+true,3,True,True,0,5.499,True,False,3,100689 gz sim -r -v 1 /home/yash_surve/amr_ws/install/amr_simulation/share/amr_simulation/worlds/empty_warehouse.sdf | 100739 gz sim server | 100742 gz sim gui

@@ -1,9 +1,9 @@
 TASKS.md — Atlas AMR
 
-Project status: M0 and M1 complete. M1 checkpoint prepared for owner approval.
-Current milestone: M1 (description). M1.1 DONE. M1.2 DONE. M1.3 DONE. M1.4 DONE. M1.5 DONE. M1.G DONE.
-Next task: await owner approval before starting M2.
-Authoritative design: PROJECT_CONTEXT.md (sections 2.1, 3.1); review notes: ai_reviews/GEMINI_M1_DESIGN.md and ai_reviews/CLAUDE_M1_REVIEW.md; detailed commands and gates: PLAN.md.
+Project status: M0 and M1 complete (commit 145c5ff); M2 and M2.G complete and approved.
+Current milestone: M2 (physics and odometry). M2.1 DONE. M2.2 DONE. M2.3 DONE. M2.4 DONE. M2.5 DONE. C1 DONE. M2.G DONE.
+Next task: M2 checkpoint authorized and pending creation. M3 awaits explicit approval.
+Authoritative design: PROJECT_CONTEXT.md (sections 2.1, 3.1); review notes: ai_reviews/GEMINI_M1_DESIGN.md, ai_reviews/CLAUDE_M1_REVIEW.md, ai_reviews/CLAUDE_M2_REVIEW.md and ai_reviews/HYDROGEN_M2_INVESTIGATION.md; detailed commands and gates: PLAN.md.
 
 Task workflow
 
@@ -292,6 +292,235 @@ DONE
 2026-12-27 — M1 acceptance was finalized using owner-verified GUI model/sliders/TF evidence, isolated joint-state and TF evidence, the automated URDF suite, and a fresh TF graph artifact. No robot geometry was changed during M1 finalization. Existing URDF geometry remains unchanged and the launch/RViz configuration is corrected. Final clean build passed one package; all 8 pytest cases passed and colcon test-result reported 9 tests, 0 errors, 0 failures, 0 skipped.
 
 Blocker/next action: prepare the M1 Git checkpoint for owner approval. Do not start M2.
+
+—
+
+M2.1
+
+DONE
+
+2026-12-27 — Created the amr_simulation ament_cmake package with Apache-2.0 metadata and dependencies on amr_description, ros_gz_sim, ros_gz_bridge, robot_state_publisher, xacro, launch, launch_ros and ament_index_python. Added worlds/empty_warehouse.sdf with a 1 ms physics step, 100 m ground plane, directional sun, Physics, UserCommands and SceneBroadcaster systems. The world has no Atlas model, DiffDrive plugin or ROS bridge. Added launch/world.launch.py with gui:=true/false and gui:=false selecting the Harmonic server-only `-s` mode.
+
+Clean Jazzy build: colcon build --symlink-install --packages-up-to amr_simulation --parallel-workers 2 --cmake-clean-cache → amr_description and amr_simulation built successfully. ros2 pkg prefix amr_simulation → /home/yash_surve/amr_ws/install/amr_simulation.
+
+Validation: gz sdf -p and gz sdf --check both validated empty_warehouse.sdf. colcon test --packages-select amr_simulation --return-code-on-test-failure passed; colcon test-result --verbose → 17 tests, 0 errors, 0 failures, 0 skipped.
+
+Independent headless launch: ros2 launch amr_simulation world.launch.py gui:=false started gz sim with the installed SDF. Gazebo topics included /world/empty_warehouse/clock, /world/empty_warehouse/stats, /world/empty_warehouse/scene/info and /world/empty_warehouse/pose/info. A /world/empty_warehouse/stats sample showed sim_time=36.655 s, real_time_factor=1.000287, iteration count=36655 and 1 ms step_size.
+
+M1 and the robot description remain unchanged. M2.2 awaits owner approval.
+
+—
+
+M2.2
+
+DONE
+
+2026-12-27 — Added optional urdf/amr.gazebo.xacro and included it from urdf/amr.urdf.xacro with gazebo:=false default. Plain M1 expansion remains free of Gazebo plugin and friction tags; gazebo:=true adds the Harmonic extensions. Existing geometry, masses, inertia and wheel axes are unchanged.
+
+The Gazebo macro defines wheel friction mu1/mu2=1.0, caster friction=0.01, gz-sim-diff-drive-system and gz-sim-joint-state-publisher-system. Verified Harmonic parameters match the installed Nav2 and Gazebo examples. DiffDrive uses left_wheel_joint/right_wheel_joint, wheel separation 0.34 m, wheel radius 0.05 m, max/min linear velocity ±0.25 m/s, angular velocity ±0.8 rad/s, linear acceleration ±0.5 m/s², angular acceleration ±1.5 rad/s², odometry 25 Hz, odom/base_link frames and /model/atlas topics.
+
+Clean build: colcon build --symlink-install --packages-up-to amr_description amr_simulation --parallel-workers 2 --cmake-clean-cache → both packages finished. Plain and gazebo:=true Xacro expansions both check_urdf successfully with base_link as root and five direct children. gz sdf -p converted the Gazebo-enabled URDF and gz sdf --check reported Valid.
+
+Converted SDF fixed-joint lumping preserved a 4.2999999999999998 kg lumped base frame and collision links for caster, chassis and laser, while left/right wheel links retained 0.35 kg and inertia ixx/izz=0.0002545, iyy=0.0004375. Wheel revolute joints retained the +Y axes and 0.05 m wheel radius/collision geometry.
+
+Spawn verification: ros2 launch amr_simulation world.launch.py gui:=false, then ros2 run ros_gz_sim create -world empty_warehouse -file /tmp/atlas-m22-gazebo.urdf -name atlas -x 0 -y 0 -z 0 → Entity creation successful. After settling, Atlas pose remained at approximately x=2.56e-6 m, y=0 m and z=-5.53e-9 m with no repeated falling or bouncing. Native /model/atlas/joint_states reported left/right wheel +Y axes and near-zero velocity; /model/atlas/odometry reported odom/base_link and near-zero stationary twist.
+
+Tests: existing amr_description M1 suite passed all 8 pytest cases; amr_description/amr_simulation colcon test returned 17 additional/package test results with 0 failures.
+
+GUI verification commands:
+source /opt/ros/jazzy/setup.bash
+source /home/yash_surve/amr_ws/install/setup.bash
+ros2 launch amr_simulation world.launch.py gui:=true
+
+In a second terminal:
+source /opt/ros/jazzy/setup.bash
+source /home/yash_surve/amr_ws/install/setup.bash
+xacro $(ros2 pkg prefix amr_description)/share/amr_description/urdf/amr.urdf.xacro gazebo:=true >/tmp/atlas-m22-gazebo.urdf
+ros2 run ros_gz_sim create -world empty_warehouse -file /tmp/atlas-m22-gazebo.urdf -name atlas -x 0 -y 0 -z 0
+
+M2.3 ROS–Gazebo bridge work follows below. M2.2 robot geometry and package scope are complete.
+
+—
+
+M2.3
+
+DONE
+
+2026-12-28 — Inspected live Gazebo Transport endpoints after launching empty_warehouse and spawning Atlas. Confirmed /clock = gz.msgs.Clock, /model/atlas/cmd_vel subscriber = gz.msgs.Twist, /model/atlas/odometry = gz.msgs.Odometry, /model/atlas/tf = gz.msgs.Pose_V and /model/atlas/joint_states = gz.msgs.Model. Native TF payload contains only frame_id=odom and child_frame_id=base_link.
+
+Added config/bridge.yaml using Jazzy ros_gz_bridge config-file format: /cmd_vel geometry_msgs/msg/Twist ROS_TO_GZ; /clock rosgraph_msgs/msg/Clock, /odom nav_msgs/msg/Odometry, /tf tf2_msgs/msg/TFMessage and /joint_states sensor_msgs/msg/JointState GZ_TO_ROS. Existing CMake resource install rule installs config/. No simulation launch, ROS state publisher or other task files changed.
+
+Clean environment: env -i, source /opt/ros/jazzy/setup.bash; AMENT_PREFIX_PATH initially /opt/ros/jazzy. Build command `colcon build --symlink-install --packages-up-to amr_simulation --parallel-workers 2 --cmake-clean-cache` built amr_description and amr_simulation. Tests: existing M1 suite passed 8/8 pytest cases; amr_simulation lint/test suite passed 4/4 (flake8, lint_cmake, pep257, xmllint); colcon test-result summary 17 tests, 0 errors, 0 failures, 0 skipped.
+
+Standalone parameter_bridge with installed config created ROS topics with matching Jazzy types. Endpoint inspection found exactly one ROS publisher for /clock, /odom, /tf and /joint_states (ros_gz_bridge), exactly one /cmd_vel bridge subscription, and Gazebo's /model/atlas/cmd_vel subscriber. `/tf` contained exactly one transform, odom -> base_link; no robot_state_publisher was running, so no duplicate TF authority.
+
+Verified /clock advanced, /odom frame_id=odom and child_frame_id=base_link, /joint_states contained left_wheel_joint and right_wheel_joint, and `tf2_echo odom base_link` resolved. In simulation only, a 0.05 m/s command was published at 10 Hz for 1.5 s, then an explicit zero Twist was sent. The final odometry position was x=0.0889 m and linear/angular velocities were zero; Gazebo had an active Twist subscriber.
+
+M2.4 motion/odometry acceptance and M2.5 acceleration/pitch testing remain pending; no LiDAR, SLAM, Nav2, bridge launch integration or commit was added.
+
+—
+
+M2.4
+
+DONE
+
+2026-12-28 — Added launch/simulation.launch.py and rviz/simulation.rviz. The launch reuses world.launch.py, bridge.yaml and the optional gazebo:=true Xacro expansion. It starts Gazebo, one ros_gz_bridge, one robot_state_publisher and exactly one Atlas spawn. use_sim_time=true is set on the bridge and robot_state_publisher/RViz. gui:=true/false controls the Gazebo GUI and rviz:=true/false controls RViz. No joint_state_publisher or joint_state_publisher_gui is launched; Gazebo JointStatePublisher supplies /joint_states and robot_state_publisher converts it to TF.
+
+The spawn action waits for /world/empty_warehouse/clock before invoking ros_gz_sim create with -topic /robot_description, -name atlas and renaming disabled. Clean process shutdown is provided by the Gazebo launch on_exit_shutdown setting and normal launch process ownership.
+
+The simulation RViz config uses odom as Fixed Frame and enables Grid, RobotModel and TF displays. M1 description RViz remains unchanged and retains base_link.
+
+Clean build: colcon build --symlink-install --packages-up-to amr_simulation --parallel-workers 2 --cmake-clean-cache → amr_description and amr_simulation passed. Existing M1/M2 tests: 8 pytest cases passed; amr_simulation linters passed flake8, lint_cmake, pep257 and xmllint; colcon test-result reported 18 tests, 0 errors, 0 failures, 0 skipped.
+
+Integrated headless launch: ros2 launch amr_simulation simulation.launch.py gui:=false rviz:=false. Launch output confirmed Gazebo, ros_gz_bridge, robot_state_publisher and the spawn process. The spawn waited for /robot_description and reported Entity creation successful. Node verification found exactly one /robot_state_publisher and /ros_gz_bridge and zero joint_state_publisher or joint_state_publisher_gui nodes.
+
+/clock advanced across samples. /odom advanced and reported frame_id=odom and child_frame_id=base_link. /joint_states reported left_wheel_joint and right_wheel_joint. `/tf` had one bridge publisher and one robot_state_publisher publisher for different authorities; the bridge publishes odom -> base_link and robot_state_publisher publishes the URDF/static and wheel TF edges. `/tf_static` had one robot_state_publisher publisher.
+
+tf2_echo resolved base_link -> laser_link and base_link -> left_wheel_link. view_frames produced docs/images/frames_2026-12-28_09.41.45.pdf and .gv, showing odom -> base_link at approximately 25.325 Hz and base_link -> left/right wheel at approximately 20.328 Hz, plus caster, chassis and laser children.
+
+No M2.5 motion-acceleration/pitch test, LiDAR, SLAM or Nav2 work was added.
+
+—
+
+M2.5
+
+DONE — bounded simulation validation, 2026-12-28.
+
+Clean env -i Bash --noprofile --norc, system Jazzy only before build; install/local_setup.bash added for runtime. Isolated ROS_DOMAIN_ID=174 and GZ_PARTITION=atlas_m25_ziHvLkar. Launched simulation.launch.py gui:=false rviz:=false. Sandbox blocked sockets, so authorized runtime checks ran outside the sandbox. No motion command preceded successful simulation startup.
+
+Configured DiffDrive limits inspected in amr.gazebo.xacro: linear velocity ±0.25 m/s, angular velocity ±0.8 rad/s, linear acceleration ±0.5 m/s², angular acceleration ±1.5 rad/s². Geometry and limits needed no confirmed bug fix.
+
+Direct commands were published for 2.5 wall seconds, followed by explicit zero for 1.5 wall seconds per case. Simulation ran slower than wall time; measured moving phases lasted 1.14–1.33 simulated seconds. Plateau measurements follow.
+
+| Command v, w | Measured odom v, w | Gazebo speed magnitude, yaw rate | Wheel velocities L, R |
+| --- | --- | --- | --- |
+| +0.15, 0 | +0.15, 0 | 0.15002, 0 | +3, +3 rad/s |
+| -0.15, 0 | -0.15, 0 | 0.15049, 0 | -3, -3 rad/s |
+| 0, +0.5 | 0, +0.5 | 0.00654, +0.49136 | -1.7, +1.7 rad/s |
+| 0, -0.5 | 0, -0.5 | 0.00871, -0.49810 | +1.7, -1.7 rad/s |
+| +0.25, 0 | +0.25, 0 | 0.25044, 0 | +5, +5 rad/s |
+| -0.25, 0 | -0.25, 0 | 0.25122, 0 | -5, -5 rad/s |
+| 0, +0.8 | 0, +0.8 | 0.01407, +0.80573 | -2.72, +2.72 rad/s |
+| 0, -0.8 | 0, -0.8 | 0.00324, -0.77950 | +2.72, -2.72 rad/s |
+
+Gazebo rates are linear fits over the last 0.35 simulated seconds of each phase. Linear-rate magnitudes in reverse are positive in this column; position changes confirmed reverse direction. Turning produced small ground-truth translation (approximately 3–7 mm during each direct spin), indicating small contact drift/slip. Wheel-derived odometry does not capture that translation. Linear acceleration/braking fits over the 10–90% ramp were -0.5047 to +0.5047 m/s²; angular fits -1.5207 to +1.5144 rad/s². These fit estimates use asynchronously received odometry and clock, so small excesses over the configured limits are measurement uncertainty. Overspeed saturation beyond the approved command bounds was not exercised.
+
+Keyboard teleop used the installed teleop_twist_keyboard through a pseudo-terminal, speed:=0.15 and turn:=0.5, keys i, comma, j, l with k after each, then Ctrl-C. First forward key produced zero motion during discovery. Repeating after a longer discovery wait reached +0.15, -0.15 m/s and +0.5, -0.5 rad/s; each k phase ended at zero. Only teleop owned the command publisher during the keyboard sequence. Final explicit zero hold measured v=w=0, near-zero wheel velocity, and zero world displacement.
+
+Ground truth came from /world/empty_warehouse/pose/info, whose native message identified atlas as pose index 1. Temporary Pose_V to TFMessage bridge remapped this stream to /m25_ground_truth, separate from /tf. It drops names and timestamps, so measurements use contemporaneous /clock and a verified pose index. Maximum instantaneous XY odom/world difference was 0.01214 m. After direct sequence settling, XY error was 0.004194 m and yaw error 0.001169 rad. After the keyboard repeat, cumulative XY error was approximately 0.00529 m and yaw error 0.004274 rad. These are observed values; the approved plan defines no numerical odometry-error threshold.
+
+Sampled peak absolute pitch was 0.00005655 degrees. Chassis minimum bottom height was 0.02999982 m; caster bottom ranged -0.000000149 to -0.00000000465 m; wheel bottoms stayed within about 7 nanometres of the floor. No sampled lift, grounding, tipping or persistent bouncing occurred. Contact was inferred geometrically from the world pose and approved primitive collision shapes. Contact forces were not instrumented; short events between pose samples cannot be excluded. Pitch was evaluated during every acceleration and explicit braking phase, including reverse braking.
+
+Clock had zero backwards steps. TF showed odom -> base_link with chassis, caster, laser and both wheels as base_link children. Both wheel joint signs matched translation and rotation; full odom-to-child lookups were checked at rest. The temporary measurement bridge shared the default ros_gz_bridge node name, creating a diagnostic duplicate-name warning; it published only /m25_ground_truth. Existing simulation bridge/RSP ownership stayed intact.
+
+Evidence data: docs/results/m25_motion_2026-12-28.csv (approximately 25 Hz downsample, phase labels and telemetry). Raw data, analysis scripts and teleop log remain in /tmp/atlas-m25.ziHvLkar, which is temporary. No video/interactive human keyboard observation was captured.
+
+Regression commands: colcon build --symlink-install --packages-up-to amr_simulation --parallel-workers 2 --cmake-clean-cache passed both packages. colcon test --packages-select amr_description amr_simulation --return-code-on-test-failure --executor parallel --parallel-workers 2 initially failed xmllint because the ROS schema download was blocked. Retrying with network access passed both packages. colcon test-result --verbose reported 18 tests, 0 errors, 0 failures, 0 skipped.
+
+Shutdown evidence: final zero was verified before stopping the isolated launch and diagnostic bridge. RSP and bridges exited cleanly. Gazebo exceeded the launch SIGINT grace period and required SIGTERM (exit -15). This shutdown limitation remains recorded for review.
+
+M2.5 qualitative motion/stability criteria met within the sampled headless test; however, conditional review (`ai_reviews/CLAUDE_M2_REVIEW.md`) identified an ~8.9–10.3% keyboard-spin yaw discrepancy in `docs/results/m25_motion_2026-12-28.csv`, untested combined/2 m/over-limit maneuvers, and unverified Gazebo shutdown cleanup.
+
+M2 Conditional Investigation (Hydrogen, 2026-12-28 — production files untouched, no commit):
+
+- Full report: `ai_reviews/HYDROGEN_M2_INVESTIGATION.md`. Diagnostic scripts preserved in `docs/diagnostics/`; results in `docs/results/`.
+- Re-analysis of M2.5 logs (`docs/diagnostics/analyze_m25_csv.py`): straight moves had 0.000–0.001% rest-to-rest XY error; original scripted spins had +0.366% to +0.476% yaw error (7.2–10.6 mm XY span); original keyboard spins had +10.294% (`eff_sep = 0.375 m`, 0 mm drift) on 3 spins and +8.927% on `keyboard_repeat/key_cw` (`teleop_raw.json` continued at `world_yaw = +0.14633 rad`).
+- New 3x CCW + 3x CW 360° rotations (`docs/diagnostics/diag_360_rotations.py`, `docs/results/m2_360_rotations_summary.csv`, timestamped `PoseArray` ground truth, yaw-unwrapped): did not reproduce the +10.294% under-rotation; instead showed consistent -0.244% to -0.296% over-rotation (`eff_sep ≈ 0.3391 m`, `21.5–22.2 mm` XY orbit span, peak pitch 0.000057°). `ccw_360_1` reached 6.073 rad due to ~0.25 s startup bridge latency.
+- Command comparison (`docs/diagnostics/diag_cmd_comparison.py`, `docs/results/m2_cmd_comparison_summary.csv`): under identical `±0.5 rad/s`, `1.5 rad/s²`, and 4.00 s conditions, `script_20hz`, `script_1shot`, and `teleop_twist_keyboard` matched to 4 decimals before linear drive (-0.248% CCW / -0.262% CW, ~16.1 mm span) and shifted together after `0.15 m/s` forward/reverse to -1.10% to -1.53% (`eff_sep = 0.3348–0.3363 m`, 4.7–6.2 mm span), disproving command-source/frequency causation.
+- Motion suite (`docs/diagnostics/diag_motion_suite.py`, `docs/results/m2_motion_suite_summary.csv`): 2 m straight achieved 1.92100 m fwd / 2.00025 m rev with 0.00000 m local XY error; combined `(0.25, +0.8)` reached -2.611% yaw error and 22.98 mm XY error (`comb_015_m05`: -2.088%, 20.52 mm); over-limit commands `(1.0, 2.0)` / `(-1.0, -2.0)` clamped to `±0.250 m/s` and `±0.800 rad/s` (peak pitch 0.000001°).
+- Shutdown cycles (`m2_shutdown_cycles.csv`, `m2_pgroup_shutdown_cycles.csv`): PID-only `SIGINT` (non-TTY launch stop) escalated to `SIGTERM` (`exit -15`) and left orphan `gz sim` processes in 6/6 cycles (1 headless, 3 GUI); process-group `SIGINT` exited cleanly (`exit -2`) with 0 survivors in 6/6 cycles.
+- Live rates & RTF: `/joint_states` published at 990.01 Hz sim (962.82 Hz wall, ignoring `<update_rate>25</update_rate>`); `/odom` at 25.00 Hz sim; `/clock` at 997.30 Hz sim; RTF 0.9725–1.0006.
+- Incomplete / unproven: `docs/diagnostics/diag_wheel_physics_scratch.py` (`m2_scratch_wheel_physics_summary.csv`) recorded 0 motion/contacts due to bridge `/cmd_vel` mapping and Gazebo contact topic scoping before scratch experiments were halted. Narrow 4 mm cylinder hypothesis, friction sensitivity, and caster normal force remain unproven.
+
+M2.G video/checkpoint acceptance remains pending fixes/owner review. No commit created. M3 awaits explicit approval.
+
+M2 A1 — Gazebo shutdown
+
+DONE (2026-12-28). Hydrogen recorded Gazebo survivors in all six PID-only baseline runs. The installed Jazzy gz_sim.launch.py uses shell=True. ROS launch signals its direct child, and the shell could exit while Gazebo continued running. simulation.launch.py already includes world.launch.py for both modes. The shared world launch now executes gz sim directly with shell=False, preserving Harmonic 8, run mode, optional -s and shutdown on Gazebo exit. Harmonic handles its own GUI and server children.
+
+Clean Jazzy build from /opt/ros/jazzy with colcon build --symlink-install --packages-up-to amr_simulation --parallel-workers 2 --cmake-clean-cache finished both packages. colcon test --packages-select amr_description amr_simulation --parallel-workers 2 --return-code-on-test-failure and colcon test-result --verbose passed 18 results, 0 errors, 0 failures, 0 skipped. This included the eight URDF cases and simulation linters.
+
+Adapted the existing shutdown diagnostics in a temporary harness. Ran ros2 launch amr_simulation simulation.launch.py gui:=false/true rviz:=false in a fresh session and Gazebo partition per cycle. Required Atlas creation within 30 s and two world clock messages within 8 s. Confirmed live Gazebo processes including both GUI and server in GUI mode. Sent SIGINT to the launch PID alone with non-TTY stdin or to its process group with PTY stdin. Shutdown timeout was 12 s. Times measure signal to launch exit.
+
+| Signal | Headless seconds | GUI seconds |
+| --- | --- | --- |
+| Launch PID | 0.215, 0.215, 0.215 | 1.168, 0.818, 0.667 |
+| Process group | 0.215 | 0.619 |
+
+All eight launch processes returned 0. Gazebo exited cleanly in every log. No SIGTERM/SIGKILL escalation or survivors at 0.8 s or delayed recheck. Checked session IDs and inherited GZ_PARTITION tags in /proc, including detached children. The preliminary harness flagged the normal ROS SIGINT/SIGTERM handler banner. The recorded rerun checked actual escalation messages and exit status. Temporary logs and harness are under /tmp/atlas-a1.wVLueqgr.
+
+Owner requested no commit. M2 remains conditional pending separate review and gate evidence.
+
+—
+
+C1 — Gazebo-only 4 mm wheel collision width
+
+DONE (2026-12-28). Owner-approved production change implemented after the Hydrogen A/B evidence. Visual wheel width remains 0.035 m and radius 0.050 m. Wheel separation remains 0.340 m, mass/inertia, joint axes and planned Nav2 footprint are unchanged. gazebo:=false keeps the original 0.035 m collision cylinder. gazebo:=true uses the clear wheel_collision_width parameter set to 0.004 m.
+
+test_urdf.py explicitly expands both modes and validates: default collision 0.035 m, Gazebo collision 0.004 m, Gazebo visual 0.035 m, 0.050 m collision radius and matching origins. The existing positive-mass, inertia, ground-contact, joint-axis, hierarchy and composite-COM assertions remain active.
+
+Clean Jazzy validation:
+- colcon build --symlink-install --packages-up-to amr_simulation --parallel-workers 2 --cmake-clean-cache passed amr_description and amr_simulation.
+- Default and Gazebo Xacro expansions passed check_urdf.
+- Gazebo-expanded URDF passed gz sdf -p and gz sdf --check.
+- Converted SDF has 0.0040000000000000001 m collision cylinders and 0.035000000000000003 m visual cylinders. Wheel radius, +Y revolute axes, 0.35 kg mass, ixx/izz=0.0002545 and iyy=0.0004375 are unchanged.
+- colcon test passed 9 URDF pytest cases and 4 amr_simulation lints; colcon test-result reported 19 tests, 0 errors, 0 failures, 0 skipped.
+- Integrated gui:=false rviz:=false launch spawned Atlas once successfully and reported stationary odom/joint-state output with no extra joint publishers.
+
+Evidence: docs/results/m2_ab_wheel_width_summary.csv and ai_reviews/HYDROGEN_M2_INVESTIGATION.md. B improves the tested 360° and combined-arc measurements versus A, while visual/collision wheel faces differ by 15.5 mm per face. The original M2.5 10.294% yaw event was not reproduced in fresh A/B runs; the exact root cause remains unconfirmed.
+
+No joint-state publishing, other physics parameters, M3 or Nav2 behavior was changed. No commit was created.
+
+—
+
+JointStatePublisher 990 Hz investigation
+
+DONE — Harmonic limitation documented, 2026-12-28.
+
+- C1 baseline passed: 9 URDF pytest cases and 19 package test results earlier; no implementation changes were needed for C1.
+- Installed Harmonic examples support `<update_rate>` on gz-sim-joint-state-publisher-system, including 25/30 Hz examples. The Atlas plugin currently retains the established 25 Hz request.
+- Live 25 Hz/30 Hz test: changing only `<update_rate>` from 25 to 30 did not reduce publishing. During a 10-second ROS `/joint_states` sample, measured averages were approximately 780–825 Hz (windowed final average about 810 Hz), with 1 ms-class intervals. The 30 Hz setting was reverted to 25 Hz.
+- `ros2 topic info /joint_states` found one publisher; `/odom` and TF remained functional. A 3-second 0.05 m/s command moved Atlas to x≈0.12965 m, and an explicit zero command produced zero linear/angular twist. TF lookups resolved odom -> base_link and base_link -> left_wheel_link.
+- No supported 30–50 Hz effect is implemented in this Harmonic build. No custom throttling node or physics-timestep change was added.
+- Existing working 25 Hz plugin configuration and Gazebo 1 ms physics timestep are retained.
+
+Final M2 acceptance — 2026-12-28
+
+DONE. The owner approved M2 closure and the historical +10.294% yaw event remains a documented unresolved simulation anomaly, not a confirmed fixed root cause. The joint-state 780–825 Hz wall-time observation and GUI timeout limitation are accepted and documented. Controlled-motion video was manually recorded.
+
+Built from system Jazzy in fresh /tmp/atlas-final.KMIy6KSZ/build and install directories using colcon build --build-base /tmp/atlas-final.KMIy6KSZ/build --install-base /tmp/atlas-final.KMIy6KSZ/install --symlink-install --parallel-workers 2. Both packages passed. All existing tests ran against that install with two workers. colcon test-result --test-result-base /tmp/atlas-final.KMIy6KSZ/build --verbose reported 19 results, 0 errors, 0 failures, 0 skipped, including 9 URDF pytest cases and simulation lint. An initial test command omitted its temporary path variable and failed before executing tests. The corrected full run passed.
+
+Expanded default URDF is structurally identical to M1 checkpoint 145c5ff. Gazebo mode differs only in its simulation tags and two collision cylinder widths. Default collision and both visual widths are 0.035 m. Gazebo collision width is 0.004 m. Radius 0.05 m, separation 0.34 m, axes, link masses, inertia, chassis/caster/laser geometry and total 5 kg mass were preserved. Both expansions passed check_urdf, and converted Gazebo SDF passed gz sdf --check.
+
+Reused diag_motion_suite.py logic with timestamped PoseArray ground truth, dynamically verified atlas pose index, rest-to-rest endpoints and unwrapped yaw. The final headless repeat included bounded CW/CCW turns, forward/reverse 8 s steps at ±0.25 m/s, four 2 s combined arcs at (0.25,±0.8) and (0.15,±0.5), and four 1.5 s over-limit commands up to ±1 m/s and ±2 rad/s. Each move had an explicit zero stop and at least 0.5 s of rest. Data and adapted diagnostic are preserved in docs/results/m2_final_acceptance_summary.csv, docs/results/m2_final_acceptance_timeseries.csv, docs/results/m2_final_acceptance_runtime.log and docs/diagnostics/diag_final_m2_acceptance.py. Existing full-turn A/B evidence was reused.
+
+| Check | Actual result |
+| --- | --- |
+| Forward/reverse straight distance | 1.99500 / 2.00100 m, odometry matched Gazebo to 5 decimal places |
+| CW/CCW bounded yaw error | -0.0870% / -0.0003% |
+| Four combined-arc yaw errors | +0.0889%, -0.3292%, +0.3050%, -0.5254% |
+| Maximum distance error, all applicable moves | 0.3540%, passes ≤1% |
+| Maximum yaw error, all applicable turns | 0.5254%, passes ≤2% |
+| Maximum combined-arc local endpoint error | 2.38 mm |
+| Over-limit clamping | ±0.250 m/s and ±0.800 rad/s |
+| All explicit stops | Zero odometry velocity and wheel rates below 0.0001 rad/s |
+| Peak sampled pitch | 0.00005632 degrees |
+| Minimum chassis clearance | 0.029999817 m |
+| Caster bottom range | -1.4863e-7 to -4.6514e-9 m |
+| Wheel bottoms | Approximately -6.65e-9 to -6.00e-9 m |
+| Sampled RTF, repeat start/end | 0.7679 / 0.9411 |
+
+Distance percentage compares rest-to-rest displacement magnitudes for translating phases. Yaw percentage compares accumulated absolute yaw change when rotation exceeds 0.05 rad. Pure-spin translational drift has no nonzero intended-distance denominator. Ground-truth/odometry stamps were preserved, with up to 0.369 s receipt skew during motion. Accuracy is judged after settling. First commands experienced discovery latency, so command duration alone does not establish traveled distance. Final cumulative world/odom difference was approximately 18.4 mm XY and 0.01364 rad yaw, distinct from the per-maneuver threshold calculations. Collision heights support no sampled lift, grounding or tipping, with contact forces unmeasured.
+
+Integrated gui:=true rviz:=true showed a live RViz window and OpenGL 4.5. All odom-to-model TF lookups resolved during motion. /clock, /odom and /joint_states each had one bridge publisher, /tf had the bridge plus RSP for their separate edges, and /tf_static had one RSP. Separate GUI+RViz cycles passed PID-only SIGINT in 1.339 s and process-group SIGINT in 1.712 s, launch return 0, no escalation and zero session/partition survivors. This extends the prior eight A1 cycles with RViz disabled.
+
+The initial GUI motion suite hit its time bound and its final-zero cleanup failed after rclpy had shut down. Its partial log is retained. The completed repeat supplied every explicit zero stop, including the final hold. Final headless Gazebo/RSP/bridge stopped cleanly with SIGINT and no surviving simulator processes. The temporary ground-truth ros2 run wrapper initially retained its child after SIGINT. Sending SIGINT directly to that identified diagnostic child stopped it and its wrapper. Final checks found neither PID remaining. The initial GUI timeout used SIGTERM and is excluded from clean-SIGINT acceptance claims.
+
+Known limitations remain. JointStatePublisher ignores the requested 25 Hz here, with prior measurements near 990 Hz simulation time and 780–825 Hz wall time. RSP separately throttles TF. The historical +10.294% yaw event was not reproduced in fresh A/B or final production tests, and its exact cause remains unconfirmed. The approved narrow collision lies 15.5 mm inside each visual wheel face. DiffDrive retains the last command until explicit zero.
+
+M2.G — DONE
+
+Owner approved closure on 2026-12-28. Controlled-motion video was manually recorded. The final numerical evidence, unresolved historical yaw anomaly, Harmonic joint-state frequency limitation and GUI timeout evidence remain documented. The M2 checkpoint is authorized; M3 requires explicit approval.
 
 Issue template
 

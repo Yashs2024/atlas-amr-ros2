@@ -4,7 +4,7 @@ Autonomous indoor warehouse inspection and waypoint patrol robot simulation, bui
 
 ## Status
 
-M0 and M1 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model, display launch and RViz2 configuration.
+M0, M1 and M2 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model, and `amr_simulation` provides the integrated Gazebo Harmonic, bridge and RViz verification.
 
 ## Platform
 
@@ -100,6 +100,46 @@ colcon test --packages-select amr_description --return-code-on-test-failure
 ```
 
 The TF graph artifact is stored in `docs/images/frames_2026-12-27_20.55.43.pdf` and `docs/images/frames_2026-12-27_20.55.43.gv`.
+
+## M2 acceptance results
+
+The current production simulation passed a fresh Jazzy two-worker build and all
+19 regression results on 2026-12-28. Timestamped Gazebo ground truth verified
+bounded forward/reverse, clockwise/counterclockwise and combined motion. Maximum
+per-maneuver errors were **0.354% distance** and **0.5254% yaw**, within the
+requested 1% and 2% thresholds. Straight runs measured 1.99500 m forward and
+2.00100 m reverse. Over-limit commands clamped to ±0.25 m/s and ±0.8 rad/s.
+Explicit zero commands stopped motion.
+
+The default model retains 35 mm wheel collisions. Gazebo mode uses the approved
+4 mm collision cylinders, retaining 35 mm visuals, 50 mm radius, 340 mm
+separation, mass and inertia. Each collision face ends 15.5 mm inside its visual
+face. Sampled peak pitch was 0.00005632 degrees and chassis clearance remained
+at least 29.9998 mm.
+
+Gazebo and RViz ran together with valid TF. Integrated PID-only and process-group
+SIGINT shutdown checks passed with zero survivors. All numerical results and
+partial-run limitations are recorded in [TASKS.md](TASKS.md). Measurements are in
+[the final summary](docs/results/m2_final_acceptance_summary.csv) and
+[timestamped data](docs/results/m2_final_acceptance_timeseries.csv).
+
+Harmonic ignores the requested 25 Hz joint-state rate in this installation.
+Prior measurements were near 990 Hz in simulation time, with lower wall-time
+rates. The historical 10.294% yaw event remains unexplained and was not reproduced
+in fresh A/B or final production checks. Accuracy thresholds apply per maneuver,
+with rest-to-rest comparisons. Contact-force verification remains outside this
+geometric stability check.
+
+M2 is approved complete. The controlled-motion video was manually recorded.
+The historical yaw anomaly remains documented as unresolved, and the
+joint-state-rate and GUI timeout limitations are explicitly accepted. M3
+awaits explicit approval.
+
+Run the installed simulation after sourcing Jazzy and this workspace.
+
+```bash
+ros2 launch amr_simulation simulation.launch.py gui:=true rviz:=true
+```
 
 ## License
 

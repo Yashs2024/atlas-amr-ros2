@@ -142,6 +142,31 @@ Do not treat the test velocity guard as a real emergency stop or human-safety sy
 - Automated URDF validation is mandatory before every description change. It must confirm: positive link mass, valid positive-definite inertia matrix, correct wheel joint axes, ground contact (wheels/caster touch the floor, no chassis intersection), and composite CoM within chassis bounds consistent with the recorded CoM offset. check_urdf (or equivalent) must pass cleanly.
 - M2 requirements: record acceleration limits and pitch testing (chassis pitch under acceleration/deceleration and caster contact under pitch) as M2 acceptance requirements. Do not treat these as M1 deliverables.
 
+### 3.2 Approved simulation wheel-collision approximation
+
+The Gazebo-enabled model uses a parameterized simulation collision cylinder width
+of `0.004 m` (`wheel_collision_width`) for both drive wheels. The visual cylinder
+remains `0.035 m` (`wheel_width`) and the non-Gazebo URDF retains the original
+`0.035 m` wheel collision. Simulation-only use is selected by `gazebo:=true`;
+`gazebo:=false` preserves the validated M1 geometry.
+
+A/B evidence is recorded in `docs/results/m2_ab_wheel_width_summary.csv` and
+was reviewed in `ai_reviews/HYDROGEN_M2_INVESTIGATION.md`. In the tested 4 mm
+variant, post-preconditioning 360° runs showed approximately `0.0027%` to
+`0.0076%` yaw magnitude error and `1.08–1.32 mm` XY drift. Combined arcs stayed
+within approximately `0.161%` yaw error and `0.81–2.90 mm` XY error. The 35 mm
+variant showed larger tested regime shifts and combined-arc error.
+
+The 4 mm collision approximation is a simulation correction, not a change to
+visual geometry, wheel radius `0.050 m`, wheel separation `0.340 m`, wheel mass,
+inertia, joint axes or the planned Nav2 footprint. Each 4 mm collision cylinder
+ends `15.5 mm` inside each corresponding 35 mm visual wheel face.
+
+The original M2.5 `10.294%` keyboard yaw event was not reproduced in fresh
+controlled runs or in the 35 mm/4 mm A/B experiment. Its exact root cause remains
+unconfirmed; the 4 mm result should therefore be treated as an empirical
+simulation approximation rather than proof of the original contact-edge mechanism.
+
 4. Target repository tree (planned, not generated yet)
 
 amr_ws/

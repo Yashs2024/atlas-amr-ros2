@@ -34,6 +34,19 @@ def urdf_root():
     return ET.fromstring(proc.stdout)
 
 
+@pytest.fixture(scope="module")
+def gazebo_urdf_root():
+    share = get_package_share_directory("amr_description")
+    xacro_path = f"{share}/urdf/amr.urdf.xacro"
+    proc = subprocess.run(
+        ["xacro", xacro_path, "gazebo:=true"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return ET.fromstring(proc.stdout)
+
+
 def _links(root):
     return {link.get("name"): link for link in root.findall("link")}
 
@@ -246,6 +259,25 @@ def test_wheel_joint_axes(urdf_root):
         cylinder = collision.find("geometry/cylinder")
         assert float(cylinder.get("radius")) == pytest.approx(0.05)
         assert float(cylinder.get("length")) == pytest.approx(0.035)
+
+
+def test_gazebo_wheel_collision_width(urdf_root, gazebo_urdf_root):
+    """Default keeps visual/collision matched; Gazebo uses the approved 4 mm approximation."""
+    for wheel in ("left_wheel_link", "right_wheel_link"):
+        default_visual = _links(urdf_root)[wheel].find("visual/geometry/cylinder")
+        default_collision = _links(urdf_root)[wheel].find("collision/geometry/cylinder")
+        assert float(default_visual.get("length")) == pytest.approx(0.035)
+        assert float(default_collision.get("length")) == pytest.approx(0.035)
+
+        gazebo_visual = _links(gazebo_urdf_root)[wheel].find("visual/geometry/cylinder")
+        gazebo_collision = _links(gazebo_urdf_root)[wheel].find("collision/geometry/cylinder")
+        assert float(gazebo_visual.get("length")) == pytest.approx(0.035)
+        assert float(gazebo_collision.get("length")) == pytest.approx(0.004)
+        assert float(gazebo_collision.get("radius")) == pytest.approx(0.05)
+
+        visual_origin = _links(gazebo_urdf_root)[wheel].find("visual/origin")
+        collision_origin = _links(gazebo_urdf_root)[wheel].find("collision/origin")
+        assert visual_origin.attrib == collision_origin.attrib
 
 
 def test_frame_hierarchy(urdf_root):

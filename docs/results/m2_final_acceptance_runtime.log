@@ -1,0 +1,165 @@
+FILE motion_repeat.log
+
+test             cmd(v,w)     max_odom(v,w)  odom_dxy   gt_dxy end_xy_err odom_dyaw   gt_dyaw   dyaw%  pitch_deg
+ccw_360          (+0.00,+0.80) (-0.000,+0.800)  0.00000  0.00101    0.00101  +1.20960  +1.20960  -0.000   0.000056
+cw_360           (+0.00,-0.80) (-0.000,-0.800)  0.00000  0.00121    0.00121  -1.67840  -1.67986  -0.087   0.000000
+straight_2m_fwd  (+0.25,+0.00) (+0.250,-0.000)  1.99500  1.99500    0.00000  -0.00000  -0.00000     nan   0.000001
+straight_2m_rev  (-0.25,+0.00) (-0.250,+0.000)  2.00100  2.00100    0.00000  +0.00000  +0.00000     nan   0.000001
+comb_025_p08     (+0.25,+0.80) (+0.250,+0.800)  0.44942  0.44969    0.00175  +1.60400  +1.60258   0.089   0.000001
+comb_025_m08     (+0.25,-0.80) (+0.250,-0.800)  0.44698  0.44581    0.00238  -1.59280  -1.59806  -0.329   0.000001
+comb_015_p05     (+0.15,+0.50) (+0.150,+0.500)  0.28769  0.28826    0.00117  +1.00000  +0.99696   0.305   0.000001
+comb_015_m05     (+0.15,-0.50) (+0.150,-0.500)  0.28756  0.28711    0.00115  -0.99950  -1.00478  -0.525   0.000001
+over_lin_pos     (+1.00,+0.00) (+0.250,-0.000)  0.37300  0.37300    0.00000  -0.00000  -0.00000     nan   0.000001
+over_ang_pos     (+0.00,+2.00) (-0.000,+0.800)  0.00000  0.00005    0.00005  +1.19840  +1.20324  -0.402   0.000001
+over_comb_pos    (+1.00,+2.00) (+0.250,+0.800)  0.35285  0.35215    0.00121  +1.19920  +1.20157  -0.197   0.000001
+over_comb_neg    (-1.00,-2.00) (-0.250,-0.800)  0.34015  0.33895    0.00121  -1.15040  -1.15479  -0.380   0.000001
+
+RTF start: 0.7679, RTF end: 0.9411
+Saved /tmp/atlas-final.KMIy6KSZ/m2_final_summary.csv and /tmp/atlas-final.KMIy6KSZ/m2_final_timeseries.csv
+FINAL {'sim_t': 72.767, 'odom_stamp': 72.767, 'gt_stamp': 72.756, 'phase': 'over_comb_neg_stop', 'cmd_v': 0.0, 'cmd_w': 0.0, 'odom_x': 1.769303180267498, 'odom_y': 0.16681471581926186, 'odom_yaw': 0.7900999979112863, 'odom_v': 0.0, 'odom_w': 0.0, 'gt_x': 1.768917245486044, 'gt_y': 0.14841535875970466, 'gt_z': -6.101281248780845e-09, 'gt_roll': -1.1190114893291297e-10, 'gt_pitch': 2.5165419990998624e-09, 'gt_yaw': 0.7764567242454307, 'jvel_l': 1.5684935297885503e-17, 'jvel_r': -2.0706218164984153e-18}
+
+
+FILE result_analysis.log
+ccw_360 distance% nan yaw% -0.0003 xy 0.00101
+cw_360 distance% nan yaw% -0.087 xy 0.00121
+straight_2m_fwd distance% 0.0 yaw% nan xy 0.0
+straight_2m_rev distance% 0.0 yaw% nan xy 0.0
+comb_025_p08 distance% -0.06 yaw% 0.0889 xy 0.00175
+comb_025_m08 distance% 0.2623 yaw% -0.3292 xy 0.00238
+comb_015_p05 distance% -0.1968 yaw% 0.305 xy 0.00117
+comb_015_m05 distance% 0.1573 yaw% -0.5254 xy 0.00115
+over_lin_pos distance% 0.0 yaw% nan xy 0.0
+over_ang_pos distance% nan yaw% -0.402 xy 5e-05
+over_comb_pos distance% 0.1987 yaw% -0.1975 xy 0.00121
+over_comb_neg distance% 0.354 yaw% -0.3802 xy 0.00121
+max errors 0.354 0.5254
+all stops passed
+stamp skew max 0.3689999999999998
+positive GT timestamp samples 1382
+max pitch 5.631884067867868e-05
+clearances min max [(-1.4862525284965733e-07, -4.651399529431721e-09), (0.029999816969176554, 0.029999993831663165), (-6.636682502170199e-09, -5.995806809377946e-09), (-6.6544434129678365e-09, -5.9971926383295404e-09)]
+
+
+FILE probe.log
+NODES ['ros_gz_bridge', 'robot_state_publisher', 'rviz2', 'transform_listener_impl_5cec7119ac70', 'final_gt_bridge', 'final_tf_probe', 'diag_motion_suite']
+TF base_link geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=2.5568491122422583e-06, y=1.7692117747268124e-13, z=0.0), rotation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=-0.42261245380908535, w=0.9063104952969836))
+TF chassis_link geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=2.5568491122422583e-06, y=1.7692117747268124e-13, z=0.0), rotation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=-0.42261245380908535, w=0.9063104952969836))
+TF caster_link geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=-0.09320307017767224, y=0.11107524967598878, z=0.015), rotation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=-0.42261245380908535, w=0.9063104952969836))
+TF laser_link geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=2.5568491122422583e-06, y=1.7692117747268124e-13, z=0.22), rotation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=-0.42261245380908535, w=0.9063104952969836))
+TF left_wheel_link geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=0.1302287116414434, y=0.1092755627212346, z=0.05), rotation=geometry_msgs.msg.Quaternion(x=0.09506867364669651, y=0.20387883963989445, z=-0.4117805646282911, w=0.8830810453364708))
+TF right_wheel_link geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=-0.13022359794321892, y=-0.10927556272088075, z=0.05), rotation=geometry_msgs.msg.Quaternion(x=-0.09504761633066089, y=-0.20383368132438845, z=-0.4117854256094985, w=0.8830914699187232))
+PUBS /cmd_vel [('diag_motion_suite', '/')]
+PUBS /odom [('ros_gz_bridge', '/')]
+PUBS /clock [('ros_gz_bridge', '/')]
+PUBS /joint_states [('ros_gz_bridge', '/')]
+PUBS /tf [('ros_gz_bridge', '/'), ('robot_state_publisher', '/')]
+PUBS /tf_static [('robot_state_publisher', '/')]
+
+
+FILE windows.log
+
+xwininfo: Window id: 0x438 (the root window) (has no name)
+
+  Root window id: 0x438 (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     10 children:
+     0x200053 (has no name): ()  1276x897+-63+-23  +-63+-23
+        1 child:
+        0x600106 "/tmp/atlas-final.KMIy6KSZ/install/amr_simulation/share/amr_simulation/rviz/simulation.rviz* - RViz": ("rviz2" "rviz2")  1200x800+38+59  +-25+36
+           1 child:
+           0x600013 "rviz2": ("rviz2" "rviz2")  751x714+433+59  +408+95
+              1 child:
+              0xc00004 (has no name): ()  751x714+0+0  +408+95
+     0x200052 (has no name): ()  1076x942+927+-27  +927+-27
+        1 child:
+        0xa00012 "Gazebo Sim": ("gz-sim-gui" "Gazebo GUI")  1000x845+38+59  +965+32
+           1 child:
+           0xe00002 (has no name): ()  1x1+0+0  +965+32
+     0xa00014 "Gazebo GUI": ()  1x1+0+0  +0+0
+     0x800001 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0xc00002 (has no name): ()  1x1+0+0  +0+0
+     0xa00004 "Qt Selection Owner for gz-sim-gui": ()  3x3+0+0  +0+0
+     0x600008 "rviz2": ()  1x1+0+0  +0+0
+     0x600004 "Qt Selection Owner for rviz2": ()  3x3+0+0  +0+0
+     0x200027 "Weston WM": ()  10x10+0+0  +0+0
+     0x200002 (has no name): ()  8192x8192+0+0  +0+0
+     0x200001 (has no name): ()  10x10+0+0  +0+0
+
+
+
+FILE gui_cycles.log
+True_1_644a9e 131106 {131106: '/usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch amr_simulation simulation.launch.py gui:=true rviz:=true ', 131118: 'gz sim -r -v 1 /tmp/atlas-final.KMIy6KSZ/install/amr_simulation/share/amr_simulation/worlds/empty_warehouse.sd', 131119: '/opt/ros/jazzy/lib/ros_gz_bridge/parameter_bridge --ros-args -r __node:=ros_gz_bridge --params-file /tmp/launc', 131120: '/opt/ros/jazzy/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher --p', 131122: '/opt/ros/jazzy/lib/rviz2/rviz2 -d /tmp/atlas-final.KMIy6KSZ/install/amr_simulation/share/amr_simulation/rviz/s', 131188: 'gz sim server                                                                                                 ', 131191: 'gz sim gui                                                                                                    '}
+RESULT True_1_644a9e pid 0 1.339 False {}
+True_4_65107f 131368 {131368: '/usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch amr_simulation simulation.launch.py gui:=true rviz:=true ', 131375: 'gz sim -r -v 1 /tmp/atlas-final.KMIy6KSZ/install/amr_simulation/share/amr_simulation/worlds/empty_warehouse.sd', 131376: '/opt/ros/jazzy/lib/ros_gz_bridge/parameter_bridge --ros-args -r __node:=ros_gz_bridge --params-file /tmp/launc', 131377: '/opt/ros/jazzy/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher --p', 131379: '/opt/ros/jazzy/lib/rviz2/rviz2 -d /tmp/atlas-final.KMIy6KSZ/install/amr_simulation/share/amr_simulation/rviz/s', 131445: 'gz sim server                                                                                                 ', 131448: 'gz sim gui                                                                                                    '}
+RESULT True_4_65107f group 0 1.712 False {}
+
+
+FILE headless.log
+[INFO] [launch]: All log files can be found below /tmp/atlas-final.KMIy6KSZ/roslog/2026-12-28-12-48-22-373127-Yash-130855
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [130867]
+[INFO] [parameter_bridge-2]: process started with pid [130868]
+[INFO] [robot_state_publisher-3]: process started with pid [130869]
+[INFO] [bash-4]: process started with pid [130870]
+[robot_state_publisher-3] [INFO] [1798462103.046743735] [robot_state_publisher]: Robot initialized
+[parameter_bridge-2] [INFO] [1798462104.088176762] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798462104.096355389] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /model/atlas/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798462104.105284466] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/odometry (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798462104.114045278] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798462104.123485980] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[bash-4] [INFO] [1798462106.122785886] [ros_gz_sim]: Waiting messages on topic [/robot_description].
+[bash-4] [INFO] [1798462107.000823859] [ros_gz_sim]: Entity creation successful.
+[INFO] [bash-4]: process has finished cleanly [pid 130870]
+[parameter_bridge-2] [INFO] [1798462128.408562620] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[robot_state_publisher-3] [INFO] [1798462233.692878710] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1798462233.695840013] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [gazebo-1]: process has finished cleanly [pid 130867]
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 130868]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 130869]
+
+
+FILE motion.log
+
+test             cmd(v,w)     max_odom(v,w)  odom_dxy   gt_dxy end_xy_err odom_dyaw   gt_dyaw   dyaw%  pitch_deg
+ccw_360          (+0.00,+0.80) (+0.000,+0.800)  0.00000  0.00095    0.00095  +6.02640  +6.02808  -0.028   0.000056
+cw_360           (+0.00,-0.80) (+0.000,-0.800)  0.00000  0.00147    0.00147  -6.28160  -6.28117   0.007   0.000000
+straight_2m_fwd  (+0.25,+0.00) (+0.250,-0.000)  2.00050  2.00050    0.00000  -0.00000  -0.00000     nan   0.000001
+straight_2m_rev  (-0.25,+0.00) (-0.250,+0.000)  1.99625  1.99625    0.00000  +0.00000  +0.00000     nan   0.000001
+comb_025_p08     (+0.25,+0.80) (+0.250,+0.800)  0.62505  0.62408    0.00132  +3.20000  +3.19958   0.013   0.000001
+comb_025_m08     (+0.25,-0.80) (+0.250,-0.800)  0.62505  0.62432    0.00095  -3.19920  -3.19559   0.113   0.000001
+comb_015_p05     (+0.15,+0.50) (+0.150,+0.500)  0.50438  0.50303    0.00135  +1.99650  +1.99977  -0.164   0.000001
+Traceback (most recent call last):
+  File "/tmp/atlas-final.KMIy6KSZ/motion.py", line 233, in main
+    stop_and_settle(f"{name}_stop", min_s=1.5)
+  File "/tmp/atlas-final.KMIy6KSZ/motion.py", line 188, in stop_and_settle
+    rclpy.spin_once(node, timeout_sec=0.005)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/atlas-final.KMIy6KSZ/motion.py", line 327, in <module>
+    main()
+  File "/tmp/atlas-final.KMIy6KSZ/motion.py", line 318, in main
+    pub.publish(msg)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
