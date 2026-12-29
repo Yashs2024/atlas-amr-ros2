@@ -1234,6 +1234,21 @@ DONE (2026-12-29, uncommitted; M9.4 baseline committed at `c926640`, not pushed;
 - **Limitations:** Only Config A approaches the `PLAN.md` `0.55` RTF target (`0.522` mean, `2/3` trials `>= 0.55`); B/C/D fall below `0.55` on Ryzen 5 5500U WSL2. Simulation-only without contact sensors.
 - No commits, pushes, or M9.6 work performed.
 
+—
+
+M9.6
+
+DONE (2026-12-29, uncommitted; M9.5 committed at `423ff76`, not pushed).
+
+- **Task 1 — M9.5 baseline preserved:** committed `423ff76` (`perf: characterize WSL2 simulation and scan watchdog performance`). Original M9.4 results untouched.
+- **Tasks 2–7 — Documentation created / rewritten (zero source behavior changes):**
+  - `README.md`: rewritten into a concise, engineering-focused GitHub README covering overview, image, objectives/status, capabilities, stack, architecture diagram, 6-package table, installation/build, unified bringup modes, safety mechanisms, M9.3 testing, M9.4 benchmark table (`9/10`, `28/30`, `28/29`, `0.1353 m`, `0.1302 rad`, `P95 0.1674 m`, `RTF 0.515`), M9.5 WSL2 A/B/C/D comparison (`0.522 / 0.351 / 0.426 / 0.304`), known limitations, roadmap link, future work, and author/Apache-2.0 acknowledgment (demo video clearly noted as planned for `M9.7`).
+  - `docs/ARCHITECTURE.md`: verified 6-package layout, topic/service/action/QoS table, TF tree, SLAM/AMCL exclusivity, Nav2 lifecycle, simulation clock, and **8 Mermaid diagrams** (overall architecture, package deps, data flow, TF tree, launch modes, `velocity_guard` FSM, `mission_manager` FSM, mission sequence).
+  - `docs/QUICKSTART.md`: reproducible setup, `rosdep`, 2-worker build/test (`ROS_DOMAIN_ID` `0..232`), all 4 bringup modes, AMCL init/convergence, clean shutdown, and troubleshooting table (zero hardcoded home paths).
+  - `docs/RELEASE_READINESS.md`: completed milestones, partial M9.4 acceptance & open items, M9.7 demo tasks, and M9.G release gate requirements (no `v1.0.0` tag).
+- **Task 8 — Presentation audit:** `4` docs checked, `9` Mermaid blocks (balanced fences), `0` broken internal links or missing images, `0` hardcoded `/home/yash` paths, `0` secret patterns, `git diff --check` clean.
+- No commits, pushes, tags, or M9.7 work performed.
+
 
 Task ID:
 

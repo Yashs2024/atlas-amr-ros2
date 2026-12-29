@@ -1,233 +1,161 @@
 # Atlas AMR
 
-Atlas is a simulated differential-drive robot that navigates a warehouse using a planar LiDAR, a saved occupancy map and ROS 2 Nav2. Give Atlas a goal in RViz and it can plan around shelves, respond to a newly blocked aisle and stop at the destination.
+Atlas is a simulated differential-drive autonomous mobile robot (AMR) built with **ROS 2 Jazzy**, **Gazebo Harmonic**, and **Nav2** for indoor warehouse mapping, localization, obstacle-aware navigation, C++ velocity safety gating, and multi-station waypoint missions.
 
-**M0–M6 complete · ROS 2 Jazzy · Gazebo Harmonic · Ubuntu 24.04 on WSL2**
+**Status:** Pre-release (`M0`–`M8` complete, `M9.1`–`M9.3` & `M9.5` complete, `M9.4` benchmark recorded with partial acceptance, `M9.6` documentation complete; **demo video planned for `M9.7`**). This is a **simulation-only** portfolio project — not production-ready or safety-certified.
 
-In the corrected eight-case navigation suite, Atlas reached six reachable goals, aborted at an obstructed goal and honored a cancellation. The tests measured the robot's actual position in Gazebo independently of the pose Nav2 used to report success. [Navigation validation report](docs/results/m64_t6/report.md)
+![Atlas AMR autonomous 3-station mission and timeout cancellation trajectory](docs/images/m86_mission_trajectory.png)
 
-![RViz localization validation with Atlas on the saved warehouse map](docs/images/m5_localization_validation.png)
+## Objectives & Key Capabilities
 
-## How Atlas navigates
+- **Robot model & simulation:** Custom primitive URDF/Xacro differential-drive robot (`0.36 × 0.30 × 0.12 m`, `0.34 m` wheel separation, `0.05 m` wheels, `360°` planar LiDAR at `z = 0.22 m`) inside an `8 × 6 m` static warehouse world (`warehouse.sdf`).
+- **Mapping & localization:** Async online SLAM Toolbox map generation (`warehouse.{yaml,pgm}` at `0.05 m/cell`) and AMCL localization validated against an independent perimeter-fitted map-to-world alignment.
+- **Navigation & replanning:** NavFn A* global planner, DWB differential-drive controller with `ObstacleFootprint` critic, static + rolling obstacle/inflation costmaps, and velocity smoothing.
+- **Independent C++17 safety gate (`velocity_guard`):** Pure-logic collision checking, conservative momentum tracking, steady-clock scan/command watchdogs (`0.50 s`), safe retreat, E-stop latching, and sole `/cmd_vel` ownership.
+- **Python waypoint mission manager (`mission_manager`):** Strict YAML validation, ROS-independent FSM with monotonic `attempt_id` callback rejection, dual-clock timeouts, confirmed cancellation, `/mission/status` JSON, and flushed CSV reports.
+- **Unified bringup (`amr_bringup`):** Single `bringup.launch.py` supporting `description`, `mapping`, `navigation`, and `mission` modes with headless WSL2 defaults.
 
-Gazebo simulates the robot, wheels and laser. The ROS–Gazebo bridge brings scans, wheel odometry, joint states and simulation time into ROS 2. A mapping session uses SLAM Toolbox to build the warehouse map. A navigation session loads that map and uses AMCL to estimate the robot's pose.
+## Technology Stack
+
+| Layer | Technology |
+| --- | --- |
+| OS / Platform | Ubuntu 24.04.4 LTS on WSL2 (`6.6.87.2-microsoft-standard-WSL2`) |
+| Middleware | ROS 2 Jazzy Jalisco (`rclcpp`, `rclpy`, TF2, `ros_gz_bridge`) |
+| Simulator | Gazebo Harmonic (v8), `ogre2` render engine, `gpu_lidar` |
+| Mapping / Navigation | `slam_toolbox`, Nav2 (`nav2_amcl`, `nav2_navfn_planner`, `dwb_core`, `nav2_bt_navigator`, `nav2_velocity_smoother`) |
+| Languages & Tests | C++17 (GoogleTest, `cppcheck 2.13.0`), Python 3 (`pytest`, `flake8`, `pep257`), Xacro/SDF/YAML |
+
+## System Architecture
 
 ```mermaid
 flowchart LR
-    G[Gazebo Harmonic] -->|scan and odometry| B[ros_gz_bridge]
-    B -->|/scan| A[AMCL]
-    M[Map server] --> A
-    M --> C[Global and local costmaps]
-    B -->|/scan| C
-    R[RViz Nav2 Goal] --> N[BT Navigator]
-    N --> P[NavFn A* planner]
-    C --> P
-    P -->|/plan| D[DWB controller]
-    C --> D
-    D -->|/cmd_vel_nav| V[Velocity smoother]
-    V -->|/cmd_vel| B
-    B -->|Twist| G
+    GZ["Gazebo Harmonic"] -->|"/scan, /odom, /tf, /clock"| BR["ros_gz_bridge"]
+    BR -->|"/scan"| A["AMCL / SLAM Toolbox"]
+    BR -->|"/scan"| C["Global & Local Costmaps"]
+    BR -->|"/scan"| VG["velocity_guard (SOLE /cmd_vel publisher)"]
+    MM["mission_manager (amr_mission)"] -->|"NavigateToPose"| NAV["Nav2 (A* + DWB + Velocity Smoother)"]
+    NAV -->|"/cmd_vel_requested"| VG
+    VG -->|"/cmd_vel (Twist)"| BR
+    BR -->|"/model/atlas/cmd_vel"| GZ
 ```
 
-AMCL provides `map → odom`, Gazebo supplies `odom → base_link` through the bridge, and the robot state publisher provides `base_link → laser_link`. The global costmap uses the saved map and live scans. The rolling local costmap follows the robot in `odom`. During autonomous operation the velocity smoother owns the final unstamped `/cmd_vel` output.
+Full package graph, TF tree, lifecycle details, state machines, and sequence diagrams: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
-| Package | Contents |
-| --- | --- |
-| [amr_description](src/amr_description) | URDF/Xacro chassis, differential drive, caster, simulated LiDAR and description tests |
-| [amr_simulation](src/amr_simulation) | Warehouse and empty test worlds, Gazebo spawn, bridge and simulation RViz configuration |
-| [amr_navigation](src/amr_navigation) | SLAM Toolbox, warehouse map, AMCL, Nav2 parameters, launch files and RViz views |
-| [amr_safety](src/amr_safety) | C++17 `velocity_guard` node, pure collision/watchdog library and GoogleTest suite |
-| [amr_mission](src/amr_mission) | Python `mission_manager` action client, state machine, waypoints and pytest suite |
-| [amr_bringup](src/amr_bringup) | Unified mode-based `bringup.launch.py` (`description`, `mapping`, `navigation`, `mission`) |
+## Package Structure
 
-## Install and build
+| Package | Build | Description |
+| --- | --- | --- |
+| [amr_description](src/amr_description) | `ament_cmake` | URDF/Xacro chassis, wheels, caster, LiDAR, `display.launch.py`, URDF tests |
+| [amr_simulation](src/amr_simulation) | `ament_cmake` | `warehouse.sdf`, `empty_warehouse.sdf`, `bridge.yaml`, `simulation.launch.py`, `world.launch.py` |
+| [amr_navigation](src/amr_navigation) | `ament_cmake` | SLAM Toolbox, saved warehouse map, AMCL, Nav2 configs, launches, RViz views |
+| [amr_safety](src/amr_safety) | `ament_cmake` | Pure C++17 `guard_logic` library, `velocity_guard` node, GoogleTest suite |
+| [amr_mission](src/amr_mission) | `ament_python` | `mission_logic.py` FSM, `mission_manager.py` action client, `waypoints.yaml`, pytest suite |
+| [amr_bringup](src/amr_bringup) | `ament_cmake` | Unified mode-based `bringup.launch.py` and launch verification tests |
 
-The validated environment uses Ubuntu 24.04 on WSL2 with ROS 2 Jazzy Desktop, Gazebo Harmonic and WSLg for RViz. Start with Jazzy installed and the ROS apt repository configured. While the repository is private, clone with a GitHub account that has read access.
+## Installation, Build & Quickstart
+
+Requirements: Ubuntu 24.04 LTS (WSL2 or native) with ROS 2 Jazzy Desktop, Gazebo Harmonic, `ros_gz`, `slam_toolbox`, and `navigation2`. Full commands and troubleshooting: **[docs/QUICKSTART.md](docs/QUICKSTART.md)**.
 
 ```bash
-git clone https://github.com/Yashs2024/atlas-amr-ros2.git ~/amr_ws
-cd ~/amr_ws
 source /opt/ros/jazzy/setup.bash
-sudo apt update
-sudo apt install python3-colcon-common-extensions python3-rosdep \
-  ros-jazzy-ros-gz ros-jazzy-navigation2 ros-jazzy-nav2-bringup \
-  ros-jazzy-slam-toolbox ros-jazzy-teleop-twist-keyboard
-# First-time rosdep setup only
-test -f /etc/ros/rosdep/sources.list.d/20-default.list || sudo rosdep init
-rosdep update
-rosdep install --from-paths src --ignore-src -r -y
+cd <your_workspace>   # e.g. ~/amr_ws
+rosdep check --from-paths src --ignore-src --rosdistro jazzy
 colcon build --symlink-install --parallel-workers 2
 source install/setup.bash
-colcon test --parallel-workers 2 --return-code-on-test-failure
-colcon test-result --all --verbose
 ```
 
-Verified clean isolated build & regression baseline (M9.3, [summary](docs/results/m93_clean_build_summary.json)): `rosdep check --from-paths src --ignore-src --rosdistro jazzy` reports all dependencies satisfied; `6/6` packages build in `27.468 s` with `0` errors/warnings; `colcon test` reports **`121 tests, 0 errors, 0 failures, 5 skipped`** (upstream Jazzy skips `ament_cppcheck` with `cppcheck 2.13.0`; direct `cppcheck --library=googletest` passes with `0` errors/warnings). Use `ROS_DOMAIN_ID` in `0..232` for FastDDS.
-
-## Navigate the warehouse
-
-### Unified bringup (`amr_bringup`, M9.1)
-
-Headless WSL2 defaults (`gui:=false`, `rviz:=false`, `start_mission:=false`, `world:=warehouse`) are enabled in `bringup.launch.py`. Source Jazzy and the workspace overlay in each terminal first:
+### Unified Bringup Modes (Headless WSL2 Defaults)
 
 ```bash
-source /opt/ros/jazzy/setup.bash
-source ~/amr_ws/install/setup.bash
-
-# Robot description only (no Gazebo/SLAM/Nav2)
+# 1. Robot description only (no Gazebo/SLAM/Nav2)
 ros2 launch amr_bringup bringup.launch.py mode:=description gui:=true rviz:=true
 
-# SLAM mapping (start remapped teleop in a second terminal)
+# 2. SLAM mapping (run remapped teleop in a second terminal)
 ros2 launch amr_bringup bringup.launch.py mode:=mapping gui:=false rviz:=true
 ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/cmd_vel_requested
 
-# Localization + guarded Nav2 (no auto-goal)
-ros2 launch amr_bringup bringup.launch.py mode:=navigation gui:=false rviz:=true
+# 3. Map-based localization + guarded Nav2 (recommended headless)
+ros2 launch amr_bringup bringup.launch.py mode:=navigation gui:=false rviz:=false
 
-# Mission stack (never auto-dispatches; initialize AMCL first, then start mission explicitly)
-ros2 launch amr_bringup bringup.launch.py mode:=mission gui:=false rviz:=true
+# 4. Mission mode (never auto-dispatches; initialize AMCL first, then start explicitly)
+ros2 launch amr_bringup bringup.launch.py mode:=mission gui:=false rviz:=false
 ros2 run amr_mission mission_manager --ros-args -p use_sim_time:=true
 ```
 
-### Component-level launch (M1–M8)
+In navigation/mission mode, set **2D Pose Estimate** near `(0.0, 0.0)` facing `+X` and nudge Atlas slightly so AMCL converges (`sigma_xy <= 0.35 m`, `sigma_yaw <= 0.35 rad`).
 
-Use four terminals. Run these lines in **each terminal** before its command, starting from a clean shell with only the Atlas overlay.
+## Safety Mechanisms
 
-```bash
-source /opt/ros/jazzy/setup.bash
-source ~/amr_ws/install/setup.bash
-```
+- `velocity_guard` is the **sole `/cmd_vel` publisher** in `mapping`, `navigation`, and `mission` modes (`velocity_smoother` publishes `/cmd_vel_requested`).
+- Finite validation, velocity clamping (`0.25 m/s` linear, `0.80 rad/s` angular), direction-aware swept-footprint collision checks, safe retreat, E-stop latch (`/safety/estop`), and steady-clock watchdogs (`scan_timeout_s = 0.50 s`, `cmd_timeout_s = 0.50 s`).
+- Graceful `SIGINT`/`SIGTERM` publishes zero `/cmd_vel` before shutdown; abrupt `SIGKILL`/crash leaves DiffDrive holding the last velocity (`0.09120 m` drift in `0.6 s`, documented in M7.G).
+- Isolated M7.4 latencies ([m74_guard_latency.csv](docs/results/m74_guard_latency.csv)): obstacle stop `p99 = 29.979 ms` (`<= 150 ms`), cmd/scan watchdogs `<= 529 ms` (`<= 600 ms`).
 
-1. **Start Gazebo** in terminal 1. Wait for Atlas to spawn. The server runs without the Gazebo window.
+## Testing & Reproducibility
 
-   ```bash
-   ros2 launch amr_simulation simulation.launch.py world:=warehouse gui:=false rviz:=false
-   ```
-
-2. **Load the warehouse map and AMCL** in terminal 2. Wait for the localization lifecycle manager to activate its nodes.
-
-   ```bash
-   ros2 launch amr_navigation localization.launch.py
-   ```
-
-3. **Open RViz** in terminal 3. Use **2D Pose Estimate** at the center of the central aisle, near map coordinates (0, 0). Drag toward positive X to match a fresh spawn. Check that the scan follows the shelf edges and walls.
-
-   ```bash
-   rviz2 -d "$(ros2 pkg prefix --share amr_navigation)/rviz/navigation.rviz" --ros-args -p use_sim_time:=true
-   ```
-
-4. **Start navigation** in terminal 4 once the pose has settled. Wait for the navigation servers to activate.
-
-   ```bash
-   ros2 launch amr_navigation navigation.launch.py
-   ```
-
-Select **Nav2 Goal** in RViz and drag an arrow in free space. For a first trip, try the central aisle near (1.20, 0.00) facing positive X. The global plan shows the route and the local plan shows the controller's immediate trajectory. Keep teleoperation closed during navigation. To shut down, cancel the goal, wait for Atlas to stop, then use Ctrl+C in terminals 4, 3, 2 and 1.
-
-### Explore with SLAM Toolbox
-
-Start a fresh simulation using step 1. In separate sourced terminals, run each command below. Drive manually to explore the corridors. The saved [warehouse map](src/amr_navigation/maps/warehouse.yaml) is already included for navigation.
+Clean isolated-overlay validation (`M9.3`, [m93_clean_build_summary.json](docs/results/m93_clean_build_summary.json)):
+- `rosdep check`: **All system dependencies have been satisfied** (`0` hardcoded home paths in `src/`).
+- Fresh build (`6/6` packages, `--parallel-workers 2`): **`27.468 s`**, `0` errors, `0` warnings.
+- Regression suite (`ROS_DOMAIN_ID=111`, within FastDDS `0..232` limit): **`121 tests, 116 passed, 5 skipped, 0 errors, 0 failures`** (`5` skipped checks are upstream ROS 2 Jazzy `ament_cppcheck` skipping `cppcheck 2.13.0` for performance; direct `cppcheck --library=googletest` reports `0` errors / `0` warnings).
 
 ```bash
-ros2 launch amr_navigation mapping.launch.py
-rviz2 -d "$(ros2 pkg prefix --share amr_navigation)/rviz/mapping.rviz" --ros-args -p use_sim_time:=true
-ros2 run teleop_twist_keyboard teleop_twist_keyboard
+ROS_DOMAIN_ID=111 colcon test --parallel-workers 2 --return-code-on-test-failure
+colcon test-result --all --verbose
 ```
 
-![Atlas LiDAR scan overlay during warehouse perception validation](docs/images/m34_scan_overlay.png)
+## Verified Benchmark Results (M9.4 — Partial Acceptance)
 
-## Validation results
+Ten independently initialized headless 3-station missions (`station_a -> station_b -> station_c`, frozen protocol [m94_protocol.json](docs/results/m94_protocol.json)). Full report: **[docs/results/m94_benchmark_report.md](docs/results/m94_benchmark_report.md)**.
 
-| Check | Measured result | Evidence |
+| Metric | Measured Result | Evidence |
 | --- | --- | --- |
-| Warehouse mapping | 164 × 124 cells at 0.05 m per cell | [Saved map](src/amr_navigation/maps/warehouse.pgm) |
-| AMCL corridor loop | 0.04909 m XY RMSE and 0.13740 m maximum error | [Aligned measurements](docs/results/m5_gate_aligned_errors.csv) |
-| Corrected navigation suite | 8/8 expected outcomes. All six reachable goals finished within 0.20 m and 0.25 rad | [Goal results](docs/results/m64_t6/suite_fixed/summary.json) |
-| Original blocked aisle after correction | 0.1000 m position error, 0.1950 rad yaw error and 0.509 m minimum sampled box clearance | [Geometry](docs/results/m64_t6/suite_fixed/geometry.json) |
-| Box introduced during motion | 0.1663 m position error, 0.1654 rad yaw error and 0.234 m minimum sampled clearance | [Dynamic trial](docs/results/m64_t6/dynamic_spawn/summary.json) |
-| Package regression tests | 30 passed across three packages | [Test log](docs/results/m64_t6/test.log) |
+| Nominal mission completion | **9/10 (`90.0%`)** (target `>= 80%`) | [m94_episodes.csv](docs/results/m94_episodes.csv) |
+| Planned waypoints reached | **28/30 (`93.3%`)** | [m94_waypoints.csv](docs/results/m94_waypoints.csv) |
+| Dispatched goals succeeded | **28/29 (`96.6%`)** | [m94_waypoints.csv](docs/results/m94_waypoints.csv) |
+| GT tolerance compliance (`<= 0.25 m / 0.25 rad`) | **28/28 (`100.0%`)** of reached goals | [m94_accuracy.png](docs/results/m94_accuracy.png) |
+| GT position error (mean / P95) | **`0.1353 m`** / **`0.1674 m`** | [m94_benchmark_summary.json](docs/results/m94_benchmark_summary.json) |
+| GT orientation error (mean / max) | **`0.1302 rad`** / `0.2146 rad` | [m94_benchmark_summary.json](docs/results/m94_benchmark_summary.json) |
+| Mean RTF (10 nominal episodes) | **`0.515`** (secondary ref `0.55`) | [m94_performance.png](docs/results/m94_performance.png) |
+| Nominal failures | `1` (`ep_07`: `SCAN_STALE`, kept in denominator) | [m94_ep_07.txt](docs/results/m94_ep_07.txt) |
+| `/cmd_vel` ownership violations | **`0`** | [m94_episodes.csv](docs/results/m94_episodes.csv) |
 
-A false navigation success exposed a height filter in both costmaps. The laser saw the box at 0.22 m, but the scan sources rejected returns above 0.0 m. Wheel odometry advanced while the chassis was blocked. The replay ended 1.3599 m from the goal. Setting both scan limits to 2.0 m restored obstacle marking and replanning. [Before and after traces](docs/results/m64_t6/report.md)
+Separate fault-injection experiments (outside nominal denominator, [m94_faults.csv](docs/results/m94_faults.csv)): **F1** goal timeout canceled cleanly with physical stop; **F2** uninitialized localization dispatched `0` goals; **F3** stale-command watchdog (`500 ms` configured) produced zero `/cmd_vel` in `546.82 ms` (`F3_repeat`) with `590.35 ms` GT settling and `0.0423 m` stop distance.
 
-Run the package checks from the built workspace with the Atlas overlay sourced.
+## WSL2 Performance Comparison (M9.5)
 
-```bash
-cd ~/amr_ws
-colcon test --parallel-workers 2 --return-code-on-test-failure
-colcon test-result --verbose
-```
+Controlled comparison on **AMD Ryzen 5 5500U** (6C/12T, `7619 MiB` WSL2 RAM, `n = 3` trials/config, 20 s steady-state workload). Full report: **[docs/results/m95_performance_report.md](docs/results/m95_performance_report.md)**.
 
-## M9.4 autonomous warehouse benchmark
+| Config | GUI / RViz | Mean RTF | Scan Hz (wall) | Worst Scan Gap | Tree RSS Peak |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| **A (Recommended)** | `false / false` | **`0.522`** | `5.21 Hz` | `442.0 ms` | `1018.1 MiB` |
+| **B (Interactive)** | `false / true` | `0.351` | `3.50 Hz` | `478.2 ms` | `1300.9 MiB` |
+| **C** | `true / false` | `0.426` | `4.25 Hz` | `388.4 ms` | `1592.3 MiB` |
+| **D** | `true / true` | `0.304` | `3.03 Hz` | `486.5 ms` | `1874.3 MiB` |
 
-Atlas completed **9 of 10** independently initialized three-station missions. All 28 arrivals met the 0.25 m and 0.25 rad Gazebo limits. One stale scan caused the guard to stop episode 07 at station B. That leaves **28 of 30 planned goals** within tolerance. The mean arrival error was 0.1353 m and 0.1302 rad. The mean real-time factor was 0.515 and peak sampled WSL memory use was 55.21%.
+![M9.5 WSL2 Performance Comparison](docs/results/m95_performance_comparison.png)
 
-[Benchmark report](docs/results/m94_benchmark_report.md) · [Episodes](docs/results/m94_episodes.csv) · [Waypoint errors](docs/results/m94_waypoints.csv) · [Fault observations](docs/results/m94_faults.csv)
+## Known Limitations
 
-![Aligned warehouse routes with the canceled approach highlighted](docs/results/m94_trajectories.png)
+- **Simulation-only:** Tested on WSL2 Ubuntu 24.04.4 LTS with Gazebo Harmonic; no physical hardware.
+- **No contact sensors:** Collision checks use a LiDAR minimum-range proxy (`0.14 m` threshold) and sampled separating-axis checks; brief between-sample contacts could be missed.
+- **Small fixed benchmark:** `10` episodes in one static `8 × 6 m` warehouse with fixed waypoints; not a claim of production reliability.
+- **AMCL motion-triggered updates:** `/amcl_pose` publishes only on `/initialpose` or motion `>= 0.10 m` / `0.15 rad`; `mission_manager` defaults `max_amcl_pose_age_s` to `30.0 s` and relies on continuous `map -> base_link` TF freshness.
+- **`SCAN_STALE` sensitivity & RTF:** Headless mean RTF (`0.522` in M9.5, `0.515` in M9.4) is below the `PLAN.md` `0.55` reference. Wall-time scan gaps hit `442–486 ms` against the `500 ms` steady-clock watchdog (confirmed mechanism for `ep_07`; `scan_timeout_s` intentionally unchanged).
+- **Upstream Jazzy shutdown quirks:** `ep_10` required `lifecycle_manager` `SIGKILL (-9)` after `10.0 s` `SIGTERM`; F2/F3 hit `planner_server` `SIGABRT (-6)` when interrupted mid-`on_activate` without `/initialpose` (`0` survivors in all runs).
+- **Skipped static analysis:** `5` `ament_cppcheck` skips from upstream Jazzy `cppcheck 2.13.0` handling (direct `cppcheck --library=googletest` passes cleanly).
+- **Demo video:** Planned for **M9.7** (not yet recorded).
 
-The watchdog follow-up measured 546.82 ms from the last request to observed zero, including the 500 ms watchdog. Gazebo motion settled another 590.35 ms later. The trials recorded no sampled footprint intersections or scans below 0.14 m. These simulation checks lack contact sensing. Ten runs on one route provide limited evidence of reliability. All processes exited, though one nominal shutdown required SIGKILL and four fault teardowns logged planner aborts.
+## Roadmap & Release Readiness
 
-Rebuild statistics and plots from the saved CSVs with Python 3, NumPy, PyYAML, Matplotlib and Pillow. For an independent simulation series, source the installed Jazzy workspace and select a new output directory. The runner skips completed IDs on restart.
+See **[docs/RELEASE_READINESS.md](docs/RELEASE_READINESS.md)** for full milestone status, partial acceptance criteria, open items, M9.7 demo tasks, and M9.G release gate requirements.
 
-```bash
-# From the workspace root
-python3 docs/diagnostics/analyze_m94_benchmark.py
+## Future Improvements
 
-# New simulated trials
-source /opt/ros/jazzy/setup.bash
-source install/setup.bash
-export ATLAS_M94_OUTPUT="$(mktemp -d /tmp/atlas-m94.XXXXXXXX)"
-python3 docs/diagnostics/diag_m94_benchmark.py --only nominal --episodes 10
-python3 docs/diagnostics/diag_m94_benchmark.py --only faults
-python3 docs/diagnostics/diag_m94_benchmark.py --only faults --repeat-f2
-python3 docs/diagnostics/diag_m94_benchmark.py --only faults --repeat-f3
-python3 docs/diagnostics/analyze_m94_benchmark.py
-```
+- Hardware bringup / `ros2_control` integration and physical E-stop relay.
+- Gazebo contact sensors for direct collision ground truth.
+- Multi-map / dynamic-obstacle benchmark suites and CI smoke testing.
+- IMU + EKF (`robot_localization`) sensor fusion.
 
-## Known limitations
+## Author & Acknowledgments
 
-- Validation covers simulation. Sampled Gazebo poses and collision geometry provide the clearance estimates. Atlas lacks contact sensors, and ground-truth samples were 0.476 simulated seconds apart during obstacle insertion.
-- A lifecycle startup failure and a canceled setup goal are recorded separately from the accepted suite. An earlier RViz shutdown crashed with SIGABRT. One bounded retest exited cleanly. [Excluded runs and shutdown evidence](docs/results/m64_t6/report.md)
-- WSL2 graphics load can slow the simulation. Bridged scans report zero scan time and time increment. An earlier 10.294% yaw error remains unexplained. [Validation history](TASKS.md)
-
-## Roadmap
-
-| Milestone | Scope | Status |
-| --- | --- | --- |
-| M0 | ROS 2 and Gazebo environment | Complete |
-| M1 | Robot model and TF | Complete |
-| M2 | Differential drive, physics and odometry | Complete |
-| M3 | LiDAR and warehouse simulation | Complete |
-| M4 | SLAM Toolbox mapping | Complete |
-| M5 | AMCL localization | Complete |
-| M6 | Nav2 single-goal navigation and replanning | Complete |
-| M7 | C++ velocity guard | Complete |
-| M8 | Python waypoint mission manager | Complete (`M8.1`–`M8.6`, `M8.G`) |
-| M9 | Integrated bringup and reproducibility | M9.1–M9.4 committed (`3f550ab`, `141bbd8`, `c926640`); M9.5 complete (uncommitted); M9.6–M9.G pending |
-
-## M8 waypoint mission manager (DONE — M8.1–M8.6, M8.G)
-
-- Package [amr_mission](src/amr_mission) supervises sequential `NavigateToPose` patrols strictly above Nav2 and `velocity_guard`, with zero velocity publishers.
-- **Verified stations (`config/waypoints.yaml`):** `station_a (2.80, 0.00, 0.00)`, `station_b (0.20, 2.30, 3.14)`, `station_c (-1.00, -2.30, 0.00)` (`>= 0.65 m` clearance).
-- **Automated M8.6 Gazebo validation (`docs/results/m86_nominal_summary.json`, `docs/results/m86_fault_summary.json`, `docs/results/m86_mission_report.csv`):**
-  - **Nominal 3-station mission (`m86_nominal_01`):** `rc=0`, `3/3 SUCCEEDED` sequentially, `retries=0`, `68.911 s` sim / `103.664 s` wall (`RTF=0.665`), peak RAM `3802.8 MB` (`49.91%`), min LiDAR range `0.3976 m` (`0` events `< 0.14 m`), sole `/cmd_vel` publisher `velocity_guard` (`52/52` samples).
-  - **Aligned Gazebo GT accuracy (frozen M5 alignment, threshold `<= 0.25 m / 0.25 rad`):** `station_a` `0.1200 m / 0.0303 rad`, `station_b` `0.1245 m / 0.1978 rad`, `station_c` `0.1298 m / 0.1222 rad`.
-  - **Timeout cancellation test (`m86_timeout_01`, `8.0 s` sim limit):** `rc=1`, `CANCELED` (`GOAL_TIMEOUT_CANCELED`), `1` CSV row (zero subsequent goals), settled GT `|v|=0.0 m/s`, `|w|=0.0 rad/s`, `RTF=0.674`, `0` survivors.
-  - **Full regression suite (5 packages, 2 workers):** `99 tests, 0 errors, 0 failures, 5 skipped` (solely `ament_cppcheck`).
-- **Known M8 limitations:** motion-triggered AMCL `/amcl_pose` updates (`update_min_d=0.10 m`, `update_min_a=0.15 rad`) with `max_amcl_pose_age_s=30.0 s` default; LiDAR-based collision proxy (no contact sensors); `5` skipped `ament_cppcheck` tests; simulation-only validation; demo video deferred to M9.7.
-
-![M8.6 autonomous 3-station mission and timeout cancellation trajectory](docs/images/m86_mission_trajectory.png)
-
-## M7 velocity guard routing & validation (DONE — M7.1–M7.6, M7.G)
-
-- By default, `ros2 launch amr_navigation navigation.launch.py` outputs Nav2 velocity commands to `/cmd_vel_requested` and launches `amr_safety/velocity_guard` as the sole `/cmd_vel` publisher (`controller_server`/`behavior_server` → `/cmd_vel_nav` → `velocity_smoother` → `/cmd_vel_requested` → `velocity_guard` → `/cmd_vel`).
-- **Integrated M7.6 & M7.G results (`docs/results/m76_nav_guard_summary.json`, `docs/results/m7g_live_stopping_gaps.json`, `docs/results/m74_guard_isolated_summary.json`):**
-  - `8/8` M6 navigation tests passed with `velocity_guard` enabled (`0` false `OBSTACLE_BLOCKED` stops, GT `0.063–0.145 m` XY, `RTF 0.5432–0.7942`).
-  - Live Gazebo GT stopping distances (all `<= 0.13 m` conservative bound, zero contact): forward **`0.06612 m`** (`0.13250 m` clr), reverse **`0.06262 m`** (`0.15250 m` clr), sudden obstacle insertion **`0.06337 m`** (`0.14638 m` clr); rotation (`0.0 rad`) and combined arc (`0.0 m`) blocked cleanly; safe retreat moved `0.40850 m`.
-  - Isolated ROS 2 latencies (`m74_guard_latency.csv`): obstacle stop `p99 = 29.979 ms` (`<= 150 ms`), cmd watchdog `max = 528.949 ms` (`<= 600 ms`), scan watchdog `max = 528.866 ms` (`<= 600 ms`).
-  - Full workspace build & tests passed (`61` tests, `0` errors, `0` failures, `5` skipped — solely `ament_cppcheck` as `cppcheck` is absent).
-- **Legacy M6 standalone bypass (explicit only):** `ros2 launch amr_navigation navigation.launch.py launch_guard:=false cmd_vel_topic:=/cmd_vel` (logs a bypass warning).
-- **Guarded manual teleop (stop Nav2 first):** run `ros2 launch amr_safety safety.launch.py use_sim_time:=true` alongside `ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/cmd_vel_requested`.
-- **Guard-process-crash & limitations:** graceful `SIGINT`/`SIGTERM` publishes zero `/cmd_vel` before ROS context invalidation, but an abrupt crash (`SIGKILL`/segfault/OOM) leaves Gazebo DiffDrive holding the last received velocity (empirically confirmed: **`0.09120 m`** drift in `0.6 s` after `SIGKILL`). Collision checks rely on planar LiDAR/GT (no contact sensors). `velocity_guard` is a simulation software gate, **not** certified industrial safety.
-
-[Design decisions](PROJECT_CONTEXT.md) · [Development plan](PLAN.md) · [Milestone evidence](TASKS.md)
+**Yash Surve** — Project author and maintainer. Built with open-source packages from ROS 2 Jazzy, Gazebo Harmonic, SLAM Toolbox, and Nav2. Licensed under Apache-2.0.
