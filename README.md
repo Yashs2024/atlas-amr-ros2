@@ -2,7 +2,13 @@
 
 Atlas is a simulated differential-drive autonomous mobile robot (AMR) built with **ROS 2 Jazzy**, **Gazebo Harmonic**, and **Nav2** for indoor warehouse mapping, localization, obstacle-aware navigation, C++ velocity safety gating, and multi-station waypoint missions.
 
-**Status:** Pre-release (`M0`–`M8` complete, `M9.1`–`M9.3` & `M9.5` complete, `M9.4` benchmark recorded with partial acceptance, `M9.6` documentation complete; **demo video planned for `M9.7`**). This is a **simulation-only** portfolio project — not production-ready or safety-certified.
+**Status:** Pre-release (`M0`–`M8` complete, `M9.1`–`M9.3` & `M9.5` complete, `M9.4` benchmark recorded with partial acceptance, `M9.6` documentation & live demo video recorded; **conditional release acceptance**). This is a **simulation-only** portfolio project — not production-ready or safety-certified.
+
+## Demo Video
+
+[![Watch Atlas AMR 54-second technical demo](docs/assets/Atlas_AMR_Thumbnail.png)](docs/assets/Atlas_AMR_Short_Demo.mp4)
+
+*Live-recorded **54-second** technical highlight cut (Gazebo Harmonic warehouse → SLAM Toolbox → Nav2 A\* + DWB → 3-station mission → C++ `velocity_guard` safety gate). Click the thumbnail to open [`docs/assets/Atlas_AMR_Short_Demo.mp4`](docs/assets/Atlas_AMR_Short_Demo.mp4) (`2.22 MiB`, `1280×720` H.264, accelerated segments labeled).*
 
 ![Atlas AMR autonomous 3-station mission and timeout cancellation trajectory](docs/images/m86_mission_trajectory.png)
 
@@ -143,7 +149,7 @@ Controlled comparison on **AMD Ryzen 5 5500U** (6C/12T, `7619 MiB` WSL2 RAM, `n 
 - **`SCAN_STALE` sensitivity & RTF:** Headless mean RTF (`0.522` in M9.5, `0.515` in M9.4) is below the `PLAN.md` `0.55` reference. Wall-time scan gaps hit `442–486 ms` against the `500 ms` steady-clock watchdog (confirmed mechanism for `ep_07`; `scan_timeout_s` intentionally unchanged).
 - **Upstream Jazzy shutdown quirks:** `ep_10` required `lifecycle_manager` `SIGKILL (-9)` after `10.0 s` `SIGTERM`; F2/F3 hit `planner_server` `SIGABRT (-6)` when interrupted mid-`on_activate` without `/initialpose` (`0` survivors in all runs).
 - **Skipped static analysis:** `5` `ament_cppcheck` skips from upstream Jazzy `cppcheck 2.13.0` handling (direct `cppcheck --library=googletest` passes cleanly).
-- **Demo video:** Planned for **M9.7** (not yet recorded).
+- **Demo video:** Short 54-second live-recorded highlight cut added in [`docs/assets/Atlas_AMR_Short_Demo.mp4`](docs/assets/Atlas_AMR_Short_Demo.mp4) (`1280×720` H.264, simulation-only). Full 3-minute demo (`Atlas_AMR_Demo.mp4`) is generated locally via `docs/diagnostics/build_m97_video.py`.
 
 ## Roadmap & Release Readiness
 

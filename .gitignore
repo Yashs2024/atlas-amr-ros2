@@ -40,6 +40,7 @@ __pycache__/
 *.mcap
 *.bag.active
 *.mp4
+!docs/assets/Atlas_AMR_Short_Demo.mp4
 *.webm
 
 # Stray local terminal output at the workspace root
