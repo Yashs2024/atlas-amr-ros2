@@ -16,7 +16,8 @@ Status as of **M9.6 (2026-12-29)**. Do **not** tag `v1.0.0` until M9.7 and M9.G 
 - [x] **M9.1–M9.2** — Unified `amr_bringup` package, shutdown race fix, `guard_params_file` forwarding & 2× restart validation (`3f550ab`)
 - [x] **M9.3** — Clean isolated-overlay build (`6/6` packages), `rosdep` audit & `121`-test regression gate (`141bbd8`)
 - [x] **M9.5** — Controlled A/B/C/D WSL2 performance characterization & root-cause analysis (`423ff76`)
-- [x] **M9.6** — README, architecture guide (8 Mermaid diagrams), quickstart & release readiness docs (uncommitted)
+- [x] **M9.6** — README, architecture guide (8 Mermaid diagrams), quickstart & release readiness docs (`d8110de`)
+- [ ] **M9.7 (PARTIAL, uncommitted)** — `DEMO_GUIDE.md`, `PORTFOLIO.md`, `INTERVIEW_GUIDE.md` (32 Q&As) and asset manifest complete; **manual demo video, 3 screenshots, and live Mermaid visual rendering check pending owner action**.
 
 ## Partial Acceptance & Open Issues
 

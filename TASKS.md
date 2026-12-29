@@ -1249,6 +1249,20 @@ DONE (2026-12-29, uncommitted; M9.5 committed at `423ff76`, not pushed).
 - **Task 8 — Presentation audit:** `4` docs checked, `9` Mermaid blocks (balanced fences), `0` broken internal links or missing images, `0` hardcoded `/home/yash` paths, `0` secret patterns, `git diff --check` clean.
 - No commits, pushes, tags, or M9.7 work performed.
 
+—
+
+M9.7
+
+PARTIAL (2026-12-29, uncommitted; M9.6 committed at `d8110de`, not pushed; manual demo recording & 3 screenshots pending owner action).
+
+- **Task 1 — M9.6 checkpoint committed:** `d8110de` (`docs: finalize Atlas architecture and reproducibility guides`, `6` files, `+508 / -177`).
+- **Task 2 — Mermaid & link validation:** structural check across all `9` Mermaid blocks (`1` in `README.md`, `8` in `docs/ARCHITECTURE.md`) found `0` structural syntax issues (valid headers, balanced quotes/brackets/parens). Local `mmdc`/`mermaid-cli` is not installed, so **actual visual rendering remains pending manual verification** (GitHub preview or Mermaid Live Editor).
+- **Tasks 3–4 — Demo guide & storyboard:** created `docs/DEMO_GUIDE.md` with exact source-verified commands for all 8 scenarios (zero direct `/cmd_vel` publishing), a `180 s` (`3 min`) recording storyboard, separate Gazebo/RViz recording advice, playback-speed label rule, and manual owner checklist.
+- **Tasks 5–6 — Portfolio & asset manifest:** created `docs/PORTFOLIO.md` with verified achievements/limitations, 5 ATS-friendly resume bullets, GitHub description/topics, LinkedIn draft, 60-second interview pitch, and complete asset manifest (9 existing genuine assets verified; 3 screenshots + demo video marked missing/pending manual capture).
+- **Task 7 — Interview preparation:** created `docs/INTERVIEW_GUIDE.md` with **32 project-specific Q&As** grounded in actual implementation files and measured bugs/trade-offs.
+- **Pending manual items (why M9.7 is PARTIAL):** `m97_description_rviz.png`, `m97_gazebo_warehouse.png`, `m97_nav2_planning.png`, 3-minute demo video recording, and visual Mermaid rendering check.
+- No source code changes, commits, pushes, tags, or M9.G work performed.
+
 
 Task ID:
 
