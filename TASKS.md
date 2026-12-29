@@ -1172,6 +1172,32 @@ DONE (2026-12-29, uncommitted).
 - **Known limitations:** `navigation`/`mission` cold-start probes without `/initialpose` leave `planner_server` and downstream nodes waiting for `map->odom` (expected behavior); `slam_toolbox` registers two internal `/tf` publishers on one node (no competing `map->odom` authority); fresh-overlay validation remains M9.3.
 - No commits, pushes, or M9.3 work performed.
 
+—
+
+M9.3
+
+DONE (2026-12-29, uncommitted; M9.1/M9.2 baseline committed at `3f550ab`).
+
+- **Task 1 — M9.1/M9.2 checkpoint committed:** `3f550ab` (`feat(bringup): unify launch modes and validate system integration`, not pushed).
+- **Task 2–3 — Dependency & path audit + `rosdep check`:**
+  - `rosdep check --from-paths src --ignore-src --rosdistro jazzy` → **`All system dependencies have been satisfied`**.
+  - Zero hardcoded `/home/yash` references in source files across all 6 packages.
+  - Added two missing manifest deps: `<exec_depend>rviz2</exec_depend>` in `src/amr_simulation/package.xml` and `<test_depend>rosgraph_msgs</test_depend>` in `src/amr_mission/package.xml`.
+- **Task 4 — `cppcheck` investigation:**
+  - Corrected prior note: `/usr/bin/cppcheck` **`2.13.0` IS installed**. The `5` skipped checks in `amr_safety` are skipped by **upstream ROS 2 Jazzy `ament_cppcheck`** itself (`Tests Skipped due to cppcheck 2.13.0 performance issues`).
+  - Direct scan (`cppcheck --enable=warning,style,performance,portability --std=c++17 --library=googletest -I src/amr_safety/include src/amr_safety/src src/amr_safety/test --suppress=missingIncludeSystem --inline-suppr --error-exitcode=0`) reported **`0` errors, `0` warnings**. No tests disabled or weakened.
+- **Task 5–6 — Isolated clean build & regression tests (`/tmp/atlas_m93_clean_ws`, main workspace untouched):**
+  - Pre-build env clean (`AMENT_PREFIX_PATH=/opt/ros/jazzy`, `COLCON_PREFIX_PATH=""`, zero Atlas overlay).
+  - `colcon list` discovered all 6 packages; `colcon build --symlink-install --parallel-workers 2` finished **`6/6` in `27.468 s`** (`0` errors, `0` warnings).
+  - All 6 `ros2 pkg prefix` lookups resolved strictly under `/tmp/atlas_m93_clean_ws/install/<pkg>`.
+  - `colcon test --parallel-workers 2 --return-code-on-test-failure` (`ROS_DOMAIN_ID=111`, `18.1 s`) → **`Summary: 121 tests, 0 errors, 0 failures, 5 skipped`** (solely upstream `ament_cppcheck` 2.13.0 skips; initial run on `ROS_DOMAIN_ID=236` hit FastDDS `0..232` port limit, re-run cleanly on `111`).
+  - Per-package totals (incl. CTest wrappers): `amr_bringup 22`, `amr_description 11`, `amr_mission 38`, `amr_navigation 10`, `amr_safety 30 (5 skipped)`, `amr_simulation 10`.
+- **Task 7 — Installed resource verification & isolated smoke test:**
+  - `bringup.launch.py --show-args` succeeded; `0` missing URDF/world/map/YAML/launch/RViz resources; `velocity_guard` binary present; `mission_manager --help` exited `0`.
+  - Headless `mode:=navigation` smoke test from isolated overlay (`ROS_DOMAIN_ID=112`): `exit_rc=0`, sole `/cmd_vel` `['velocity_guard']`, sole `/cmd_vel_requested` `['velocity_smoother']`, `0` survivors.
+- **Task 8 — Summary & docs:** saved `docs/results/m93_clean_build_summary.json`; removed `/tmp/atlas_m93_clean_ws`; verified `/home/yash_surve/amr_ws/{build,install,log}` intact.
+- No commits, pushes, or M9.4 work performed.
+
 Task ID:
 
 Expected behavior:

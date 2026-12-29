@@ -58,7 +58,11 @@ rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --parallel-workers 2
 source install/setup.bash
+colcon test --parallel-workers 2 --return-code-on-test-failure
+colcon test-result --all --verbose
 ```
+
+Verified clean isolated build & regression baseline (M9.3, [summary](docs/results/m93_clean_build_summary.json)): `rosdep check --from-paths src --ignore-src --rosdistro jazzy` reports all dependencies satisfied; `6/6` packages build in `27.468 s` with `0` errors/warnings; `colcon test` reports **`121 tests, 0 errors, 0 failures, 5 skipped`** (upstream Jazzy skips `ament_cppcheck` with `cppcheck 2.13.0`; direct `cppcheck --library=googletest` passes with `0` errors/warnings). Use `ROS_DOMAIN_ID` in `0..232` for FastDDS.
 
 ## Navigate the warehouse
 
@@ -172,7 +176,7 @@ colcon test-result --verbose
 | M6 | Nav2 single-goal navigation and replanning | Complete |
 | M7 | C++ velocity guard | Complete |
 | M8 | Python waypoint mission manager | Complete (`M8.1`–`M8.6`, `M8.G`) |
-| M9 | Integrated bringup and reproducibility | M9.1–M9.2 complete (uncommitted); M9.3–M9.G pending |
+| M9 | Integrated bringup and reproducibility | M9.1–M9.2 committed (`3f550ab`); M9.3 complete (uncommitted); M9.4–M9.G pending |
 
 ## M8 waypoint mission manager (DONE — M8.1–M8.6, M8.G)
 

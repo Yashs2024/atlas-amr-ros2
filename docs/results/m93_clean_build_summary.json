@@ -1,0 +1,102 @@
+{
+  "milestone": "M9.3",
+  "date": "2026-12-29",
+  "baseline_commit": "3f550ab",
+  "uncommitted_m93_changes": [
+    "src/amr_simulation/package.xml",
+    "src/amr_mission/package.xml",
+    "docs/results/m93_clean_build_summary.json",
+    "TASKS.md",
+    "AI_HANDOFF.md",
+    "README.md"
+  ],
+  "environment": {
+    "os": "Ubuntu 24.04.4 LTS (WSL2)",
+    "ros_distro": "jazzy",
+    "gazebo": "Gazebo Harmonic (version 8)"
+  },
+  "dependency_audit": {
+    "rosdep_check": "All system dependencies have been satisfied",
+    "hardcoded_home_paths_in_src": 0,
+    "fixes_applied": [
+      "Added <exec_depend>rviz2</exec_depend> to src/amr_simulation/package.xml (used when rviz:=true in simulation.launch.py)",
+      "Added <test_depend>rosgraph_msgs</test_depend> to src/amr_mission/package.xml (imported by test_mission_integration.py)"
+    ],
+    "note_on_amr_safety_include_layout": "install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME}) matches $<INSTALL_INTERFACE:include/${PROJECT_NAME}>; kept unchanged."
+  },
+  "cppcheck_status": {
+    "installed_binary": "/usr/bin/cppcheck",
+    "version": "2.13.0",
+    "ament_cppcheck_skipped": 5,
+    "skip_reason": "Upstream ROS 2 Jazzy ament_cppcheck skips automatically: 'Tests Skipped due to cppcheck 2.13.0 performance issues'",
+    "direct_cppcheck_cmd": "cppcheck --enable=warning,style,performance,portability --std=c++17 --library=googletest -I src/amr_safety/include src/amr_safety/src src/amr_safety/test --suppress=missingIncludeSystem --inline-suppr --error-exitcode=0",
+    "direct_cppcheck_errors": 0,
+    "direct_cppcheck_warnings": 0
+  },
+  "isolated_clean_build": {
+    "workspace": "/tmp/atlas_m93_clean_ws",
+    "pre_build_ament_prefix_path": "/opt/ros/jazzy",
+    "pre_build_colcon_prefix_path": "",
+    "parallel_workers": 2,
+    "packages_discovered": [
+      "amr_bringup",
+      "amr_description",
+      "amr_mission",
+      "amr_navigation",
+      "amr_safety",
+      "amr_simulation"
+    ],
+    "build_durations_s": {
+      "amr_description": 2.25,
+      "amr_safety": 22.8,
+      "amr_navigation": 1.91,
+      "amr_bringup": 2.23
+    },
+    "total_wall_s": 27.468,
+    "errors": 0,
+    "warnings": 0,
+    "peak_ram": "not measured reliably inside isolated shell wrapper"
+  },
+  "fresh_overlay_regression_tests": {
+    "ros_domain_id": 111,
+    "note_on_initial_domain_236": "Initial attempt used ROS_DOMAIN_ID=236 which exceeded FastDDS 0..232 port range; re-ran cleanly on ROS_DOMAIN_ID=111.",
+    "duration_s": 18.1,
+    "totals": {
+      "tests": 121,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 5
+    },
+    "per_package": {
+      "amr_bringup": {"tests": 22, "errors": 0, "failures": 0, "skipped": 0},
+      "amr_description": {"tests": 11, "errors": 0, "failures": 0, "skipped": 0},
+      "amr_mission": {"tests": 38, "errors": 0, "failures": 0, "skipped": 0},
+      "amr_navigation": {"tests": 10, "errors": 0, "failures": 0, "skipped": 0},
+      "amr_safety": {"tests": 30, "errors": 0, "failures": 0, "skipped": 5},
+      "amr_simulation": {"tests": 10, "errors": 0, "failures": 0, "skipped": 0}
+    },
+    "prefix_verification": "All 6 packages resolved strictly under /tmp/atlas_m93_clean_ws/install/<pkg>"
+  },
+  "installed_resource_verification": {
+    "bringup_show_args": true,
+    "missing_resources": [],
+    "velocity_guard_executable_exists": true,
+    "mission_manager_help_rc": 0
+  },
+  "fresh_overlay_navigation_smoke_test": {
+    "mode": "navigation",
+    "gui": false,
+    "rviz": false,
+    "ros_domain_id": 112,
+    "exit_rc": 0,
+    "cmd_vel_publishers": ["velocity_guard"],
+    "cmd_vel_requested_publishers": ["velocity_smoother"],
+    "survivors": 0
+  },
+  "main_workspace_intact": true,
+  "known_limitations": [
+    "5 ament_cppcheck skips in amr_safety are caused by upstream ROS 2 Jazzy skipping cppcheck 2.13.0 (not missing binary); direct cppcheck passed with 0 errors/warnings.",
+    "Peak RAM during isolated build was not captured via /usr/bin/time -v.",
+    "Simulation-only validation on WSL2 Ubuntu 24.04.4 LTS."
+  ]
+}

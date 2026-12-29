@@ -1,6 +1,8 @@
 # Atlas AMR — AI Handoff
 
-**M9.2 (live bringup integration, shutdown race fix, `guard_params_file` forwarding, mission readiness & 2× restart validation) is DONE (2026-12-29, uncommitted); M9.3 awaits approval.** M8 (`M8.1`–`M8.6`, `M8.G`) is DONE (`8060bab`, pushed to `origin/main`). M7 (`M7.1`–`M7.6`, `M7.G`) is DONE (`16aca45`).
+**M9.3 (clean isolated build, `rosdep` audit, `cppcheck 2.13.0` check & fresh-overlay regression gate) is DONE (2026-12-29, uncommitted); M9.4 awaits approval.** M9.1/M9.2 baseline committed at `3f550ab` (not pushed). M8 (`M8.1`–`M8.6`, `M8.G`) is DONE (`8060bab`, pushed to `origin/main`).
+
+Correction: `cppcheck 2.13.0` **is** installed at `/usr/bin/cppcheck`. The 5 skipped `amr_safety` `ament_cppcheck` checks are skipped by upstream ROS 2 Jazzy (`cppcheck 2.13.0` performance issues); direct `cppcheck --library=googletest` reports 0 errors / 0 warnings.
 
 Known M8 limitations:
 - AMCL publishes `/amcl_pose` only on `/initialpose` or motion `>= update_min_d (0.10 m)` / `update_min_a (0.15 rad)`; `mission_manager` defaults `max_amcl_pose_age_s` to `30.0 s` and relies on continuous `map -> base_link` TF freshness.
