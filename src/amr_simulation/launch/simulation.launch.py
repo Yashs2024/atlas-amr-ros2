@@ -2,10 +2,14 @@ from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
     ExecuteProcess,
+    GroupAction,
     IncludeLaunchDescription,
     OpaqueFunction,
+    RegisterEventHandler,
+    Shutdown,
 )
 from launch.conditions import IfCondition
+from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import (
     Command,
@@ -18,9 +22,35 @@ from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
+def on_gui_exit(event, context):
+    if context.is_shutdown:
+        return None
+    return [Shutdown(reason=f'Gazebo GUI exited with code {event.returncode}')]
+
+
+def on_spawn_exit(event, context):
+    if context.is_shutdown:
+        return None
+    if event.returncode != 0:
+        return [Shutdown(reason=f'Atlas spawn failed with code {event.returncode}')]
+    if LaunchConfiguration('gui').perform(context) == 'false':
+        return None
+
+    # Connect to the populated scene so the GUI sees Atlas in its initial snapshot.
+    gui = ExecuteProcess(
+        cmd=['gz', 'sim', '-g', '--force-version', '8'],
+        name='gazebo_gui',
+        output='screen',
+    )
+    return [
+        RegisterEventHandler(OnProcessExit(target_action=gui, on_exit=on_gui_exit)),
+        gui,
+    ]
+
+
 def make_spawn_action(context):
     world_name = LaunchConfiguration('world').perform(context)
-    return [ExecuteProcess(
+    spawn = ExecuteProcess(
         cmd=[
             'bash',
             '-lc',
@@ -43,7 +73,11 @@ def make_spawn_action(context):
             ),
         ],
         output='screen',
-    )]
+    )
+    return [
+        RegisterEventHandler(OnProcessExit(target_action=spawn, on_exit=on_spawn_exit)),
+        spawn,
+    ]
 
 
 def generate_launch_description():
@@ -63,7 +97,6 @@ def generate_launch_description():
         [simulation_share, 'rviz', 'simulation.rviz']
     )
 
-    gui = LaunchConfiguration('gui')
     rviz = LaunchConfiguration('rviz')
     world = LaunchConfiguration('world')
 
@@ -80,7 +113,7 @@ def generate_launch_description():
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(world_launch),
         launch_arguments={
-            'gui': gui,
+            'gui': 'false',  # Start the server alone. on_spawn_exit owns the GUI.
             'world': world,
         }.items(),
     )
@@ -139,7 +172,7 @@ def generate_launch_description():
             choices=['warehouse', 'empty_warehouse'],
             description='Gazebo world name (matches worlds/<world>.sdf)',
         ),
-        gazebo,
+        GroupAction(actions=[gazebo], scoped=True),
         bridge,
         robot_state_publisher,
         OpaqueFunction(function=make_spawn_action),

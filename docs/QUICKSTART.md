@@ -58,7 +58,12 @@ ros2 launch amr_bringup bringup.launch.py mode:=navigation gui:=false rviz:=fals
 
 # Interactive RViz2 visualization (lower RTF ~0.35 on Ryzen 5 5500U WSL2)
 ros2 launch amr_bringup bringup.launch.py mode:=navigation gui:=false rviz:=true
+
+# Gazebo and RViz2 together in one launch
+ros2 launch amr_bringup bringup.launch.py mode:=navigation gui:=true rviz:=true
 ```
+
+With `gui:=true`, the Gazebo window opens after Atlas spawns. Look for `atlas` in the Entity Tree. Running `gz sim -g` separately opens a second viewer.
 
 Before sending any navigation goal in RViz2:
 1. Click **2D Pose Estimate** near map `(0.0, 0.0)` facing `+X`.

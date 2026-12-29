@@ -1281,6 +1281,13 @@ CONDITIONAL (2026-12-29, uncommitted; M9.7 committed at `045fbde`, not pushed, n
 - No production source changes, push, or `v1.0.0` tag performed.
 
 
+M2.4 follow-up — Gazebo viewer startup (2026-12-29)
+
+- Start the simulation server first and attach one GUI after successful Atlas creation.
+- Built and tested `amr_simulation` (9 tests passed). Isolated navigation launch showed one server, one viewer after spawn and `atlas` in the warehouse model list. The viewer parsed the Atlas sensor description. Headless launch also spawned Atlas.
+- Verified `mode:=navigation gui:=true rviz:=true` on WSL2. One Gazebo window showed Atlas in the center aisle and listed `atlas` in the Entity Tree.
+- The GUI test harness timed out matching the viewer process name. Signaling the isolated viewer directly triggered launch shutdown. Both test sessions cleared. Headless shutdown during Nav2 activation logged lifecycle errors.
+
 Task ID:
 
 Expected behavior:
