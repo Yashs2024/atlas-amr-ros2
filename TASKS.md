@@ -1,8 +1,7 @@
 TASKS.md — Atlas AMR
 
-Project status: M0, M1 (`145c5ff`), M2/M2.G (`4e83d51`) and M3/M3.G (`b1b18cb`) complete; M4/M4.G complete.
-Current milestone: M5 (localization). M5.1/M5.2 smoke checks passed. M5.3 validation is CONDITIONAL PASS with open gate requirements below.
-Next task: Review final M5 validation gaps before M5.G closure. M6 awaits explicit approval.
+M0 through M6 are complete. The owner approved M6.G with documented limitations. M7 awaits separate authorization.
+
 Authoritative design: PROJECT_CONTEXT.md (sections 2.1, 3.1); review notes: ai_reviews/GEMINI_M1_DESIGN.md, ai_reviews/CLAUDE_M1_REVIEW.md, ai_reviews/CLAUDE_M2_REVIEW.md and ai_reviews/HYDROGEN_M2_INVESTIGATION.md; detailed commands and gates: PLAN.md.
 
 Task workflow
@@ -83,17 +82,17 @@ M5.G Gate M5 — save screenshots and topic/lifecycle evidence; commit.
 
 M6 — Nav2 navigation (gate: three successful goals)
 
-M6.1 Nav2 parameter baseline — copy/review installed Jazzy template, configure footprint, speed limits, frames, scan, costmap layers, planner/controller. Acceptance: supported keys/plugins, matching Twist type, no duplicate command authority.
+M6.1 DONE — Nav2 parameter baseline — copy/review installed Jazzy template, configure footprint, speed limits, frames, scan, costmap layers, planner/controller. Acceptance: supported keys/plugins, matching Twist type, no duplicate command authority.
 
-M6.2 Navigation launch — planner/controller/BT/behavior and required lifecycle support, integrate existing localization only. Acceptance: nodes active, /navigate_to_pose available.
+M6.2 DONE — Navigation launch — planner/controller/BT/behavior and required lifecycle support, integrate existing localization only. Acceptance: nodes active, /navigate_to_pose available.
 
-M6.3 Global/local costmap and path validation — RViz map, footprints, paths, obstacles. Acceptance: costmap visible, valid free-space path.
+M6.3 DONE — Global/local costmap and path validation — RViz map, footprints, paths, obstacles. Acceptance: costmap visible, valid free-space path.
 
-M6.4 Three single-goal tests — free corridor, turn, around shelf; use confirmed goal coordinates. Acceptance: all three return SUCCEEDED, no observed collision.
+M6.4 DONE — Three single-goal tests — free corridor, turn, around shelf; use confirmed goal coordinates. Acceptance: all three return SUCCEEDED, no observed collision.
 
-M6.5 Obstruction and blocked goal — add stationary obstacle safely, observe response and terminal failure behavior when path impossible. Acceptance: no observed collision; no false success.
+M6.5 DONE — Obstruction and blocked goal — add stationary obstacle safely, observe response and terminal failure behavior when path impossible. Acceptance: no observed collision; no false success.
 
-M6.G Gate M6 — record results and tuning changes; commit.
+M6.G DONE — Gate M6 — record results and tuning changes; commit.
 
 M7 — Original C++ velocity guard (gate: unit tests and one final command owner)
 
@@ -736,6 +735,97 @@ DONE (2026-12-28, owner-approved gate closure and checkpoint commit authorized).
 
 - Owner accepts measured localization accuracy, ordinary-update covariance validity, particle concentration evidence (with no formal numeric unimodality threshold in `GEMINI_M5_DESIGN.md`), headless RTF `0.66909` (>=0.65), and RViz-enabled performance as a documented limitation.
 - All M5 tasks (`M5.1`–`M5.3`, `M5.G`) DONE. Commit authorized: `feat(localization): integrate AMCL and validate warehouse localization`. Do not push remotely or start M6.
+
+—
+
+M6.1
+
+DONE (2026-12-28).
+
+- Verified M5 checkpoint commit `5799099` before editing.
+- Created `src/amr_navigation/config/nav2.yaml` (isolated from `slam.yaml` and `amcl.yaml`) incorporating approved review corrections:
+  - Planner: `nav2_navfn_planner::NavfnPlanner` with `use_astar: true`, `tolerance: 0.05`, `allow_unknown: false`.
+  - Controller: `dwb_core::DWBLocalPlanner` with `vy_samples: 1` (lateral velocity fixed at `0.0`), critics including both `BaseObstacle` and `ObstacleFootprint` (`scale: 0.02`), and approved M2 limits (`vx: 0.0..0.25`, `wz: ±0.8`, `acc_x/decel_x: ±0.5`, `acc_theta/decel_theta: ±1.5`).
+  - Footprint & costmaps: rectangular `[[0.18, 0.19], [0.18, -0.19], [-0.18, -0.19], [-0.18, 0.19]]`, `footprint_padding: 0.02`, `inflation_radius: 0.45`, `cost_scaling_factor: 4.0`, `static_layer.map_subscribe_transient_local: true`, `/scan` on `laser_link` (`LaserScan`, `inf_is_valid: true`).
+  - Unstamped `Twist` (`enable_stamped_cmd_vel: false`) explicitly configured on `controller_server`, `behavior_server` (and each plugin), and `velocity_smoother`.
+  - `velocity_smoother` configured for `cmd_vel_nav -> cmd_vel` routing (`min_velocity: [-0.15, 0.0, -0.8]`, `max_velocity: [0.25, 0.0, 0.8]`, `velocity_timeout: 1.0`); explicit launch remappings deferred to M6.2.
+- Verified plugin IDs, parameter names, and `navigate_to_pose_w_replanning_and_recovery.xml` against installed ROS 2 Jazzy Nav2 files: zero dependency on excluded servers (`smoother_server`, `waypoint_follower`, `docking_server`, `collision_monitor`, `route_server`).
+- Updated `src/amr_navigation/package.xml` with `<exec_depend>` entries: `dwb_core`, `dwb_critics`, `dwb_plugins`, `nav2_behaviors`, `nav2_bt_navigator`, `nav2_controller`, `nav2_costmap_2d`, `nav2_navfn_planner`, `nav2_planner`, `nav2_velocity_smoother`.
+- Clean Jazzy two-worker build passed `amr_navigation` (`3.61 s`); `colcon test --packages-select amr_navigation --parallel-workers 2 --return-code-on-test-failure` passed `29 tests, 0 errors, 0 failures, 0 skipped`; installed `nav2.yaml` parsed cleanly via `yaml.safe_load`.
+- M6.2 (`navigation.launch.py`), `navigation.rviz`, M7 safety guard, mission management, and commits not performed.
+
+—
+
+M6.2
+
+DONE (2026-12-28).
+
+- Created `src/amr_navigation/launch/navigation.launch.py` using verified `config/nav2.yaml`:
+  - Launches exactly one instance each of `planner_server`, `controller_server`, `behavior_server`, `bt_navigator`, `velocity_smoother`, and `lifecycle_manager_navigation` (`autostart`, `bond_timeout: 4.0`, `use_sim_time`).
+  - Exposes `use_sim_time` (`true`), `params_file` (`amr_navigation/config/nav2.yaml`), `autostart` (`true`), `cmd_vel_topic` (`/cmd_vel`, overridable for M7 `/cmd_vel_requested`), and `log_level` (`info`).
+  - Remaps `controller_server` and `behavior_server` `cmd_vel` → `/cmd_vel_nav`; remaps `velocity_smoother` `cmd_vel` → `/cmd_vel_nav` and `cmd_vel_smoothed` → `cmd_vel_topic`.
+  - Excludes `smoother_server`, `route_server`, `waypoint_follower`, `collision_monitor`, `docking_server`, and duplicates of Gazebo/RSP/`map_server`/`amcl`/SLAM.
+- Clean Jazzy two-worker build passed `amr_navigation` (`2.43 s`); `colcon test --packages-select amr_navigation --parallel-workers 2 --return-code-on-test-failure` passed `30 tests, 0 errors, 0 failures, 0 skipped` (fixed 1 flake8 E501 line length on `cmd_vel_topic` description).
+- Bounded headless integrated smoke test (`docs/diagnostics/diag_m62_nav_smoke.py`, `docs/results/m62_nav_smoke.json`) with `simulation.launch.py` + `localization.launch.py` (initialized via `/initialpose`) + `navigation.launch.py`:
+  - All 7 managed nodes reached `active [3]` (`map_server`, `amcl`, `controller_server`, `planner_server`, `behavior_server`, `bt_navigator`, `velocity_smoother`).
+  - Native `ActionClient` verified `/navigate_to_pose` action server ready.
+  - Global costmap (`map`, `164×124`, `0.05 m/cell`) and local costmap (`odom`, `60×60`, `0.05 m/cell`) received.
+  - TF chain `map -> odom -> base_link -> laser_link` resolved; `/tf` publishers `["amcl", "robot_state_publisher", "ros_gz_bridge"]`.
+  - Sole `/cmd_vel` publisher: `velocity_smoother` (`geometry_msgs/msg/Twist`); `/cmd_vel_nav` routed from `controller_server` + `behavior_server` (4 plugins) to `velocity_smoother`.
+  - Zero duplicate nodes, zero excluded servers, zero plugin-loading/missing-BT errors (only benign startup TF warm-up `INFO` messages).
+  - Clean `SIGINT` shutdown: `navigation rc=0 (1.579 s)`, `localization rc=0 (0.518 s)`, `simulation rc=0 (0.416 s)`, `0` survivors.
+- Autonomous goal motion, `navigation.rviz`, M6.3, M7, mission management, and commits not performed.
+
+—
+
+M6.3
+
+DONE (2026-12-28; manual screenshot pending owner interactive review).
+
+- Created `src/amr_navigation/rviz/navigation.rviz` (symlink-installed by `CMakeLists.txt` `install(DIRECTORY rviz/ ...)`):
+  - Fixed Frame `map`, `rviz_default_plugins/TopDownOrtho` view (`X: 0`, `Y: 0`, `Scale: 90` showing full `8 × 6 m` warehouse), `rviz_default_plugins/TF` transformer.
+  - Displays: `Grid`, `Map` (`/map`, Reliable/Transient Local, `Draw Behind: true`), `Global Costmap` (`/global_costmap/costmap`, `costmap` scheme, alpha `0.30`, Reliable/Transient Local), `Local Costmap` (`/local_costmap/costmap`, `costmap` scheme, alpha `0.65`, Reliable/Transient Local), `LaserScan` (`/scan`, Best Effort/Volatile, `0.03 m`), `RobotModel` (`/robot_description`, Reliable/Transient Local), `TF` (clutter reduced: `Show Names: false`, `Show Arrows: false`, `Marker Scale: 0.4`), `nav2_rviz_plugins/ParticleCloud` (`/particle_cloud`, Best Effort/Volatile), `rviz_default_plugins/PoseWithCovariance` (`/amcl_pose`, Reliable/Transient Local), `Global Plan` (`/plan`, green `0; 200; 0`), `Local Plan` (`/local_plan`, gold `255; 215; 0`), `Robot Footprint` (`rviz_default_plugins/Polygon` on `/local_costmap/published_footprint`), and `Odometry` (`Enabled: false`, `Keep: 1`).
+  - Panels: `Displays`, `Selection`, `Tool Properties`, `Views`, and `nav2_rviz_plugins/Navigation 2`.
+  - Tools: `Interact`, `MoveCamera`, `Select`, `FocusCamera`, `rviz_default_plugins/SetInitialPose` (`2D Pose Estimate` on `/initialpose`), and `nav2_rviz_plugins/GoalTool` (`NavigateToPose`).
+- Clean Jazzy two-worker build passed `amr_navigation` (`2.18 s`); `colcon test --packages-select amr_navigation --parallel-workers 2 --return-code-on-test-failure` passed `30 tests, 0 errors, 0 failures, 0 skipped`.
+- Bounded integrated visualization smoke test (`docs/diagnostics/diag_m63_rviz_smoke.py`, `docs/results/m63_rviz_smoke.json`) preserving WSLg display vars:
+  - `rviz2` started cleanly (`OpenGl version: 4.5 (GLSL 4.5)`), created `164×124` and `60×60` map/costmap swatches, and subscribed to all 10 expected topics (`/map`, `/global_costmap/costmap`, `/local_costmap/costmap`, `/scan`, `/robot_description`, `/particle_cloud`, `/amcl_pose`, `/plan`, `/local_plan`, `/local_costmap/published_footprint`).
+  - `/navigate_to_pose` action server ready; global/local costmaps received; `map -> laser_link` TF resolved.
+  - Note: neither `import` nor `scrot` was installed, so automated screenshot capture to `docs/images/m63_navigation_rviz.png` was unavailable.
+  - Shutdown: `navigation rc=0 (1.739 s)`, `localization rc=0 (0.671 s)`, `simulation rc=0 (0.466 s)`; `rviz` required `SIGKILL` (`rc=-9`) after `12 s` `SIGINT` wait; `0` survivors.
+- No autonomous movement goals, M6.4, tuning changes, M7, or commits performed.
+
+—
+
+M6.4 DONE — PASS after the T6 correction
+
+The original route now succeeds with 0.1000 m XY and 0.1950 rad yaw error. The spawn control, preplaced blocker and moving-insertion trials all passed the 0.20 m / 0.25 rad limits and stopped. The smallest measured blocker clearance in these trials was 0.234 m. The corrected eight-case suite and all 30 regression tests passed. The previous RViz SIGABRT remains an open, separate teardown issue. [Detailed results and raw evidence](docs/results/m64_t6/report.md)
+
+M6.5 and M6.G — DONE
+
+The owner approved closure using the corrected suite. T6 rerouted, T7 returned ABORTED for the blocked goal and T8 returned CANCELED on request. Both scan sources filtered out the 0.22 m laser at their 0.0 m height limit. Setting both to 2.0 m corrected a reproduced false success at 1.3599 m / 0.1969 rad. From spawn, the preplaced and mid-motion boxes yielded 0.1497 m / 0.0768 rad and 0.1663 m / 0.1654 rad respectively. Peak recorded commands in the suite were 0.25 m/s and 0.8 rad/s.
+
+The lifecycle preflight failure and canceled setup remain excluded from the pass count. Collision evidence relies on sampled geometry, with a 0.476 s gap at insertion and no contact sensor. The earlier RViz shutdown SIGABRT remains unresolved after a clean SIGINT retest. The approved gate uses the saved runtime evidence with the manual RViz screenshot still outstanding. [Gate evidence](docs/results/m64_t6/report.md)
+
+Historical M6.4 baseline
+
+CONDITIONAL PASS (2026-12-28; 7/8 tests passed; `T6_obstacle_replan` defect diagnosed before any tuning).
+
+- Diagnostic runner: `docs/diagnostics/diag_m64_nav_validation.py`; outputs: `docs/results/m64_nav_validation_summary.json`, `docs/results/m64_nav_goals.csv`, `docs/results/m64_nav_timeseries.csv`.
+- Pre-flight clean ordered startup (stopped prior live session cleanly first): all 7 managed nodes `active [3]`, zero duplicates, zero excluded servers, `/navigate_to_pose` ready, sole `/cmd_vel` publisher `velocity_smoother` (`geometry_msgs/msg/Twist`), `/scan` QoS matched (`BEST_EFFORT`), global (`164×124`) & local (`60×60`) costmaps valid, `map -> odom -> base_link -> laser_link` TF complete.
+- RViz shutdown retest (servers active): `rviz2` started and rendered cleanly (`alive_before_sigint: true`), then aborted during `SIGINT` shutdown with `rc=-6` (`corrupted double-linked list` in `/tmp/atlas-m64-val/rviz_retest.log`, `7.32 s`). Runtime unaffected.
+- Native `ActionClient(NavigateToPose)` results (frozen M5 `m5_map_world_alignment.json`; thresholds: `XY <= 0.20 m`, `yaw <= 0.25 rad`, independent stop check):
+  - `T1_short_straight` `(1.20, 0.00, 0.00)`: `SUCCEEDED`, `PASS` — GT `0.1193 m` / `0.0040 rad`, `0` rec, `min_scan 1.0012 m`, `RTF 1.2719`.
+  - `T2_heading_change` `(1.20, 0.00, 1.57)`: `SUCCEEDED`, `PASS` — GT `0.1193 m` / `0.1625 rad`, `0` rec, `min_scan 1.0018 m`, `RTF 0.7260`.
+  - `T3_sequential_G1` `(2.80, 0.00, 0.00)`: `SUCCEEDED`, `PASS` — GT `0.1205 m` / `0.1940 rad`, `0` rec, `min_scan 0.8787 m`, `RTF 0.7334`.
+  - `T4_sequential_G2` `(0.20, 2.30, 3.14)`: `SUCCEEDED`, `PASS` — GT `0.1255 m` / `0.1786 rad`, `0` rec, `min_scan 0.4355 m`, `RTF 0.7324`.
+  - `T5_sequential_G3` `(-1.00, -2.30, 0.00)`: `SUCCEEDED`, `PASS` — GT `0.1609 m` / `0.2047 rad`, `0` rec, `min_scan 0.3115 m`, `RTF 0.6597`.
+  - `T6_obstacle_replan` `(0.20, 2.30, 3.14)` with temporary box `(0.20, 1.35, 0.30, 1.10×0.40×0.60 m)`: `SUCCEEDED`, **`FAIL`** — GT `1.3589 m` / `0.3057 rad` (AMCL `0.1116 m`), `0` rec, `min_scan 0.1503 m`, `RTF 0.6827`. Diagnosis: robot rounded `shelf_south` toward the occluded box and stopped physically at `gt=(+0.19, +1.00)` while DiffDrive wheel odometry kept advancing `+y`, pulling AMCL through the box to `(+0.12, +2.22)` and producing a false `SUCCEEDED`. Box removed cleanly afterward.
+  - `T7_obstructed_goal` `(-0.20, -1.35, 0.00)`: `ABORTED`, `PASS` — `15` rec, `min_scan 0.2133 m`, `stopped_ok: true`, `RTF 0.7198`.
+  - `T8_cancel_active` `(2.80, 0.00, 0.00)` canceled after `0.45 m`: `CANCELED`, `PASS` — `0` rec, `min_scan 0.3821 m`, `stopped_ok: true`, `RTF 0.7122`.
+- Collision limitation: inferred via `laser_link` min scan range and GT continuity; no Gazebo contact sensors on Atlas. Peak RAM `53.54–54.80%`.
+- Clean Jazzy two-worker build (`1.55 s`) and `colcon test` passed (`30` results, `0` errors/failures/skips); clean `SIGINT` shutdown (`0` survivors).
+- No production parameters modified, no M7 started, no commit created.
 
 Task ID:
 

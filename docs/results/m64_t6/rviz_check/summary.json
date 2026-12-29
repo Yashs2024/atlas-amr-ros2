@@ -1,0 +1,126 @@
+{
+  "alignment": {
+    "tx_m": 0.023748427801903033,
+    "ty_m": 0.025928259496984643,
+    "yaw_rad": -0.004893504471488432
+  },
+  "tests": [],
+  "preflight": {
+    "lifecycle_states": {
+      "map_server": "active [3]",
+      "amcl": "active [3]",
+      "controller_server": "active [3]",
+      "planner_server": "active [3]",
+      "behavior_server": "active [3]",
+      "bt_navigator": "active [3]",
+      "velocity_smoother": "active [3]"
+    },
+    "all_7_active": true,
+    "duplicate_nodes": [],
+    "excluded_servers_present": [],
+    "navigate_to_pose_ready": true,
+    "cmd_vel_publishers": [
+      {
+        "node": "velocity_smoother",
+        "type": "geometry_msgs/msg/Twist"
+      }
+    ],
+    "cmd_vel_nav_subscribers": [
+      "m64_validator",
+      "velocity_smoother"
+    ],
+    "scan_publishers": [
+      [
+        "ros_gz_bridge",
+        "2"
+      ]
+    ],
+    "scan_subscribers": [
+      [
+        "amcl",
+        "2"
+      ],
+      [
+        "m64_validator",
+        "2"
+      ],
+      [
+        "m64_validator",
+        "2"
+      ],
+      [
+        "global_costmap",
+        "2"
+      ],
+      [
+        "local_costmap",
+        "2"
+      ]
+    ],
+    "global_costmap_size": [
+      164,
+      124
+    ],
+    "local_costmap_size": [
+      60,
+      60
+    ],
+    "tf_parents": {
+      "left_wheel_link": [
+        "base_link"
+      ],
+      "right_wheel_link": [
+        "base_link"
+      ],
+      "caster_link": [
+        "base_link"
+      ],
+      "chassis_link": [
+        "base_link"
+      ],
+      "laser_link": [
+        "base_link"
+      ],
+      "base_link": [
+        "odom"
+      ],
+      "odom": [
+        "map"
+      ]
+    },
+    "map_laser_tf_ok": true
+  },
+  "rviz": {
+    "name": "rviz",
+    "rc": 0,
+    "signal_needed": "SIGINT",
+    "wall_s": 0.796
+  },
+  "shutdown": [
+    {
+      "name": "navigation",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 1.373
+    },
+    {
+      "name": "localization",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 0.418
+    },
+    {
+      "name": "ground_truth",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 0.165
+    },
+    {
+      "name": "simulation",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 0.471
+    }
+  ],
+  "survivors": {}
+}

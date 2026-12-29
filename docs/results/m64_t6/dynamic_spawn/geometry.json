@@ -1,0 +1,8 @@
+[
+  {
+    "test": "T6_obstacle_replan",
+    "static_gap_m": 0.18329279457520542,
+    "box_gap_m": 0.2339523182631788,
+    "passed": true
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "rviz_running_at_check": true,
+  "navigate_to_pose_action_ready": true,
+  "global_costmap_received": true,
+  "local_costmap_received": true,
+  "map_laser_tf_resolved": true,
+  "rviz_subscriptions": {
+    "/map": [
+      "rviz"
+    ],
+    "/global_costmap/costmap": [
+      "m63_rviz_probe",
+      "rviz"
+    ],
+    "/local_costmap/costmap": [
+      "m63_rviz_probe",
+      "rviz"
+    ],
+    "/scan": [
+      "rviz"
+    ],
+    "/robot_description": [
+      "rviz"
+    ],
+    "/particle_cloud": [
+      "rviz"
+    ],
+    "/amcl_pose": [
+      "rviz"
+    ],
+    "/plan": [
+      "rviz"
+    ],
+    "/local_plan": [
+      "rviz"
+    ],
+    "/local_costmap/published_footprint": [
+      "rviz"
+    ]
+  },
+  "screenshot_tool": null,
+  "screenshot_saved": false,
+  "rviz_log_tail": [
+    "[INFO] [1798481546.370798247] [rviz2]: Stereo is NOT SUPPORTED",
+    "[INFO] [1798481546.371081036] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)",
+    "[INFO] [1798481546.703802289] [rviz2]: Stereo is NOT SUPPORTED",
+    "[INFO] [1798481550.820958903] [rviz2]: Trying to create a map of size 164 x 124 using 1 swatches",
+    "[ERROR] [1798481550.853063801] [rviz2]: rviz/glsl120/indexed_8bit_image.vert",
+    "rviz/glsl120/indexed_8bit_image.frag",
+    " GLSL link result : ",
+    "active samplers with a different type refer to the same texture image unit",
+    "[INFO] [1798481552.368901122] [rviz2]: Trying to create a map of size 60 x 60 using 1 swatches",
+    "[INFO] [1798481555.060590916] [rviz2]: Trying to create a map of size 164 x 124 using 1 swatches"
+  ],
+  "shutdown": [
+    {
+      "name": "rviz",
+      "rc": -9,
+      "wall_s": 12.118
+    },
+    {
+      "name": "navigation",
+      "rc": 0,
+      "wall_s": 1.739
+    },
+    {
+      "name": "localization",
+      "rc": 0,
+      "wall_s": 0.671
+    },
+    {
+      "name": "simulation",
+      "rc": 0,
+      "wall_s": 0.466
+    }
+  ],
+  "survivors": []
+}

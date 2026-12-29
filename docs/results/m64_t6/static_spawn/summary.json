@@ -1,0 +1,153 @@
+{
+  "alignment": {
+    "tx_m": 0.023748427801903033,
+    "ty_m": 0.025928259496984643,
+    "yaw_rad": -0.004893504471488432
+  },
+  "tests": [
+    {
+      "test": "T6_obstacle_replan",
+      "goal_x": 0.2,
+      "goal_y": 2.3,
+      "goal_yaw": 3.14,
+      "saved_map_cost": 0,
+      "global_cm_cost": 0,
+      "footprint_clear": true,
+      "footprint_max_cost": 36,
+      "status": "SUCCEEDED",
+      "expected": "SUCCEEDED",
+      "passed": true,
+      "recoveries": 0,
+      "sim_s": 28.435,
+      "wall_s": 38.411,
+      "rtf": 0.7403,
+      "dist_travelled_m": 6.8813,
+      "gt_xy_err_m": 0.1497,
+      "gt_yaw_err_rad": 0.0768,
+      "amcl_xy_err_m": 0.1791,
+      "amcl_yaw_err_rad": 0.0717,
+      "max_cmd_vx": 0.25,
+      "max_cmd_wz": 0.4571,
+      "min_scan_m": 0.4891,
+      "stop_odom_vx": 0.0,
+      "stop_odom_wz": 0.0,
+      "stopped_ok": true,
+      "mem_peak_pct": 39.21,
+      "gt_peak_stop_v": 0.0,
+      "gt_peak_stop_w": 0.0
+    }
+  ],
+  "preflight": {
+    "lifecycle_states": {
+      "map_server": "active [3]",
+      "amcl": "active [3]",
+      "controller_server": "active [3]",
+      "planner_server": "active [3]",
+      "behavior_server": "active [3]",
+      "bt_navigator": "active [3]",
+      "velocity_smoother": "active [3]"
+    },
+    "all_7_active": true,
+    "duplicate_nodes": [],
+    "excluded_servers_present": [],
+    "navigate_to_pose_ready": true,
+    "cmd_vel_publishers": [
+      {
+        "node": "velocity_smoother",
+        "type": "geometry_msgs/msg/Twist"
+      }
+    ],
+    "cmd_vel_nav_subscribers": [
+      "m64_validator",
+      "velocity_smoother"
+    ],
+    "scan_publishers": [
+      [
+        "ros_gz_bridge",
+        "2"
+      ]
+    ],
+    "scan_subscribers": [
+      [
+        "global_costmap",
+        "2"
+      ],
+      [
+        "local_costmap",
+        "2"
+      ],
+      [
+        "amcl",
+        "2"
+      ],
+      [
+        "m64_validator",
+        "2"
+      ],
+      [
+        "m64_validator",
+        "2"
+      ]
+    ],
+    "global_costmap_size": [
+      164,
+      124
+    ],
+    "local_costmap_size": [
+      60,
+      60
+    ],
+    "tf_parents": {
+      "caster_link": [
+        "base_link"
+      ],
+      "chassis_link": [
+        "base_link"
+      ],
+      "laser_link": [
+        "base_link"
+      ],
+      "base_link": [
+        "odom"
+      ],
+      "left_wheel_link": [
+        "base_link"
+      ],
+      "right_wheel_link": [
+        "base_link"
+      ],
+      "odom": [
+        "map"
+      ]
+    },
+    "map_laser_tf_ok": true
+  },
+  "removed": true,
+  "shutdown": [
+    {
+      "name": "navigation",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 1.271
+    },
+    {
+      "name": "localization",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 0.367
+    },
+    {
+      "name": "ground_truth",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 0.165
+    },
+    {
+      "name": "simulation",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 0.265
+    }
+  ],
+  "survivors": {}
+}

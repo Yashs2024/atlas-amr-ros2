@@ -1,6 +1,10 @@
 # Atlas AMR — AI Handoff
 
-Current task: M5 (AMCL localization) complete and committed (2026-12-28); M6 (Nav2 navigation) awaits explicit approval.
+**M6.1–M6.4 and M6.G are DONE.** The owner approved closure with limitations. The corrected 8/8 suite also covers the M6.5 obstruction and blocked-goal cases. The clean Jazzy build and all 30 regression tests passed. M7 awaits explicit approval.
+
+Both scan sources rejected the 0.22 m laser at a 0.0 m maximum height. The reproducer returned SUCCEEDED 1.3599 m from the goal with 0.1969 rad yaw error. Setting both scan maxima to 2.0 m restored marking and reduced the original route errors to 0.1000 m and 0.1950 rad. Fresh-spawn XY/yaw errors reached 0.1274 m / 0.1928 rad without the box, 0.1497 m / 0.0768 rad with it preplaced and 0.1663 m / 0.1654 rad with insertion during motion.
+
+Retain the excluded lifecycle failure and canceled G3 setup when evaluating repeatability. Contact checks use sampled Gazebo geometry with a 0.476 s gap around insertion. RViz previously aborted during teardown and exited cleanly on one bounded retry. The manual screenshot remains outstanding. [Evidence and limitations](docs/results/m64_t6/report.md)
 
 Completed:
 - ROS 2 Jazzy environment verified.
@@ -397,3 +401,32 @@ M5 Gate Completion (2026-12-28):
 - Final TF graph saved (`docs/results/m5_final_tf_frames.pdf`/`.gv`), unique `map->odom` from `amcl`, `0` survivors.
 - Clean 60 s RTF (`diag_m5_rtf_clean.py`): headless no-RViz `0.66909` (passes `>=0.65`); `headless_with_rviz` `0.62200` (`rviz2 rc=-6` was startup `xcb` missing `DISPLAY` under `env -i`, not a runtime/shutdown defect; with display, RViz exited `rc=0` in `0.366 s`).
 - M5 and M5.G marked DONE (owner-approved). Commit `feat(localization): integrate AMCL and validate warehouse localization` created; M6 awaits explicit approval.
+
+M6.1 — Nav2 parameter baseline & dependencies (2026-12-28):
+- Verified M5 checkpoint `5799099` and installed Jazzy Nav2 plugin XMLs / `nav2_params.yaml` / `navigate_to_pose_w_replanning_and_recovery.xml` (no dependency on excluded `smoother_server`, `waypoint_follower`, `docking_server`, `collision_monitor`, or `route_server`).
+- Created `src/amr_navigation/config/nav2.yaml`: `NavfnPlanner` (`use_astar: true`, `tolerance: 0.05`), `DWBLocalPlanner` (`vy_samples: 1`, `BaseObstacle` + `ObstacleFootprint`, approved M2 limits), rectangular footprint (`0.02 m` padding, `0.45 m` inflation), Transient Local static map + `/scan` (`laser_link`, `inf_is_valid: true`), `enable_stamped_cmd_vel: false`, and `velocity_smoother` (`cmd_vel_nav -> cmd_vel` remappings deferred to M6.2).
+- Added `dwb_core`, `dwb_critics`, `dwb_plugins`, `nav2_behaviors`, `nav2_bt_navigator`, `nav2_controller`, `nav2_costmap_2d`, `nav2_navfn_planner`, `nav2_planner`, and `nav2_velocity_smoother` to `src/amr_navigation/package.xml`.
+- Clean Jazzy 2-worker build (`3.61 s`) and `colcon test` passed (`29` results, `0` errors/failures/skips); installed `nav2.yaml` verified with `yaml.safe_load`.
+- M6.2 (`navigation.launch.py`), `navigation.rviz`, M7, mission management, and commits not performed.
+
+M6.2 — Standalone Nav2 navigation launch (2026-12-28):
+- Created `src/amr_navigation/launch/navigation.launch.py` launching only `planner_server`, `controller_server`, `behavior_server`, `bt_navigator`, `velocity_smoother`, and `lifecycle_manager_navigation` (`bond_timeout: 4.0`). Exposes `use_sim_time`, `params_file`, `autostart`, `cmd_vel_topic` (default `/cmd_vel`), and `log_level`.
+- Remaps `controller_server`/`behavior_server` `cmd_vel` → `/cmd_vel_nav` and `velocity_smoother` `cmd_vel` → `/cmd_vel_nav`, `cmd_vel_smoothed` → `cmd_vel_topic`. Zero excluded servers or duplicate sim/RSP/localization/SLAM nodes.
+- Clean Jazzy 2-worker build (`2.43 s`) and `colcon test` passed (`30` results, `0` errors/failures/skips).
+- Headless smoke test (`docs/diagnostics/diag_m62_nav_smoke.py`, `docs/results/m62_nav_smoke.json`): all 7 nodes `active [3]`; `/navigate_to_pose` action ready; global (`164×124`, `map`) & local (`60×60`, `odom`) costmaps received; `map -> odom -> base_link -> laser_link` TF valid; sole `/cmd_vel` publisher `velocity_smoother` (`Twist`); `/cmd_vel_nav` routed cleanly; zero plugin/BT errors; clean `SIGINT` shutdown (`0` survivors).
+- No autonomous goal tests, `navigation.rviz`, M6.3, M7, mission management, or commit.
+
+M6.3 — Nav2 RViz visualization (2026-12-28):
+- Created `src/amr_navigation/rviz/navigation.rviz` (Fixed Frame `map`, `TopDownOrtho` view `Scale: 90`): `Grid`, `Map`, `Global Costmap` (alpha `0.30`), `Local Costmap` (alpha `0.65`), `LaserScan`, `RobotModel`, reduced-clutter `TF`, `ParticleCloud`, `AMCL Pose`, `Global Plan`, `Local Plan`, `Robot Footprint`, disabled `Odometry`, `Navigation 2` panel, `2D Pose Estimate`, and `nav2_rviz_plugins/GoalTool`.
+- Clean Jazzy 2-worker build (`2.18 s`) and `colcon test` passed (`30` results, `0` errors/failures/skips); `navigation.rviz` symlink-installed.
+- Integrated RViz smoke test (`docs/diagnostics/diag_m63_rviz_smoke.py`, `docs/results/m63_rviz_smoke.json`): `rviz2` OpenGL 4.5 active, subscribed to all 10 display topics, `/navigate_to_pose` ready, global/local costmaps and `map -> laser_link` TF verified; `navigation`/`localization`/`simulation` exited `rc=0` (`rviz` required `SIGKILL` after `12 s`, `0` survivors). Automated screenshot unavailable (`import`/`scrot` absent).
+- No autonomous goals, M6.4, M7, or commit.
+
+Historical M6.4 baseline — Autonomous navigation validation (2026-12-28):
+- Verdict: **CONDITIONAL PASS** (7/8 passed). Runner: `docs/diagnostics/diag_m64_nav_validation.py`; outputs: `docs/results/m64_nav_validation_summary.json`, `m64_nav_goals.csv`, `m64_nav_timeseries.csv`.
+- Pre-flight clean startup: all 7 nodes `active [3]`, `/navigate_to_pose` ready, sole `/cmd_vel` publisher `velocity_smoother` (`Twist`), valid costmaps/TF/QoS, `0` duplicates/excluded servers.
+- T1–T5 (`short_straight`, `heading_change`, `G1`, `G2`, `G3`): all `SUCCEEDED` (`0` recoveries, GT `0.1193–0.1609 m` XY, `0.0040–0.2047 rad` yaw, `min_scan 0.3115–1.0018 m`, `RTF 0.6597–1.2719`, stopped OK).
+- T7 (`obstructed_goal`): `ABORTED` (`15` rec, stopped OK). T8 (`cancel_active`): `CANCELED` (stopped OK).
+- T6 (`obstacle_replan`): **FAILED** (`SUCCEEDED` reported with GT `1.3589 m` / `0.3057 rad`, `min_scan 0.1503 m`). Chassis contacted occluded blocker box at `gt=(+0.19, +1.00)` while wheel slip pushed AMCL to `y=+2.22`.
+- RViz shutdown retest (servers active): `rc=-6` SIGABRT (`corrupted double-linked list`) during `SIGINT` teardown only.
+- Clean Jazzy 2-worker build (`1.55 s`) and `colcon test` passed (`30` results, `0` failures); `0` surviving processes. No production tuning, M7, or commit.

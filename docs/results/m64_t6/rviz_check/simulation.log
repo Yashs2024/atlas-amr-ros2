@@ -1,0 +1,31 @@
+[INFO] [launch]: All log files can be found below /home/yash_surve/.ros/log/2026-12-29-10-53-34-710278-Yash-7041
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [7050]
+[INFO] [parameter_bridge-2]: process started with pid [7051]
+[INFO] [robot_state_publisher-3]: process started with pid [7052]
+[INFO] [bash-4]: process started with pid [7053]
+[robot_state_publisher-3] [INFO] [1798541615.025169860] [robot_state_publisher]: Robot initialized
+[parameter_bridge-2] [INFO] [1798541616.069056596] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798541616.071854105] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /model/atlas/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798541616.075186972] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/odometry (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798541616.077900728] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798541616.080612956] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1798541616.083475408] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/atlas/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[bash-4] [INFO] [1798541617.569242391] [ros_gz_sim]: Waiting messages on topic [/robot_description].
+[bash-4] [INFO] [1798541617.946698731] [ros_gz_sim]: Entity creation successful.
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="atlas"]/link[@name="base_link"]/sensor[@name="atlas_lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[INFO] [bash-4]: process has finished cleanly [pid 7053]
+[parameter_bridge-2] [WARN] [1798541631.655948857] [ros_gz_bridge]: New subscription discovered on topic '/scan', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[parameter_bridge-2] [INFO] [1798541638.513441274] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[robot_state_publisher-3] [INFO] [1798541641.556559374] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1798541641.556742837] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-3] [INFO] [1798541641.566697243] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1798541641.569958124] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 7051]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 7052]
+[INFO] [gazebo-1]: process has finished cleanly [pid 7050]
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system

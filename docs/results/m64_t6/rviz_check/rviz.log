@@ -1,0 +1,12 @@
+[INFO] [1798541630.976246779] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1798541630.976514997] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[INFO] [1798541631.193933673] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1798541632.683685156] [rviz2]: Trying to create a map of size 164 x 124 using 1 swatches
+[INFO] [1798541632.684523810] [rviz2]: Trying to create a map of size 164 x 124 using 1 swatches
+[ERROR] [1798541632.695742045] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+rviz/glsl120/indexed_8bit_image.frag
+ GLSL link result :
+active samplers with a different type refer to the same texture image unit
+[INFO] [1798541633.999538394] [rviz]: Message Filter dropping message: frame 'odom' at time 11.343 for reason 'discarding message because the queue is full'
+[INFO] [1798541634.801438282] [rviz2]: Trying to create a map of size 60 x 60 using 1 swatches
+[INFO] [1798541637.701283970] [rclcpp]: signal_handler(SIGINT/SIGTERM)

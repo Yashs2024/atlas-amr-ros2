@@ -1,0 +1,91 @@
+docs/results/m64_t6/baseline {'/odom': 3059, '/scan': 1233, '/m64_ground_truth': 3970, '/amcl_pose': 244, '/local_costmap/costmap': 213, '/local_costmap/published_footprint': 913, '/global_costmap/costmap': 90, '/global_costmap/published_footprint': 181, 'controller_server': 1, 'global_costmap/global_costmap': 1, 'local_costmap/local_costmap': 1, 'topics': 1, 'map>odom': 1081, 'odom>base_link': 1081, 'base_link>laser_link': 1081, 'goal': 6, 'feedback': 8273, '/plan': 160, '/local_plan': 1650, '/cmd_vel_nav': 1656, '/cmd_vel': 2774, 'terminal': 6, 'insert': 1}
+T1_short_straight static separation 0.8318 box None
+T2_heading_change static separation 0.76765 box None
+T3_sequential_G1 static separation 0.69535 box None
+T4_sequential_G2 static separation 0.30197 box None
+T5_sequential_G3 static separation 0.16129 box None
+T6_obstacle_replan static separation 0.10528 box -0.00020554627729904806
+/cmd_vel 1120 hits 178 first [116.81, '/cmd_vel', 1, -0.002911688834369361, 116.81, -0.3186804804379924, 0.25, 0.342857142857143] last [124.035, '/cmd_vel', 1, -5.706874717162358e-05, 124.035, -5.401409247100808e-05, 0.0, 0.5714285714285716]
+projected overlap 224 last 124.035
+/cmd_vel_nav 625 hits 118 first [116.781, '/cmd_vel_nav', 1, -0.0012845247617803979, 116.781, -0.3097629368437758, 0.25000000000000006, 0.342857142857143] last [124.027, '/cmd_vel_nav', 1, -5.864000751706899e-05, 124.027, -5.401409247100808e-05, 0.0, 0.5714285714285716]
+projected overlap 148 last 124.027
+/global_costmap/costmap 32 hits 0 first None last None
+lethal range 1512 1512
+/local_costmap/costmap 70 hits 0 first None last None
+lethal range 0 0
+/local_plan 625 hits 185 first [115.178, '/local_plan', 1, -0.0025691643034138484, 115.156, 'odom'] last [125.96, '/local_plan', 1, -0.015450050193925952, 125.956, 'odom']
+/plan 60 hits 60 first [88.992, '/plan', 1, -0.4055832217735309, 89.009, 'map'] last [125.47, '/plan', 1, -0.09287755218683114, 125.486, 'map']
+/scan 392 hits 279 first [100.207, '/scan', 1, 0.5139, 100.2] last [128.103, '/scan', 4, 0.5384, 128.1]
+closest [117.45, 'gt', 0.12487602472376888, 0.9701046257285767, -0.00020554627729904806, 0.06177948087326897, 0.24999999991823785, 0.07994200988866809, -0.26853779564254543] end [128.132, 'gt', 0.12373337696487705, 0.9156525984592276, 0.052513518952652244, 0.0, 0.0, 1.221635945342701, -0.007476211535894173]
+terminal [(14.741, 'T1_short_straight', 'SUCCEEDED', 0.1526, 0.0445), (21.022, 'T2_heading_change', 'SUCCEEDED', 0.1517, 0.1909), (30.81, 'T3_sequential_G1', 'SUCCEEDED', 0.1188, 0.1825), (54.375, 'T4_sequential_G2', 'SUCCEEDED', 0.1245, 0.1869), (86.568, 'T5_sequential_G3', 'SUCCEEDED', 0.1086, 0.1351), (127.134, 'T6_obstacle_replan', 'SUCCEEDED', 1.3599, 0.1969)]
+docs/results/m64_t6/suite_fixed {'/odom': 3788, '/m64_ground_truth': 5200, '/scan': 1524, '/amcl_pose': 289, '/local_costmap/costmap': 254, '/local_costmap/published_footprint': 1032, '/global_costmap/costmap': 102, '/global_costmap/published_footprint': 205, 'controller_server': 1, 'global_costmap/global_costmap': 1, 'local_costmap/local_costmap': 1, 'topics': 1, 'map>odom': 1344, 'odom>base_link': 1344, 'base_link>laser_link': 1344, 'goal': 8, '/plan': 155, 'feedback': 9277, '/local_plan': 1594, '/cmd_vel_nav': 1712, '/cmd_vel': 2978, 'terminal': 8, 'insert': 1}
+T1_short_straight static separation 0.8389 box None
+T2_heading_change static separation 0.7793 box None
+T3_sequential_G1 static separation 0.7066 box None
+T4_sequential_G2 static separation 0.33658 box None
+T5_sequential_G3 static separation 0.16455 box None
+T6_obstacle_replan static separation 0.18847 box 0.5087446600358513
+T7_obstructed_goal static separation 0.13668 box None
+T8_cancel_active static separation 0.17033 box None
+/cmd_vel 888 hits 0 first None last None
+projected overlap 0 last None
+/cmd_vel_nav 574 hits 0 first None last None
+projected overlap 0 last None
+/global_costmap/costmap 29 hits 22 first [97.286, '/global_costmap/costmap', 1, 1928, 97.298, 'map'] last [128.73, '/global_costmap/costmap', 31, 1970, 128.746, 'map']
+lethal range 1868 1976
+/local_costmap/costmap 73 hits 22 first [116.94, '/local_costmap/costmap', 2, 154, 116.957, 'odom'] last [129.574, '/local_costmap/costmap', 24, 190, 129.591, 'odom']
+lethal range 102 213
+/local_plan 574 hits 0 first None last None
+/plan 55 hits 16 first [85.893, '/plan', 1, -0.399519485604048, 85.906, 'map'] last [97.605, '/plan', 1, -0.40634999950644035, 97.616, 'map']
+/scan 442 hits 100 first [97.006, '/scan', 1, 0.5146, 97.0] last [107.006, '/scan', 1, 0.5126, 107.0]
+closest [124.965, 'gt', 0.06706339289388949, 2.29305163860025, 0.5087446600358513, -0.0015993535250827307, 0.0, 0.06883466688677302, 0.00858916334028148] end [130.057, 'gt', 0.06672142500431932, 2.2929476332290966, 0.5614036418808901, 0.0, 0.0, 0.07554889207683824, 0.003892748708961502]
+terminal [(13.003, 'T1_short_straight', 'SUCCEEDED', 0.0923, 0.021), (17.703, 'T2_heading_change', 'SUCCEEDED', 0.0918, 0.1991), (26.324, 'T3_sequential_G1', 'SUCCEEDED', 0.1329, 0.194), (50.232, 'T4_sequential_G2', 'SUCCEEDED', 0.1358, 0.1839), (82.57, 'T5_sequential_G3', 'SUCCEEDED', 0.1274, 0.0844), (130.069, 'T6_obstacle_replan', 'SUCCEEDED', 0.1, 0.195), (151.533, 'T7_obstructed_goal', 'ABORTED', 4.0186, 0.0487), (155.31, 'T8_cancel_active', 'CANCELED', 3.3051, 1.5915)]
+docs/results/m64_t6/control_spawn {'/scan': 182, '/odom': 445, '/amcl_pose': 32, '/m64_ground_truth': 594, '/local_costmap/published_footprint': 221, '/local_costmap/costmap': 31, '/global_costmap/costmap': 14, '/global_costmap/published_footprint': 41, 'controller_server': 1, 'global_costmap/global_costmap': 1, 'local_costmap/local_costmap': 1, 'topics': 1, 'map>odom': 134, 'odom>base_link': 134, 'base_link>laser_link': 134, 'goal': 1, 'feedback': 1810, '/plan': 35, '/local_plan': 362, '/cmd_vel_nav': 363, '/cmd_vel': 696, 'terminal': 1}
+T6_obstacle_replan static separation 0.41452 box None
+terminal [(21.826, 'T6_obstacle_replan', 'SUCCEEDED', 0.1274, 0.1928)]
+docs/results/m64_t6/static_spawn {'/scan': 387, '/m64_ground_truth': 1255, '/odom': 940, '/amcl_pose': 56, '/local_costmap/published_footprint': 241, '/local_costmap/costmap': 60, '/global_costmap/published_footprint': 47, '/global_costmap/costmap': 24, 'controller_server': 1, 'global_costmap/global_costmap': 1, 'local_costmap/local_costmap': 1, 'topics': 1, 'map>odom': 282, 'odom>base_link': 282, 'base_link>laser_link': 282, 'insert': 1, 'goal': 1, 'feedback': 1919, '/plan': 37, '/local_plan': 383, '/cmd_vel_nav': 384, '/cmd_vel': 799, 'terminal': 1}
+T6_obstacle_replan static separation 0.32243 box 0.5453142774569298
+/cmd_vel 798 hits 0 first None last None
+projected overlap 0 last None
+/cmd_vel_nav 383 hits 0 first None last None
+projected overlap 0 last None
+/global_costmap/costmap 21 hits 20 first [12.693, '/global_costmap/costmap', 25, 1709, 12.709, 'map'] last [40.817, '/global_costmap/costmap', 35, 1787, 40.834, 'map']
+lethal range 1709 1835
+/local_costmap/costmap 52 hits 30 first [11.738, '/local_costmap/costmap', 30, 223, 11.756, 'odom'] last [41.685, '/local_costmap/costmap', 30, 209, 41.701, 'odom']
+lethal range 90 239
+/local_plan 383 hits 0 first None last None
+/plan 37 hits 0 first None last None
+/scan 308 hits 129 first [11.704, '/scan', 49, 1.0207, 11.7] last [24.902, '/scan', 1, 0.506, 24.9]
+closest [35.597, 'gt', 1.3500533826995422, 2.250647127776748, 0.5453142774569298, 0.2499999979497529, 0.24999999999941735, 0.03771090893724935, -0.0043138407095351106] end [42.429, 'gt', 0.3139619342206929, 2.2905616853175914, 0.5653546776371244, 0.0, 0.0, 0.03092852188602415, 0.004802185528189895]
+terminal [(41.272, 'T6_obstacle_replan', 'SUCCEEDED', 0.1497, 0.0768)]
+docs/results/m64_t6/dynamic_spawn {'/odom': 913, '/m64_ground_truth': 1188, '/scan': 375, '/amcl_pose': 74, '/local_costmap/published_footprint': 294, '/local_costmap/costmap': 62, '/global_costmap/published_footprint': 59, '/global_costmap/costmap': 29, 'controller_server': 1, 'global_costmap/global_costmap': 1, 'local_costmap/local_costmap': 1, 'topics': 1, 'map>odom': 316, 'odom>base_link': 316, 'base_link>laser_link': 316, 'goal': 1, 'feedback': 2664, '/plan': 52, '/local_plan': 535, '/cmd_vel_nav': 536, '/cmd_vel': 999, 'insert': 1, 'terminal': 1}
+T6_obstacle_replan static separation 0.18329 box 0.2339523182631788
+/cmd_vel 916 hits 0 first None last None
+projected overlap 0 last None
+/cmd_vel_nav 480 hits 0 first None last None
+projected overlap 0 last None
+/global_costmap/costmap 26 hits 25 first [10.383, '/global_costmap/costmap', 28, 1751, 10.4, 'map'] last [39.938, '/global_costmap/costmap', 34, 1841, 39.922, 'map']
+lethal range 1726 1875
+/local_costmap/costmap 55 hits 31 first [9.708, '/local_costmap/costmap', 32, 124, 9.718, 'odom'] last [39.938, '/local_costmap/costmap', 31, 199, 39.953, 'odom']
+lethal range 52 208
+/local_plan 480 hits 1 first [9.48, '/local_plan', 1, -0.01697783577706683, 9.312, 'odom'] last [9.48, '/local_plan', 1, -0.01697783577706683, 9.312, 'odom']
+/plan 46 hits 1 first [9.445, '/plan', 1, -0.4106627814066977, 9.306, 'map'] last [9.445, '/plan', 1, -0.4106627814066977, 9.306, 'map']
+/scan 317 hits 140 first [9.47, '/scan', 2, 0.8256, 9.1] last [23.202, '/scan', 1, 0.486, 23.2]
+closest [12.06, 'gt', 0.3020582796681007, 0.7108001936674629, 0.2339523182631788, 0.24804111477413934, 0.23875000000685986, 0.04360916664767973, -0.010034279053964923] end [40.689, 'gt', 0.33137593528532844, 2.271971748116898, 0.5441559993819749, 0.0, 0.0, 0.036693031810485256, 0.009613172756621768]
+terminal [(39.569, 'T6_obstacle_replan', 'SUCCEEDED', 0.1663, 0.1654)]
+docs/results/m64_t6/dynamic_fixed {'/m64_ground_truth': 3948, '/odom': 2950, '/scan': 1188, '/amcl_pose': 159, '/local_costmap/costmap': 211, '/local_costmap/published_footprint': 1327, '/global_costmap/costmap': 97, '/global_costmap/published_footprint': 264, 'controller_server': 1, 'global_costmap/global_costmap': 1, 'local_costmap/local_costmap': 1, 'topics': 1, 'map>odom': 1098, 'odom>base_link': 1098, 'base_link>laser_link': 1098, 'goal': 2, '/plan': 226, 'feedback': 12811, '/local_plan': 2499, '/cmd_vel_nav': 2574, '/cmd_vel': 4057, 'terminal': 2, 'insert': 1}
+G3_setup static separation 0.30955 box None
+T6_obstacle_replan static separation 0.16139 box 0.49775054983190153
+/cmd_vel 949 hits 0 first None last None
+projected overlap 0 last None
+/cmd_vel_nav 539 hits 0 first None last None
+projected overlap 0 last None
+/global_costmap/costmap 28 hits 28 first [88.741, '/global_costmap/costmap', 10, 1863, 88.755, 'map'] last [121.225, '/global_costmap/costmap', 41, 1950, 120.932, 'map']
+lethal range 1801 1961
+/local_costmap/costmap 58 hits 31 first [89.021, '/local_costmap/costmap', 1, 150, 89.032, 'odom'] last [121.296, '/local_costmap/costmap', 32, 175, 121.314, 'odom']
+lethal range 82 217
+/local_plan 539 hits 0 first None last None
+/plan 52 hits 1 first [88.683, '/plan', 1, -0.4099178170333817, 88.321, 'map'] last [88.683, '/plan', 1, -0.4099178170333817, 88.321, 'map']
+/scan 336 hits 96 first [88.1, '/scan', 2, 0.83, 88.2] last [97.901, '/scan', 1, 0.5085, 97.9]
+closest [116.232, 'gt', 0.06981695225216364, 2.2820250516144656, 0.49775054983190153, 0.0015994899602517678, 0.0, 0.0596303355242252, -0.010824159928961574] end [121.79, 'gt', 0.06876002433146812, 2.282467944706877, 0.5515302124773336, -0.0, 0.0, 0.04576488429689132, 0.006235014959926843]
+terminal [(75.74, 'G3_setup', 'CANCELED', 1.6304, 0.9535), (120.874, 'T6_obstacle_replan', 'SUCCEEDED', 0.0967, 0.1843)]

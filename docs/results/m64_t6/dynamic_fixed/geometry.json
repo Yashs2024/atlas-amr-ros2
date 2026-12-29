@@ -1,0 +1,14 @@
+[
+  {
+    "test": "G3_setup",
+    "static_gap_m": 0.30954868123896717,
+    "box_gap_m": null,
+    "passed": false
+  },
+  {
+    "test": "T6_obstacle_replan",
+    "static_gap_m": 0.16138567408331175,
+    "box_gap_m": 0.49775054983190153,
+    "passed": true
+  }
+]

@@ -4,7 +4,7 @@ Autonomous indoor warehouse inspection and waypoint patrol robot simulation, bui
 
 ## Status
 
-M0, M1, M2, M3, M4 and M5 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model (including the optional Gazebo `gpu_lidar`), `amr_simulation` provides the integrated Gazebo Harmonic warehouse world, ROS–Gazebo bridge and RViz2 verification, and `amr_navigation` provides SLAM Toolbox mapping, the saved `warehouse` map, and AMCL localization.
+M0 through M6 are complete. The `amr_description` package provides the validated Atlas URDF/Xacro model (including the optional Gazebo `gpu_lidar`), `amr_simulation` provides the integrated Gazebo Harmonic warehouse world, ROS–Gazebo bridge and RViz2 verification, and `amr_navigation` provides SLAM Toolbox mapping, the saved `warehouse` map, AMCL localization, and Nav2 single-goal navigation.
 
 ## Platform
 
@@ -205,4 +205,12 @@ rviz2 -d $(ros2 pkg prefix amr_navigation)/share/amr_navigation/rviz/localizatio
 - Ordinary motion-triggered covariance (`190` `/amcl_pose` messages without `/request_nomotion_update`): `100%` finite, symmetric (`max_err = 1.78e-15`), PSD (`min_eig_xy = 0.000883`), zero numerical warnings; restart ordinary nudge converged to `0.06283 m` / `0.02014 rad` with positive diagonal `[0.11137, 0.01093, 0.01148]`.
 - Weighted particle concentration after settling (`301` particles): `0.09797 m` / `0.08089 m` weighted XY RMS, circular resultant `R = 0.9978` / `0.9966`, and `99.34%` weight within `(0.30 m, 0.25 rad)` (note: `GEMINI_M5_DESIGN.md` specifies no formal numeric unimodality threshold).
 - TF graph (`docs/results/m5_final_tf_frames.pdf`/`.gv`): unique `map -> odom` from `/amcl`, `odom -> base_link` from `/ros_gz_bridge`, zero `slam_toolbox`, sole `/map` from `/map_server`, clean `SIGINT` shutdown (`0` survivors).
-- Performance & limitations: headless Gazebo + localization (no RViz) measured `RTF = 0.66909` (`48.77%` memory, meets `>= 0.65`). RViz-enabled runs showed lower RTF (`0.41881` with full diagnostics/motion; `0.62200` in an `env -i` run where `rviz2` aborted at startup due to missing `DISPLAY`, not a runtime/shutdown defect — with a valid display, RViz rendered `docs/images/m5_localization_validation.png` at `29 fps` and exited `rc=0` in `0.366 s`), accepted as a documented WSL2 GUI performance limitation. M6 requires explicit approval.
+- Performance & limitations: headless Gazebo + localization (no RViz) measured `RTF = 0.66909` (`48.77%` memory, meets `>= 0.65`). RViz-enabled runs showed lower RTF (`0.41881` with full diagnostics/motion; `0.62200` in an `env -i` run where `rviz2` aborted at startup due to missing `DISPLAY`, not a runtime/shutdown defect — with a valid display, RViz rendered `docs/images/m5_localization_validation.png` at `29 fps` and exited `rc=0` in `0.366 s`), accepted as a documented WSL2 GUI performance limitation.
+
+## M6 autonomous navigation validation (complete)
+
+- M6.1 (`nav2.yaml`), M6.2 (`navigation.launch.py`), and M6.3 (`navigation.rviz`) are implemented and verified (`30` passing `colcon test` results).
+- **The owner approved M6.G after all eight cases passed.** T1–T6 reached their goals, T7 aborted at an obstructed goal and T8 honored cancellation. Both costmaps now accept returns from the laser at 0.22 m. Atlas cleared the preplaced warehouse blocker and reached the suite goal with 0.1000 m position error and 0.1950 rad yaw error against Gazebo ground truth. When the box appeared during motion, Atlas passed it with at least 0.234 m sampled clearance and reached the goal with errors of 0.1663 m and 0.1654 rad. [Measurements and limitations](docs/results/m64_t6/report.md)
+- The original scan height limit of 0.0 m caused a false success with 1.3599 m position error on replay. Both scan sources now allow 2.0 m. From spawn, errors were 0.1274 m / 0.1928 rad without the box and 0.1497 m / 0.0768 rad with it preplaced.
+- One lifecycle startup failed and one setup goal timed out. Both attempts are recorded separately. Clearance uses sampled Gazebo poses because Atlas lacks contact sensors. The longest gap during box insertion was 0.476 s.
+- The separate RViz shutdown retest exited cleanly in 0.796 s. The cause of the earlier shutdown crash remains open. [RViz evidence](docs/results/m64_t6/rviz_check/rviz.log)

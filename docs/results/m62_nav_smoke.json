@@ -1,0 +1,118 @@
+{
+  "lifecycle_states": {
+    "map_server": "active [3]",
+    "amcl": "active [3]",
+    "controller_server": "active [3]",
+    "planner_server": "active [3]",
+    "behavior_server": "active [3]",
+    "bt_navigator": "active [3]",
+    "velocity_smoother": "active [3]"
+  },
+  "all_7_active": true,
+  "nodes": [
+    "amcl",
+    "behavior_server",
+    "bt_navigator",
+    "bt_navigator_navigate_to_pose_rclcpp_node",
+    "controller_server",
+    "global_costmap",
+    "lifecycle_manager_localization",
+    "lifecycle_manager_navigation",
+    "local_costmap",
+    "m62_smoke_probe",
+    "map_server",
+    "planner_server",
+    "robot_state_publisher",
+    "ros_gz_bridge",
+    "transform_listener_impl_5d4db28e69c0",
+    "transform_listener_impl_617de6fd6730",
+    "velocity_smoother"
+  ],
+  "duplicate_nodes": [],
+  "excluded_servers_present": [],
+  "navigate_to_pose_action_ready": true,
+  "global_costmap": {
+    "received": true,
+    "frame_id": "map",
+    "width": 164,
+    "height": 124,
+    "resolution": 0.05
+  },
+  "local_costmap": {
+    "received": true,
+    "frame_id": "odom",
+    "width": 60,
+    "height": 60,
+    "resolution": 0.05
+  },
+  "tf_parents": {
+    "base_link": [
+      "odom"
+    ],
+    "left_wheel_link": [
+      "base_link"
+    ],
+    "right_wheel_link": [
+      "base_link"
+    ],
+    "caster_link": [
+      "base_link"
+    ],
+    "chassis_link": [
+      "base_link"
+    ],
+    "laser_link": [
+      "base_link"
+    ],
+    "odom": [
+      "map"
+    ]
+  },
+  "tf_publishers": [
+    "amcl",
+    "robot_state_publisher",
+    "ros_gz_bridge"
+  ],
+  "map_laser_tf_resolved": 1,
+  "cmd_vel_publishers": [
+    {
+      "node": "velocity_smoother",
+      "type": "geometry_msgs/msg/Twist"
+    }
+  ],
+  "cmd_vel_nav_publishers": [
+    "behavior_server",
+    "behavior_server",
+    "behavior_server",
+    "behavior_server",
+    "controller_server"
+  ],
+  "cmd_vel_nav_subscribers": [
+    "velocity_smoother"
+  ],
+  "nav_log_errors": [
+    "[planner_server-1] [INFO] [1798481298.882186901] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID \"base_link\" passed to canTransform argument source_frame - frame does not exist",
+    "[planner_server-1] [INFO] [1798481300.799413731] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID \"base_link\" passed to canTransform argument source_frame - frame does not exist",
+    "[planner_server-1] [INFO] [1798481300.799721242] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID \"base_link\" passed to canTransform argument source_frame - frame does not exist",
+    "[planner_server-1] [INFO] [1798481301.300294387] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 6.311000 but the earliest data is at time 6.700000, when looking up transform from frame [base_link] to frame [map]",
+    "[planner_server-1] [INFO] [1798481301.800764802] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 6.511000 but the earliest data is at time 6.700000, when looking up transform from frame [base_link] to frame [map]"
+  ],
+  "shutdown": [
+    {
+      "name": "navigation",
+      "rc": 0,
+      "wall_s": 1.579
+    },
+    {
+      "name": "localization",
+      "rc": 0,
+      "wall_s": 0.518
+    },
+    {
+      "name": "simulation",
+      "rc": 0,
+      "wall_s": 0.416
+    }
+  ],
+  "survivors": []
+}

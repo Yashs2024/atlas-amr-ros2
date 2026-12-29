@@ -1,0 +1,432 @@
+header {
+  stamp {
+    sec: 83
+    nsec: 529000000
+  }
+}
+pose {
+  name: "ground_plane"
+  id: 4
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "wall_north"
+  id: 8
+  position {
+    y: 3.1
+    z: 0.75
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "wall_south"
+  id: 12
+  position {
+    y: -3.1
+    z: 0.75
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "wall_east"
+  id: 16
+  position {
+    x: 4.1
+    z: 0.75
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "wall_west"
+  id: 20
+  position {
+    x: -4.1
+    z: 0.75
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "shelf_north_west"
+  id: 24
+  position {
+    x: -1.4
+    y: 1.35
+    z: 0.6
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "shelf_north_east"
+  id: 28
+  position {
+    x: 1.6
+    y: 1.35
+    z: 0.6
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "shelf_south"
+  id: 32
+  position {
+    x: -0.2
+    y: -1.35
+    z: 0.6
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "west_pilaster"
+  id: 36
+  position {
+    x: -3.85
+    y: 0.8
+    z: 0.6
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "atlas"
+  id: 42
+  position {
+    x: -1.1275997283976382
+    y: -2.27659950395901
+    z: -6.5576344480523966e-09
+  }
+  orientation {
+    x: 2.5729920480635925e-10
+    y: 6.4552427098484258e-09
+    z: -0.039757846401607226
+    w: 0.99920934425650065
+  }
+}
+pose {
+  name: "m64_blocker_box"
+  id: 61
+  position {
+    x: 0.2
+    y: 1.35
+    z: 0.3
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "ground_link"
+  id: 5
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "link"
+  id: 9
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "link"
+  id: 13
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "link"
+  id: 17
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "link"
+  id: 21
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "link"
+  id: 25
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "link"
+  id: 29
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "link"
+  id: 33
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "link"
+  id: 37
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "base_link"
+  id: 43
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "left_wheel_link"
+  id: 53
+  position {
+    x: -1.1102230246251565e-16
+    y: 0.16999999999999948
+    z: 0.049999999999999989
+  }
+  orientation {
+    x: -1.7347234759768071e-18
+    y: -0.26220984519343454
+    w: 0.96501087925662021
+  }
+}
+pose {
+  name: "right_wheel_link"
+  id: 56
+  position {
+    x: -3.3306690738754696e-16
+    y: -0.16999999999999993
+    z: 0.05000000000000001
+  }
+  orientation {
+    x: -6.9388939039072284e-18
+    y: 0.935487279670851
+    z: -3.4694469519536142e-18
+    w: -0.35336036785982544
+  }
+}
+pose {
+  name: "link"
+  id: 62
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "ground_visual"
+  id: 6
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "visual"
+  id: 10
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "visual"
+  id: 14
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "visual"
+  id: 18
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "visual"
+  id: 22
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "visual"
+  id: 26
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "visual"
+  id: 30
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "visual"
+  id: 34
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "visual"
+  id: 38
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "sunVisual"
+  id: 41
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "base_link_fixed_joint_lump__caster_link_visual"
+  id: 44
+  position {
+    x: -0.145
+    z: 0.015
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "base_link_fixed_joint_lump__chassis_link_visual_1"
+  id: 45
+  position {
+    z: 0.09
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "base_link_fixed_joint_lump__chassis_link_visual_2"
+  id: 46
+  position {
+    z: 0.175
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "base_link_fixed_joint_lump__laser_link_visual_3"
+  id: 47
+  position {
+    z: 0.22
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "left_wheel_link_visual"
+  id: 54
+  position {
+  }
+  orientation {
+    x: -0.70710666564709435
+    w: 0.70710689672598181
+  }
+}
+pose {
+  name: "right_wheel_link_visual"
+  id: 57
+  position {
+  }
+  orientation {
+    x: -0.70710666564709435
+    w: 0.70710689672598181
+  }
+}
+pose {
+  name: "v"
+  id: 63
+  position {
+  }
+  orientation {
+    w: 1
+  }
+}
+pose {
+  name: "sun"
+  id: 40
+  position {
+    z: 10
+  }
+  orientation {
+    w: 1
+  }
+}

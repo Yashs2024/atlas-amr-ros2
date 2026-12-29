@@ -1,0 +1,2 @@
+[INFO] [1798484099.768866792] [m64_ground_truth]: Creating GZ->ROS Bridge: [/world/warehouse/pose/info (gz.msgs.Pose_V) -> /world/warehouse/pose/info (geometry_msgs/msg/PoseArray)] (Lazy 0)
+[INFO] [1798484292.036583288] [rclcpp]: signal_handler(SIGINT/SIGTERM)

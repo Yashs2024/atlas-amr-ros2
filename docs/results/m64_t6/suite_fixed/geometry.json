@@ -1,0 +1,50 @@
+[
+  {
+    "test": "T1_short_straight",
+    "static_gap_m": 0.8389032402229301,
+    "box_gap_m": null,
+    "passed": true
+  },
+  {
+    "test": "T2_heading_change",
+    "static_gap_m": 0.7793019955860396,
+    "box_gap_m": null,
+    "passed": true
+  },
+  {
+    "test": "T3_sequential_G1",
+    "static_gap_m": 0.7066007193566229,
+    "box_gap_m": null,
+    "passed": true
+  },
+  {
+    "test": "T4_sequential_G2",
+    "static_gap_m": 0.33658007142661683,
+    "box_gap_m": null,
+    "passed": true
+  },
+  {
+    "test": "T5_sequential_G3",
+    "static_gap_m": 0.16454888246492264,
+    "box_gap_m": null,
+    "passed": true
+  },
+  {
+    "test": "T6_obstacle_replan",
+    "static_gap_m": 0.18847149803891924,
+    "box_gap_m": 0.5087446600358513,
+    "passed": true
+  },
+  {
+    "test": "T7_obstructed_goal",
+    "static_gap_m": 0.13667898301994202,
+    "box_gap_m": null,
+    "passed": true
+  },
+  {
+    "test": "T8_cancel_active",
+    "static_gap_m": 0.17033393210807657,
+    "box_gap_m": null,
+    "passed": true
+  }
+]

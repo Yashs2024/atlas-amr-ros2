@@ -1,0 +1,8 @@
+Starting >>> amr_description
+Starting >>> amr_navigation
+Finished <<< amr_navigation [9.89s]
+Finished <<< amr_description [11.4s]
+Starting >>> amr_simulation
+Finished <<< amr_simulation [14.6s]
+
+Summary: 3 packages finished [27.2s]

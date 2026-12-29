@@ -1,0 +1,9 @@
+Starting >>> amr_description
+Starting >>> amr_navigation
+Finished <<< amr_description [3.90s]
+Starting >>> amr_simulation
+Finished <<< amr_navigation [6.44s]
+Finished <<< amr_simulation [5.30s]
+
+Summary: 3 packages finished [9.96s]
+Summary: 30 tests, 0 errors, 0 failures, 0 skipped

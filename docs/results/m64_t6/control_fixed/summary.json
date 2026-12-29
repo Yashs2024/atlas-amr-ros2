@@ -1,0 +1,100 @@
+{
+  "alignment": {
+    "tx_m": 0.023748427801903033,
+    "ty_m": 0.025928259496984643,
+    "yaw_rad": -0.004893504471488432
+  },
+  "tests": [],
+  "preflight": {
+    "lifecycle_states": {
+      "map_server": "active [3]",
+      "amcl": "active [3]",
+      "controller_server": "inactive [2]",
+      "planner_server": "inactive [2]",
+      "behavior_server": "inactive [2]",
+      "bt_navigator": "inactive [2]",
+      "velocity_smoother": "unconfigured [1]"
+    },
+    "all_7_active": false,
+    "duplicate_nodes": [],
+    "excluded_servers_present": [],
+    "navigate_to_pose_ready": true,
+    "cmd_vel_publishers": [],
+    "cmd_vel_nav_subscribers": [
+      "m64_validator"
+    ],
+    "scan_publishers": [
+      [
+        "ros_gz_bridge",
+        "2"
+      ]
+    ],
+    "scan_subscribers": [
+      [
+        "m64_validator",
+        "2"
+      ],
+      [
+        "m64_validator",
+        "2"
+      ],
+      [
+        "amcl",
+        "2"
+      ]
+    ],
+    "global_costmap_size": null,
+    "local_costmap_size": null,
+    "tf_parents": {
+      "caster_link": [
+        "base_link"
+      ],
+      "chassis_link": [
+        "base_link"
+      ],
+      "laser_link": [
+        "base_link"
+      ],
+      "left_wheel_link": [
+        "base_link"
+      ],
+      "right_wheel_link": [
+        "base_link"
+      ],
+      "base_link": [
+        "odom"
+      ],
+      "odom": [
+        "map"
+      ]
+    },
+    "map_laser_tf_ok": true
+  },
+  "shutdown": [
+    {
+      "name": "navigation",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 1.403
+    },
+    {
+      "name": "localization",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 0.744
+    },
+    {
+      "name": "ground_truth",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 0.166
+    },
+    {
+      "name": "simulation",
+      "rc": 0,
+      "signal_needed": "SIGINT",
+      "wall_s": 0.952
+    }
+  ],
+  "survivors": {}
+}
