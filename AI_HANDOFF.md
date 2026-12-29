@@ -1,6 +1,6 @@
 # Atlas AMR — AI Handoff
 
-**M7 (`amr_safety` C++17 velocity guard, M7.1–M7.6 & M7.G) is DONE (2026-12-29, committed & pushed to `origin/main`); M8 awaits explicit approval.** M6.1–M6.5 and M6.G are DONE (`06bf918`).
+**M8.6 (headless Gazebo + AMCL + Nav2 + `velocity_guard` + `mission_manager` end-to-end validation) is DONE (2026-12-29, uncommitted); M8.G awaits owner review/commit.** M7 (`M7.1`–`M7.6`, `M7.G`) is DONE (`16aca45`, pushed to `origin/main`).
 
 Both scan sources rejected the 0.22 m laser at a 0.0 m maximum height. The reproducer returned SUCCEEDED 1.3599 m from the goal with 0.1969 rad yaw error. Setting both scan maxima to 2.0 m restored marking and reduced the original route errors to 0.1000 m and 0.1950 rad. Fresh-spawn XY/yaw errors reached 0.1274 m / 0.1928 rad without the box, 0.1497 m / 0.0768 rad with it preplaced and 0.1663 m / 0.1654 rad with insertion during motion.
 
@@ -480,3 +480,30 @@ M7.G — Final independent review & gate closure (2026-12-29):
 - Empirical `SIGKILL` crash evidence: robot drifted `0.09120 m` in `0.6 s` after guard `SIGKILL` (`diffdrive_retained_velocity: true`). Simulation software gate only — **not** certified industrial safety.
 - Documented limitations: no contact sensors; `5` `cppcheck` skips (`cppcheck` absent); `SIGKILL`/crash DiffDrive timeout gap.
 - M7 & M7.G marked **DONE**; commit `feat(safety): integrate C++ velocity guard and validate fail-safe navigation` pushed to `origin/main`. M8 not started.
+
+M8.1 — `amr_mission` `ament_python` scaffold (2026-12-29, uncommitted):
+- Verified M7.G (`16aca45`) complete and pushed; repaired truncated live-sim fault-test acceptance criterion in `ai_reviews/GEMINI_M8_DESIGN.md`.
+- Recorded all five ChatGPT M8 review corrections verbatim (no duplicate guard launch in §6.3, accept healthy `IDLE_CMD_TIMEOUT`, late `SUCCEEDED` after stop/fault never dispatches next waypoint, keep executor alive for bounded cancel before goal acceptance, continuous `/amcl_pose` freshness/covariance/TF check throughout mission) plus repaired §6.3 fault-test acceptance criterion.
+- Created `src/amr_mission/` (`package.xml`, `setup.py`, `setup.cfg`, `resource/amr_mission`, placeholder `config/waypoints.yaml`, `amr_mission/__init__.py`, non-moving `mission_manager.py` stub, and `test_{copyright,flake8,pep257}.py`).
+- Clean Jazzy 2-worker build (`4.48 s`), lint (`3 tests, 0 errors, 0 failures, 0 skipped`), and package resolution (`ros2 pkg prefix amr_mission`, `waypoints.yaml` installed, `mission_manager --help` / stub exited `0`) passed.
+- No M8.2, navigation goals, or commit.
+
+M8.2 — Verified warehouse stations & strict YAML validator (2026-12-29, uncommitted):
+- Verified 3 stations against `warehouse.pgm` (`16,708`-cell connected component, `0.35 m` free disk) and live `/global_costmap/costmap` (`cost == 0`) via `docs/diagnostics/diag_m82_verify_waypoints.py` (`docs/results/m82_waypoints_verification.json`, `all_passed: true`, `0` survivors): `station_a (2.80, 0.00, 0.00)` clr `1.1068 m`, `station_b (0.20, 2.30, 3.14)` clr `0.7000 m`, `station_c (-1.00, -2.30, 0.00)` clr `0.6500 m`; legs `3.4713 m` and `4.7539 m`.
+- Saved labeled map image `docs/images/m82_warehouse_stations.png` (warehouse map untouched).
+- Populated `src/amr_mission/config/waypoints.yaml`, implemented strict pure-Python YAML validation in `amr_mission/mission_logic.py`, and added `test/test_waypoints_yaml.py`.
+- Clean Jazzy 2-worker build (`2.39 s`) and `colcon test` passed (`14 tests, 0 errors, 0 failures, 0 skipped`); installed `waypoints.yaml` loaded cleanly.
+- No M8.3 or commit.
+
+M8.3 — Pure-Python `mission_logic.py` & pytest suite (2026-12-29, uncommitted):
+- Extended `src/amr_mission/amr_mission/mission_logic.py` (zero ROS imports): `wrap_angle`, `yaw_to_quaternion`, `quaternion_to_yaw`, `compute_estimated_pose_error`, `evaluate_guard_health` (accepts healthy `IDLE_CMD_TIMEOUT`), `evaluate_localization_health` (freshness + covariance + TF), `MissionStateMachine` (monotonic `attempt_id`, dual-clock timeouts, retry bounds `0..1`, pending-acceptance cancel, `ERROR_GOAL_TERMINATED` grace, late `SUCCEEDED` after stop/fault never dispatches next waypoint), and CSV formatting.
+- Added `src/amr_mission/test/test_mission_logic.py` (`14` pytest cases).
+- Clean Jazzy 2-worker build (`2.40 s`) and `colcon test` passed **`28 tests, 0 errors, 0 failures, 0 skipped`**.
+- No M8.4, Gazebo launches, or commit.
+
+M8.4 — `mission_manager.py` & isolated mock-server tests (2026-12-29, uncommitted):
+- Verified M7 diagnostic contract against `velocity_guard.cpp`: `/diagnostics` (`QoS(10)`), status name `amr_safety/velocity_guard`, `OK=0` on `NORMAL`/`IDLE_CMD_TIMEOUT`.
+- Implemented `src/amr_mission/amr_mission/mission_manager.py` (zero velocity pubs): async `NavigateToPose` client, `SingleThreadedExecutor`, `10 Hz` `STEADY_TIME` timer, readiness & continuous monitoring for clock/AMCL/TF/guard/routing (no bypass, no concurrent teleop), `attempt_id` gating, pending-acceptance cancel, and `SIGINT` flag handling.
+- Added `src/amr_mission/test/test_mission_integration.py` (3 sequential goals with `max_concurrent == 1`, uninitialized localization rejection, missing guard & bypass rejection).
+- Clean Jazzy 2-worker build (`2.42 s`) and `colcon test` passed **`31 tests, 0 errors, 0 failures, 0 skipped`**.
+- No Gazebo runs, M8.5, or commit.

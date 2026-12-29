@@ -1,0 +1,175 @@
+{
+  "scenario": "timeout_fault",
+  "domain_id": 193,
+  "alignment_world_to_map": {
+    "tx_m": 0.023748427801903033,
+    "ty_m": 0.025928259496984643,
+    "yaw_rad": -0.004893504471488432
+  },
+  "preflight": {
+    "lifecycle_states": {
+      "map_server": "active [3]",
+      "amcl": "active [3]",
+      "controller_server": "active [3]",
+      "planner_server": "active [3]",
+      "behavior_server": "active [3]",
+      "bt_navigator": "active [3]",
+      "velocity_smoother": "active [3]"
+    },
+    "cmd_vel_publishers": [
+      "velocity_guard"
+    ],
+    "cmd_vel_requested_publishers": [
+      "velocity_smoother"
+    ],
+    "initial_pose_map": {
+      "x": 0.0238,
+      "y": 0.0259,
+      "yaw": -0.0049
+    },
+    "guard_state": "IDLE_CMD_TIMEOUT",
+    "min_scan_before_m": 1.0232
+  },
+  "mission_rc": 1,
+  "csv_rows": [
+    {
+      "run_id": "m86_timeout_01",
+      "waypoint_id": "station_a",
+      "waypoint_name": "East Central Inspection Bay",
+      "attempt": "1",
+      "goal_x": "2.8000",
+      "goal_y": "0.0000",
+      "goal_yaw": "0.0000",
+      "start_sim_s": "15.942",
+      "end_sim_s": "23.980",
+      "start_wall_iso": "2026-12-29T14:33:51.867404Z",
+      "end_wall_iso": "2026-12-29T14:34:03.996459Z",
+      "sim_duration_s": "8.038",
+      "wall_duration_s": "12.131",
+      "result": "CANCELED",
+      "retry_count": "0",
+      "estimated_final_xy_error_m": "",
+      "estimated_final_yaw_error_rad": "",
+      "notes": "GOAL_TIMEOUT_CANCELED"
+    }
+  ],
+  "ground_truth_stations": {},
+  "status_transitions": [
+    {
+      "sim_s": 15.735,
+      "state": "WAIT_FOR_SERVER",
+      "waypoint_id": "station_a",
+      "attempt": 0,
+      "reason": "WAITING_FOR_READINESS"
+    },
+    {
+      "sim_s": 15.945,
+      "state": "SEND_GOAL",
+      "waypoint_id": "station_a",
+      "attempt": 1,
+      "reason": "GOAL_DISPATCHED"
+    },
+    {
+      "sim_s": 15.95,
+      "state": "NAVIGATING",
+      "waypoint_id": "station_a",
+      "attempt": 1,
+      "reason": "GOAL_ACCEPTED"
+    },
+    {
+      "sim_s": 23.958,
+      "state": "CANCELING",
+      "waypoint_id": "station_a",
+      "attempt": 1,
+      "reason": "CANCELING:TIMEOUT"
+    },
+    {
+      "sim_s": 23.983,
+      "state": "FAILED",
+      "waypoint_id": "station_a",
+      "attempt": 1,
+      "reason": "GOAL_TIMEOUT_CANCELED"
+    }
+  ],
+  "performance": {
+    "sim_duration_s": 12.804,
+    "wall_duration_s": 18.991,
+    "rtf": 0.674,
+    "peak_ram_used_mb": 3798.3,
+    "peak_ram_used_pct": 49.85
+  },
+  "collisions": {
+    "min_scan_range_m": 0.9368,
+    "min_scan_sim_s": 24.323,
+    "low_scan_events_below_0_14m": 0,
+    "note": "LaserScan minimum range used as collision proxy; no Gazebo contact sensors mounted."
+  },
+  "cmd_vel_ownership_samples": [
+    [
+      "velocity_guard"
+    ],
+    [
+      "velocity_guard"
+    ],
+    [
+      "velocity_guard"
+    ],
+    [
+      "velocity_guard"
+    ],
+    [
+      "velocity_guard"
+    ],
+    [
+      "velocity_guard"
+    ],
+    [
+      "velocity_guard"
+    ],
+    [
+      "velocity_guard"
+    ],
+    [
+      "velocity_guard"
+    ],
+    [
+      "velocity_guard"
+    ]
+  ],
+  "stop_verification": {
+    "samples": 33,
+    "settled_max_abs_v_gt_mps": 0.0,
+    "settled_max_abs_w_gt_radps": 0.0,
+    "final_cmd_vx_mps": 0.0,
+    "final_cmd_wz_radps": 0.0,
+    "stopped_below_0_015": true
+  },
+  "shutdowns": [
+    {
+      "name": "mission_manager",
+      "rc": 1,
+      "wall_s": 0.0
+    },
+    {
+      "name": "navigation",
+      "rc": 0,
+      "wall_s": 0.72
+    },
+    {
+      "name": "localization",
+      "rc": 0,
+      "wall_s": 0.316
+    },
+    {
+      "name": "ground_truth",
+      "rc": 0,
+      "wall_s": 0.165
+    },
+    {
+      "name": "simulation",
+      "rc": 0,
+      "wall_s": 0.265
+    }
+  ],
+  "survivors_after_shutdown": []
+}

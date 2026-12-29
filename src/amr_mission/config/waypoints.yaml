@@ -1,0 +1,21 @@
+# Atlas AMR — Verified Warehouse Inspection Stations (M8.2)
+# Verified against saved warehouse.pgm (164x124, 0.05 m/cell, origin [-4.136, -3.101])
+# and live /global_costmap/costmap (all cost == 0, >= 0.65 m clearance, >= 0.35 m disk free).
+# See docs/images/m82_warehouse_stations.png and docs/results/m82_waypoints_verification.json.
+frame_id: map
+stations:
+  - id: station_a
+    name: "East Central Inspection Bay"
+    x: 2.80
+    y: 0.00
+    yaw: 0.00
+  - id: station_b
+    name: "North Corridor Inspection Bay"
+    x: 0.20
+    y: 2.30
+    yaw: 3.14
+  - id: station_c
+    name: "South Corridor Inspection Bay"
+    x: -1.00
+    y: -2.30
+    yaw: 0.00

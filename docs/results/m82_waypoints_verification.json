@@ -1,0 +1,76 @@
+{
+  "map_resolution_m": 0.05,
+  "map_origin": [
+    -4.136,
+    -3.101
+  ],
+  "map_size_px": [
+    164,
+    124
+  ],
+  "connected_free_cells": 16708,
+  "stations": [
+    {
+      "id": "station_a",
+      "name": "East Central Inspection Bay",
+      "x": 2.8,
+      "y": 0.0,
+      "yaw": 0.0,
+      "pixel_col": 138,
+      "pixel_row": 61,
+      "pgm_value": 254,
+      "in_connected_free_component": true,
+      "disk_0.35m_all_free": true,
+      "min_clearance_to_nonfree_m": 1.1068,
+      "live_global_costmap_cost": 0,
+      "passed": true
+    },
+    {
+      "id": "station_b",
+      "name": "North Corridor Inspection Bay",
+      "x": 0.2,
+      "y": 2.3,
+      "yaw": 3.14,
+      "pixel_col": 86,
+      "pixel_row": 15,
+      "pgm_value": 254,
+      "in_connected_free_component": true,
+      "disk_0.35m_all_free": true,
+      "min_clearance_to_nonfree_m": 0.7,
+      "live_global_costmap_cost": 0,
+      "passed": true
+    },
+    {
+      "id": "station_c",
+      "name": "South Corridor Inspection Bay",
+      "x": -1.0,
+      "y": -2.3,
+      "yaw": 0.0,
+      "pixel_col": 62,
+      "pixel_row": 107,
+      "pgm_value": 254,
+      "in_connected_free_component": true,
+      "disk_0.35m_all_free": true,
+      "min_clearance_to_nonfree_m": 0.65,
+      "live_global_costmap_cost": 0,
+      "passed": true
+    }
+  ],
+  "legs": [
+    {
+      "from": "station_a",
+      "to": "station_b",
+      "euclidean_m": 3.4713,
+      "ge_2.0m": true
+    },
+    {
+      "from": "station_b",
+      "to": "station_c",
+      "euclidean_m": 4.7539,
+      "ge_2.0m": true
+    }
+  ],
+  "image_path": "/home/yash_surve/amr_ws/docs/images/m82_warehouse_stations.png",
+  "survivors": [],
+  "all_passed": true
+}

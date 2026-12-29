@@ -1,0 +1,4 @@
+run_id,waypoint_id,waypoint_name,attempt,goal_x,goal_y,goal_yaw,start_sim_s,end_sim_s,start_wall_iso,end_wall_iso,sim_duration_s,wall_duration_s,result,retry_count,estimated_final_xy_error_m,estimated_final_yaw_error_rad,notes
+m86_nominal_01,station_a,East Central Inspection Bay,1,2.8000,0.0000,0.0000,14.970,25.310,2026-12-29T14:31:24.755824Z,2026-12-29T14:31:40.467381Z,10.340,15.713,SUCCEEDED,0,0.17609,0.02363,OK
+m86_nominal_01,station_b,North Corridor Inspection Bay,1,0.2000,2.3000,3.1400,25.310,48.611,2026-12-29T14:31:40.468199Z,2026-12-29T14:32:15.477245Z,23.301,35.009,SUCCEEDED,0,0.16523,0.20025,OK
+m86_nominal_01,station_c,South Corridor Inspection Bay,1,-1.0000,-2.3000,0.0000,48.611,79.989,2026-12-29T14:32:15.477762Z,2026-12-29T14:33:02.685536Z,31.378,47.208,SUCCEEDED,0,0.18865,0.11742,OK

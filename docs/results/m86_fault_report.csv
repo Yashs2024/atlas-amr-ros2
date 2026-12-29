@@ -1,0 +1,2 @@
+run_id,waypoint_id,waypoint_name,attempt,goal_x,goal_y,goal_yaw,start_sim_s,end_sim_s,start_wall_iso,end_wall_iso,sim_duration_s,wall_duration_s,result,retry_count,estimated_final_xy_error_m,estimated_final_yaw_error_rad,notes
+m86_timeout_01,station_a,East Central Inspection Bay,1,2.8000,0.0000,0.0000,15.942,23.980,2026-12-29T14:33:51.867404Z,2026-12-29T14:34:03.996459Z,8.038,12.131,CANCELED,0,,,GOAL_TIMEOUT_CANCELED

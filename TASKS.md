@@ -969,6 +969,138 @@ DONE (2026-12-29, owner-authorized independent review & checkpoint commit).
 - Documented limitations: no Gazebo contact sensors (collision inferred via LiDAR/GT); `5` skipped `colcon test` checks are solely `ament_cppcheck` (`cppcheck` absent; all GTest cases ran with `0` skipped); abrupt guard crash (`SIGKILL`/segfault/OOM) leaves DiffDrive holding last velocity. `velocity_guard` is a simulation software gate, **not** certified industrial safety.
 - All M7 tasks (`M7.1`–`M7.6`, `M7.G`) **DONE**. Commit authorized: `feat(safety): integrate C++ velocity guard and validate fail-safe navigation`. Do not start M8.
 
+—
+
+M8.1
+
+DONE (2026-12-29, uncommitted; scaffold only).
+
+- Verified M7.G checkpoint commit `16aca45` (`feat(safety): integrate C++ velocity guard and validate fail-safe navigation`) pushed to `origin/main` before starting M8.1.
+- Reviewed `ai_reviews/GEMINI_M8_DESIGN.md` and repaired the truncated live-sim fault-test acceptance criterion row (`halts robot (|v| < 0.015 m/s, |w| < 0.015 rad/s), writes failure CSV row, and stops without dispatching subsequent waypoints.`).
+- **ChatGPT M8 review corrections recorded verbatim (carried into M8.2–M8.6):**
+  1. **Duplicate safety guard:** `navigation.launch.py` already launches `velocity_guard` by default; removed duplicate guard launch from `GEMINI_M8_DESIGN.md` §6.3.
+  2. **Guard readiness:** accept healthy `IDLE_CMD_TIMEOUT` before mission start (otherwise mission could never begin).
+  3. **Cancellation race:** a late `SUCCEEDED` result after an operator stop or safety fault must not dispatch another waypoint.
+  4. **Pending goal acceptance:** keep executor alive for bounded cancellation handling when shutdown occurs before goal acceptance.
+  5. **Localization readiness:** check actual `/amcl_pose` message freshness, covariance, and TF validity throughout the mission, not only at startup.
+  - Also repaired the truncated §6.3 live-sim fault-test acceptance criterion.
+- Scaffolded `src/amr_mission/` (`ament_python`, Apache-2.0):
+  - `package.xml` (`action_msgs`, `ament_index_python`, `diagnostic_msgs`, `geometry_msgs`, `nav2_msgs`, `python3-yaml`, `rclpy`, `std_msgs`, `tf2_ros`; test deps `ament_copyright`, `ament_flake8`, `ament_pep257`, `python3-pytest`)
+  - `setup.py` & `setup.cfg` (console script `mission_manager = amr_mission.mission_manager:main`, installs `resource/amr_mission`, `package.xml`, `config/*.yaml` into `share/amr_mission/config/`)
+  - `resource/amr_mission`, placeholder `config/waypoints.yaml` (`frame_id: map`, `stations: []`, no guessed coordinates)
+  - `amr_mission/__init__.py` and non-moving `amr_mission/mission_manager.py` stub (`--help` supported, zero goals or velocity commands)
+  - `test/test_copyright.py`, `test/test_flake8.py`, `test/test_pep257.py`
+- Clean Jazzy two-worker build passed `amr_mission` (`4.48 s`); `colcon test --packages-select amr_mission --parallel-workers 2 --return-code-on-test-failure` passed **`3 tests, 0 errors, 0 failures, 0 skipped`**.
+- Verified package resolution: `ros2 pkg prefix amr_mission` → `/home/yash_surve/amr_ws/install/amr_mission`; `waypoints.yaml` symlink-installed; `ros2 run amr_mission mission_manager --help` and stub invocation exited `0`.
+- No M8.2, navigation goals, or commits performed.
+
+—
+
+M8.2
+
+DONE (2026-12-29, uncommitted; warehouse map untouched).
+
+- Verified M8.1 passed before starting M8.2.
+- Programmatic station verification (`docs/diagnostics/diag_m82_verify_waypoints.py` → `docs/results/m82_waypoints_verification.json`): **`all_passed: true`**, `0` survivors. Checked against saved `warehouse.pgm` (`164×124`, `0.05 m/cell`, origin `[-4.136, -3.101]`, `16,708`-cell spawn flood-fill component) and live `/global_costmap/costmap`:
+  - `station_a` (`East Central Inspection Bay`, `2.80, 0.00, 0.00`): `pgm=254`, connected, `0.35 m` disk free, `min_clearance = 1.1068 m`, live global costmap `0`.
+  - `station_b` (`North Corridor Inspection Bay`, `0.20, 2.30, 3.14`): `pgm=254`, connected, `0.35 m` disk free, `min_clearance = 0.7000 m`, live global costmap `0`.
+  - `station_c` (`South Corridor Inspection Bay`, `-1.00, -2.30, 0.00`): `pgm=254`, connected, `0.35 m` disk free, `min_clearance = 0.6500 m`, live global costmap `0`.
+  - Consecutive legs: `station_a -> station_b = 3.4713 m`, `station_b -> station_c = 4.7539 m` (both `>= 2.0 m`).
+- Saved labeled map image: `docs/images/m82_warehouse_stations.png` (inspected visually).
+- Updated `src/amr_mission/config/waypoints.yaml` with the three verified stations.
+- Implemented strict pure-Python YAML validation in `src/amr_mission/amr_mission/mission_logic.py` (`Station`, `MissionWaypoints`, `WaypointValidationError`, `validate_waypoints_dict`, `load_waypoints_yaml`): rejects wrong/missing `frame_id`, empty/non-list `stations`, missing fields, empty strings, duplicate IDs, non-numeric/bool types, and `NaN`/`±Inf`.
+- Added `src/amr_mission/test/test_waypoints_yaml.py` (`11` pytest cases covering valid installed YAML and rejection cases).
+- Clean Jazzy two-worker build passed `amr_mission` (`2.39 s`); `colcon test --packages-select amr_mission --parallel-workers 2 --return-code-on-test-failure` passed **`14 tests, 0 errors, 0 failures, 0 skipped`** (`copyright`, `flake8`, `pep257`, and `11` pytest cases); installed `share/amr_mission/config/waypoints.yaml` loaded cleanly.
+- No M8.3, warehouse map modifications, or commits performed.
+
+—
+
+M8.3
+
+DONE (2026-12-29, uncommitted).
+
+- Verified M8.2 passed (`14 tests, 0 errors, 0 failures, 0 skipped`).
+- Implemented pure-Python `src/amr_mission/amr_mission/mission_logic.py` (zero ROS imports), preserving M8.2 strict YAML validation and incorporating all ChatGPT review corrections:
+  - Angle & quaternion math: `wrap_angle`, `yaw_to_quaternion` (normalized `(0, 0, z, w)`, rejects non-finite), `quaternion_to_yaw`, `compute_estimated_pose_error`.
+  - Readiness & continuous health helpers: `evaluate_guard_health` (accepts healthy `IDLE_CMD_TIMEOUT` and `NORMAL` at level `OK=0`), `evaluate_localization_health` (checks `/amcl_pose` freshness, covariance bounds, and `map -> base_link` TF validity).
+  - Explicit FSM (`MissionStateMachine`, canonical states `IDLE`, `WAIT_FOR_SERVER`, `SEND_GOAL`, `NAVIGATING`, `CANCELING`, `ARRIVED`, `COMPLETED`, `FAILED`, `CANCELED`): monotonic `attempt_id` rejecting stale callbacks, dual-clock timeouts (`goal_timeout_s` sim + `goal_wall_timeout_s` wall + `server_timeout_s` + `cancel_timeout_s`), bounded retries (`0..1`) only on confirmed `ABORTED` or timeout-induced `CANCELED`, `ERROR_GOAL_TERMINATED` grace window, pending-goal-acceptance cancellation, and latched stop invariant ensuring **late `SUCCEEDED` after operator stop or safety/localization/disconnect fault never dispatches another waypoint**.
+  - CSV formatting: `CSV_COLUMNS`, `MissionCsvRow`, `csv_header`, `format_csv_row` (rejects `NaN`/`Inf`, handles optional error fields cleanly).
+- Added `src/amr_mission/test/test_mission_logic.py` (`14` pytest cases covering quaternion roundtrip/invalid input, error wrapping, guard/localization health, 3-station nominal FSM & stale `attempt_id` rejection, readiness timeout, dual-clock timeouts & retries, late `SUCCEEDED` after operator stop / safety fault, pending-goal-acceptance cancellation & unconfirmed cancel, rejected goal non-retry, and CSV formatting).
+- Clean Jazzy two-worker build passed `amr_mission` (`2.40 s`); `colcon test --packages-select amr_mission --parallel-workers 2 --return-code-on-test-failure` passed **`28 tests, 0 errors, 0 failures, 0 skipped`** (`copyright`, `flake8`, `pep257`, `11` YAML validator tests, and `14` FSM/math/CSV tests).
+- No M8.4, Gazebo launches, or commits performed.
+
+—
+
+M8.4
+
+DONE (2026-12-29, uncommitted).
+
+- Verified diagnostic status name & QoS directly against M7 `src/amr_safety/src/velocity_guard.cpp`: topic `/diagnostics` (`diagnostic_msgs/msg/DiagnosticArray`, `QoS(10)` `RELIABLE`/`VOLATILE`), status name `amr_safety/velocity_guard`, level `OK=0` (`NORMAL`, `IDLE_CMD_TIMEOUT`), `WARN=1`, `ERROR=2`.
+- Implemented `src/amr_mission/amr_mission/mission_manager.py` (zero velocity publishers; reuses tested `MissionStateMachine`):
+  - Asynchronous `NavigateToPose` `ActionClient` under `SingleThreadedExecutor` with `10 Hz` `ClockType.STEADY_TIME` timer.
+  - Readiness checks in `WAIT_FOR_SERVER`: advancing sim clock (if `use_sim_time`), `/navigate_to_pose` ready, `/amcl_pose` (`RELIABLE`/`TRANSIENT_LOCAL`) freshness + covariance + `map -> base_link` TF validity, healthy `amr_safety/velocity_guard` diagnostics (accepting `NORMAL` and `IDLE_CMD_TIMEOUT`), sole `/cmd_vel` publisher `velocity_guard`, and `<= 1` publisher on `/cmd_vel_requested` (no concurrent teleop).
+  - Continuous localization, guard health, and routing checks throughout `SEND_GOAL`/`NAVIGATING`.
+  - Monotonic `attempt_id` callback validation, pending-goal-acceptance cancellation, latched stop rules, and `SIGINT` flag-based graceful shutdown.
+- Added isolated mock action-server tests in `src/amr_mission/test/test_mission_integration.py` (no Gazebo, no velocity publishers):
+  - Three sequential goals (`station_a`, `station_b`, `station_c`) with `max_concurrent == 1`.
+  - Uninitialized localization rejected (`READINESS_TIMEOUT`, zero goals dispatched).
+  - Missing `velocity_guard` diagnostics rejected (`GUARD_DIAG_STALE`, zero goals dispatched).
+  - Non-guard `/cmd_vel` bypass publisher rejected (`CMD_VEL_BYPASS`, zero goals dispatched).
+- Clean Jazzy two-worker build passed `amr_mission` (`2.42 s`); `colcon test --packages-select amr_mission --parallel-workers 2 --return-code-on-test-failure` passed **`31 tests, 0 errors, 0 failures, 0 skipped`** (copyright, flake8, pep257, 11 YAML tests, 14 FSM/math/CSV tests, and 3 mock-server integration tests).
+- No velocity publishers, Gazebo runs, M8.5 (`/mission/status`, CSV writer, fault tests), or commits performed.
+
+—
+
+M8.5
+
+DONE (2026-12-29, uncommitted).
+
+- Completed `src/amr_mission/amr_mission/mission_manager.py`:
+  - `/mission/status` JSON publisher (`std_msgs/msg/String`, `RELIABLE` / `TRANSIENT_LOCAL` QoS, depth `10`), emitted on state/reason changes and throttled to `1.0 Hz` during `NAVIGATING`.
+  - CSV mission reports with unique `run_id` (`<UTC>_<8-hex>`), default path `~/.ros/atlas_missions/mission_<run_id>.csv`, flushed per terminal attempt (`sim_duration_s`, `wall_duration_s`, terminal `result`, `estimated_final_xy_error_m`, `estimated_final_yaw_error_rad`, `notes`); never writes inside `install/`.
+  - Confirmed cancellation, bounded retries, debounced action-server disconnect detection (`server_disconnect_debounce_s`, default `2.0 s`), graceful `SIGINT` shutdown, and exit codes (`0` `COMPLETED`, `2` `CANCELED`, `1` `FAILED`).
+  - Strengthened `/cmd_vel_requested` ownership check to require exactly `['velocity_smoother']` (rejects with `CMD_VEL_REQUESTED_OWNER:{req_pubs}`).
+- Extended isolated mock action-server tests in `src/amr_mission/test/test_mission_integration.py` (no Gazebo; `MockNavServer` isolated in a background `MultiThreadedExecutor(num_threads=2)` thread so blocking `_execute_cb` never stalls `SingleThreadedExecutor`, with explicit `ActionServer.destroy()` teardown):
+  - Three sequential goals with `max_concurrent == 1`, `/mission/status` `COMPLETED` verification, and CSV row/column/`run_id` assertions.
+  - Unavailable server (`NAV_SERVER`) and wrong `/cmd_vel_requested` owner (`CMD_VEL_REQUESTED_OWNER`) rejections.
+  - Rejected (`REJECTED`) and aborted (`ABORTED`) goals halt with no subsequent goal and write CSV rows.
+  - Goal wall-timeout with confirmed cancellation and unconfirmed cancellation (`CANCEL_UNCONFIRMED_TIMEOUT`).
+  - Late `SUCCEEDED` after operator stop (`CANCELED`, `len(received_goals) == 1`).
+  - Guard fault (`SAFETY_FAULT`) and localization loss (`LOCALIZATION_FAULT`) during navigation.
+  - Frozen simulation clock (`/clock` stopped) triggering wall-clock timeout (`GOAL_TIMEOUT_CANCELED`).
+  - Action-server disconnect during navigation (`SERVER_DISCONNECTED` / `CANCEL_UNCONFIRMED_TIMEOUT`, CSV written).
+  - Late goal acceptance during pending-acceptance operator stop (defensive cancel sent, `len(received_goals) == 1`).
+- Clean Jazzy two-worker build passed `amr_mission` (`2.57 s`, `ROS_DOMAIN_ID=190`); `colcon test --packages-select amr_mission --parallel-workers 2 --return-code-on-test-failure` passed **`38 tests, 0 errors, 0 failures, 0 skipped`** (`copyright`, `flake8`, `pep257`, `11` YAML tests, `14` FSM/math/CSV tests, and `10` mock-server integration tests).
+- No Gazebo runs, M8.6, or commits performed.
+
+—
+
+M8.6
+
+DONE (2026-12-29, uncommitted).
+
+- Root-cause finding during first live Gazebo run: AMCL (`amcl.yaml`) publishes `/amcl_pose` only on `/initialpose` or motion `>= update_min_d (0.10 m)` / `update_min_a (0.15 rad)`, so stationary startup exceeded the initial `2.0 s` `max_amcl_pose_age_s` default (`READINESS_TIMEOUT:AMCL_POSE_STALE`). Fixed in `src/amr_mission/amr_mission/mission_manager.py` by raising default `max_amcl_pose_age_s` to `30.0 s` (parameter remains overridable; continuous `map -> base_link` TF freshness still guards live localization).
+- Also verified AMCL's RViz-default `/initialpose` covariance (`cov[0]=cov[7]=0.25` → `sigma_xy=0.707 m`) properly trips `AMCL_SIGMA_XY_HIGH` until organic motion converges particle uncertainty below `0.35 m` (no `/request_nomotion_update` used; `diag_m86_mission_validation.py` runs an ordinary motion nudge through `/cmd_vel_requested` -> `velocity_guard` and destroys the nudge publisher before launching `mission_manager`).
+- **Run 1 — Nominal 3-station mission (`m86_nominal_01`, headless Gazebo + AMCL + Nav2 + `velocity_guard` + `mission_manager`, `docs/results/m86_nominal_summary.json`, `docs/results/m86_mission_report.csv`, `docs/results/m86_nominal_status.json`, `docs/results/m86_nominal_trajectory.csv`):**
+  - Post-nudge AMCL: `sigma_xy = 0.2797 m`, `sigma_yaw = 0.0873 rad`.
+  - Exit code `0`, `COMPLETED` (`ALL_WAYPOINTS_REACHED`), `retries = 0`, zero overlapping goals.
+  - Independent aligned Gazebo ground-truth errors (frozen M5 alignment `tx=0.0237, ty=0.0259, yaw=-0.0049`):
+    - `station_a (2.80, 0.00, 0.00)`: GT XY **`0.1200 m`** (`<= 0.25 m`), yaw **`0.0303 rad`** (`<= 0.25 rad`), AMCL est `0.1761 m / 0.0236 rad`, `10.340 s` sim / `15.713 s` wall, `SUCCEEDED`.
+    - `station_b (0.20, 2.30, 3.14)`: GT XY **`0.1245 m`**, yaw **`0.1978 rad`**, AMCL est `0.1652 m / 0.2003 rad`, `23.301 s` sim / `35.009 s` wall, `SUCCEEDED`.
+    - `station_c (-1.00, -2.30, 0.00)`: GT XY **`0.1298 m`**, yaw **`0.1222 rad`**, AMCL est `0.1887 m / 0.1174 rad`, `31.378 s` sim / `47.208 s` wall, `SUCCEEDED`.
+  - Total mission: `68.911 s` sim / `103.664 s` wall (`RTF = 0.665`), peak RAM `3802.8 MB` (`49.91%`).
+  - Collision proxy: `min_scan_range_m = 0.3976 m` (`0` events `< 0.14 m`; no Gazebo contact sensors mounted).
+  - `/cmd_vel` sole publisher `['velocity_guard']` across `52/52` periodic samples; `/cmd_vel_requested` owner `['velocity_smoother']`.
+  - Clean `SIGINT` shutdown: all processes `rc=0`, `0` survivors.
+- **Run 2 — Timeout cancellation & physical stopping (`m86_timeout_01`, `goal_timeout_s=8.0`, `max_retries=0`, `docs/results/m86_fault_summary.json`, `docs/results/m86_fault_report.csv`, `docs/results/m86_fault_status.json`, `docs/results/m86_fault_trajectory.csv`):**
+  - Exit code `1`, transitions `WAIT_FOR_SERVER -> SEND_GOAL -> NAVIGATING -> CANCELING (CANCELING:TIMEOUT) -> FAILED (GOAL_TIMEOUT_CANCELED)`.
+  - CSV contains `1` row (`station_a`, `CANCELED`, `8.038 s` sim / `12.131 s` wall, zero subsequent goals dispatched).
+  - Physical stopping verified over `33` Gazebo GT samples: settled max `|v_gt| = 0.0 m/s`, `|w_gt| = 0.0 rad/s`, final `/cmd_vel` `(0.0, 0.0)` (`stopped_below_0_015: true`).
+  - `RTF = 0.674`, peak RAM `3798.3 MB` (`49.85%`), sole `/cmd_vel` publisher `['velocity_guard']` (`10/10` samples), `0` survivors.
+- Visual evidence saved and inspected: `docs/images/m86_mission_trajectory.png` (via `docs/diagnostics/plot_m86_trajectory.py`).
+- Full 5-package two-worker build & regression suite (`ROS_DOMAIN_ID=194`): `colcon build --symlink-install --parallel-workers 2` finished in `3.43 s`; `colcon test --parallel-workers 2 && colcon test-result --all --verbose` → **`Summary: 99 tests, 0 errors, 0 failures, 5 skipped`** (solely `ament_cppcheck` in `amr_safety`).
+- No commits or M9 work performed.
+
 Task ID:
 
 Expected behavior:

@@ -142,9 +142,21 @@ colcon test-result --verbose
 | M4 | SLAM Toolbox mapping | Complete |
 | M5 | AMCL localization | Complete |
 | M6 | Nav2 single-goal navigation and replanning | Complete |
-| M7 | C++ velocity guard | Planned |
-| M8 | Python waypoint mission manager | Planned |
+| M7 | C++ velocity guard | Complete |
+| M8 | Python waypoint mission manager | M8.1–M8.6 complete (M8.G pending commit) |
 | M9 | Integrated bringup and reproducibility | Planned |
+
+## M8 waypoint mission manager (M8.1–M8.6 complete, uncommitted)
+
+- Package [amr_mission](src/amr_mission) supervises sequential `NavigateToPose` patrols strictly above Nav2 and `velocity_guard`, with zero velocity publishers.
+- **Verified stations (`config/waypoints.yaml`):** `station_a (2.80, 0.00, 0.00)`, `station_b (0.20, 2.30, 3.14)`, `station_c (-1.00, -2.30, 0.00)` (`>= 0.65 m` clearance).
+- **Automated M8.6 Gazebo validation (`docs/results/m86_nominal_summary.json`, `docs/results/m86_fault_summary.json`, `docs/results/m86_mission_report.csv`):**
+  - **Nominal 3-station mission (`m86_nominal_01`):** `rc=0`, `3/3 SUCCEEDED` sequentially, `retries=0`, `68.911 s` sim / `103.664 s` wall (`RTF=0.665`), peak RAM `3802.8 MB` (`49.91%`), min LiDAR range `0.3976 m` (`0` events `< 0.14 m`), sole `/cmd_vel` publisher `velocity_guard` (`52/52` samples).
+  - **Aligned Gazebo GT accuracy (frozen M5 alignment, threshold `<= 0.25 m / 0.25 rad`):** `station_a` `0.1200 m / 0.0303 rad`, `station_b` `0.1245 m / 0.1978 rad`, `station_c` `0.1298 m / 0.1222 rad`.
+  - **Timeout cancellation test (`m86_timeout_01`, `8.0 s` sim limit):** `rc=1`, `CANCELED` (`GOAL_TIMEOUT_CANCELED`), `1` CSV row (zero subsequent goals), settled GT `|v|=0.0 m/s`, `|w|=0.0 rad/s`, `RTF=0.674`, `0` survivors.
+  - **Full regression suite (5 packages, 2 workers):** `99 tests, 0 errors, 0 failures, 5 skipped` (solely `ament_cppcheck`).
+
+![M8.6 autonomous 3-station mission and timeout cancellation trajectory](docs/images/m86_mission_trajectory.png)
 
 ## M7 velocity guard routing & validation (DONE — M7.1–M7.6, M7.G)
 
