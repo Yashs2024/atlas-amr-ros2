@@ -1,3 +1,4 @@
+
 # Atlas AMR
 
 Atlas is a simulated differential-drive autonomous mobile robot (AMR) built with **ROS 2 Jazzy**, **Gazebo Harmonic**, and **Nav2** for indoor warehouse mapping, localization, obstacle-aware navigation, C++ velocity safety gating, and multi-station waypoint missions.
@@ -6,9 +7,7 @@ Atlas is a simulated differential-drive autonomous mobile robot (AMR) built with
 
 ## Demo Video
 
-[![Watch Atlas AMR 54-second technical demo](docs/assets/Atlas_AMR_Thumbnail.png)](docs/assets/Atlas_AMR_Short_Demo.mp4)
-
-*Live-recorded **54-second** technical highlight cut (Gazebo Harmonic warehouse → SLAM Toolbox → Nav2 A\* + DWB → 3-station mission → C++ `velocity_guard` safety gate). Click the thumbnail to open [`docs/assets/Atlas_AMR_Short_Demo.mp4`](docs/assets/Atlas_AMR_Short_Demo.mp4) (`2.22 MiB`, `1280×720` H.264, accelerated segments labeled).*
+<img width="800" height="450" alt="Atlas_AMR_Short_Demo-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/738dc31b-eb60-4f47-862b-41ba49aba99f" />
 
 ![Atlas AMR autonomous 3-station mission and timeout cancellation trajectory](docs/images/m86_mission_trajectory.png)
 
