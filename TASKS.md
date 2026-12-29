@@ -1,6 +1,6 @@
 TASKS.md — Atlas AMR
 
-M0 through M8 are complete. M8.G passed and was pushed to `origin/main`. M9 awaits separate authorization.
+M0 through M8 are complete. M8.G passed and was pushed to `origin/main`. M9.1–M9.3 are committed through `141bbd8`. M9.4 evidence is collected. Graceful teardown remains open.
 
 Authoritative design: PROJECT_CONTEXT.md (sections 2.1, 3.1); review notes: ai_reviews/GEMINI_M1_DESIGN.md, ai_reviews/CLAUDE_M1_REVIEW.md, ai_reviews/CLAUDE_M2_REVIEW.md and ai_reviews/HYDROGEN_M2_INVESTIGATION.md; detailed commands and gates: PLAN.md.
 
@@ -1176,7 +1176,7 @@ DONE (2026-12-29, uncommitted).
 
 M9.3
 
-DONE (2026-12-29, uncommitted; M9.1/M9.2 baseline committed at `3f550ab`).
+DONE (2026-12-29, checkpoint `141bbd8`; M9.1/M9.2 baseline committed at `3f550ab`).
 
 - **Task 1 — M9.1/M9.2 checkpoint committed:** `3f550ab` (`feat(bringup): unify launch modes and validate system integration`, not pushed).
 - **Task 2–3 — Dependency & path audit + `rosdep check`:**
@@ -1197,6 +1197,16 @@ DONE (2026-12-29, uncommitted; M9.1/M9.2 baseline committed at `3f550ab`).
   - Headless `mode:=navigation` smoke test from isolated overlay (`ROS_DOMAIN_ID=112`): `exit_rc=0`, sole `/cmd_vel` `['velocity_guard']`, sole `/cmd_vel_requested` `['velocity_smoother']`, `0` survivors.
 - **Task 8 — Summary & docs:** saved `docs/results/m93_clean_build_summary.json`; removed `/tmp/atlas_m93_clean_ws`; verified `/home/yash_surve/amr_ws/{build,install,log}` intact.
 - No commits, pushes, or M9.4 work performed.
+
+M9.4 — Benchmark data collected, acceptance PARTIAL (uncommitted)
+
+- Confirmed M9.3 checkpoint `141bbd8`. [Protocol](docs/results/m94_protocol.json) and [results](docs/results/m94_benchmark_report.md) cover ten launches with fresh Gazebo, mission and AMCL state. All ten count. Compare the 90% mission result with the 80% target. Station visits were 28/30 planned, 28/29 dispatched, and 28/28 successful arrivals inside both tolerances. No retries, overlapping-goal observations, command ownership violations or LiDAR events below 0.14 m.
+- Episode 07 failed with stale scan data and a canceled second goal. The GT end-window peak of 0.0908 m/s includes braking. Only 9/10 passed the full stop-window check. The minimum valid beam was 0.3703 m. Sampled geometry and scan measurements can miss physical contacts.
+- F1 canceled its only goal, F2 rejected missing localization, and F3 stopped on stale input. Measured command-to-zero delay was 546.82 ms in the supplemental trial, followed by 590.35 ms to sustained GT settling. Preserve the pilot measurements and missing settling sample.
+- Mean RTF 0.515 and peak sampled WSL memory 55.21%. Regression ran against a fresh isolated build of six packages using two workers. 116 passed and five upstream cppcheck checks skipped. All three plots inspected.
+- Zero survivors. Graceful shutdown remains open after ep_10 lifecycle SIGKILL and four fault planner SIGABRT exits. [Shutdown evidence](docs/results/m94_shutdown.csv)
+- Rebuild the evidence with `python3 docs/diagnostics/analyze_m94_benchmark.py`. The [README](README.md) includes the bounded, resumable collection commands.
+
 
 Task ID:
 

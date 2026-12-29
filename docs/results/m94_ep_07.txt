@@ -1,0 +1,15 @@
+[velocity_guard-14] [INFO] [1798560405.859115651] [velocity_guard]: Guard state -> STARTUP_HOLD (WAITING_FOR_SCAN)
+[velocity_guard-14] [INFO] [1798560410.259097354] [velocity_guard]: Guard state -> IDLE_CMD_TIMEOUT (CMD_TIMEOUT_IDLE)
+[velocity_guard-14] [INFO] [1798560413.661140363] [velocity_guard]: Guard state -> NORMAL (OK)
+[velocity_guard-14] [INFO] [1798560423.659042374] [velocity_guard]: Guard state -> IDLE_CMD_TIMEOUT (CMD_TIMEOUT_IDLE)
+[velocity_guard-14] [INFO] [1798560431.909735013] [velocity_guard]: Guard state -> NORMAL (OK)
+[velocity_guard-14] [WARN] [1798560472.014561917] [velocity_guard]: Guard state -> FAULT (SCAN_STALE)
+[velocity_guard-14] [INFO] [1798560473.009168042] [velocity_guard]: Guard state -> IDLE_CMD_TIMEOUT (WAITING_FOR_FRESH_CMD)
+[velocity_guard-14] [INFO] [1798560473.060194007] [velocity_guard]: Guard state -> NORMAL (ZERO_CMD)
+[velocity_guard-14] [INFO] [1798560473.939526874] [velocity_guard]: Published shutdown zero /cmd_vel
+[INFO] [1798560427.609474993] [mission_manager]: mission_manager run_id=ep_07 started (3 waypoints, csv=/tmp/atlas-m94-ep_07/mission.csv)
+[INFO] [1798560431.846025602] [mission_manager]: Sending goal 1/3: station_a (2.80, 0.00, 0.00) [attempt_id=1]
+[INFO] [1798560451.957521552] [mission_manager]: Sending goal 2/3: station_b (0.20, 2.30, 3.14) [attempt_id=2]
+[ERROR] [1798560472.131812286] [mission_manager]: Safety guard fault during mission: GUARD_FAULT
+[WARN] [1798560472.451368563] [mission_manager]: Mission terminal: FAILED (SAFETY_FAULT:CANCELED)
+[ros2run]: Process exited with failure 1

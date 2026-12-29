@@ -1,6 +1,10 @@
 # Atlas AMR — AI Handoff
 
-**M9.3 (clean isolated build, `rosdep` audit, `cppcheck 2.13.0` check & fresh-overlay regression gate) is DONE (2026-12-29, uncommitted); M9.4 awaits approval.** M9.1/M9.2 baseline committed at `3f550ab` (not pushed). M8 (`M8.1`–`M8.6`, `M8.G`) is DONE (`8060bab`, pushed to `origin/main`).
+**M9.4 measurements complete, acceptance partial.** The M9.3 clean-build checkpoint is `141bbd8`. M9.4 is uncommitted. The ten valid missions are recorded. Episode 07 failed on SCAN_STALE at B. Keep it in the 9/10 result. All 28 reached goals passed independent position and yaw limits. The other two planned goals were canceled and undispatched. [Benchmark report](docs/results/m94_benchmark_report.md)
+
+All three deliberate faults ran separately. Preserve the original fault CSV and use F2_repeat for observed GT motion and F3_repeat for speed windows. Configured watchdog 500 ms, decision command age 545.075 ms, zero observed 546.82 ms after last request, physical settling 590.35 ms after zero. Internal processing latency is unresolved at callback resolution. Episode 10 required a lifecycle manager kill on shutdown. F2 and F3 planner exits included SIGABRT. Zero remaining processes. [Shutdown audit](docs/results/m94_shutdown.csv)
+
+Clean two-worker build and regression run covered six packages with 116 passed and 5 upstream skips. The diagnostic runner resumes by ID. Use `python3 docs/diagnostics/analyze_m94_benchmark.py` from the root for offline analysis. The owner retains gate approval.
 
 Correction: `cppcheck 2.13.0` **is** installed at `/usr/bin/cppcheck`. The 5 skipped `amr_safety` `ament_cppcheck` checks are skipped by upstream ROS 2 Jazzy (`cppcheck 2.13.0` performance issues); direct `cppcheck --library=googletest` reports 0 errors / 0 warnings.
 

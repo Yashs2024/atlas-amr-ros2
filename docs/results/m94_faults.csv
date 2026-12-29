@@ -1,0 +1,6 @@
+fault_id,scenario,domain_id,pass_check,goals_dispatched,terminal_state,terminal_reason,cmd_vel_ownership_ok,configured_watchdog_ms,fault_to_guard_diag_ms,fault_to_zero_cmd_ms,watchdog_overhead_ms,zero_cmd_to_settled_ms,stop_distance_m,final_cmd_vx,final_cmd_wz,settled_max_v_gt,settled_max_w_gt,shutdown_rc,survivors,notes
+F1,mission_goal_timeout_cancel,141,True,1,FAILED,GOAL_TIMEOUT_CANCELED,True,8000.0,,,,,,0.0,0.0,0.0,0.0,0,0,sim_dur=14.135s cancels=1
+F2,uninitialized_localization,142,True,0,FAILED,READINESS_TIMEOUT:TF_UNAVAILABLE,True,,,,,,,0.0,0.0,0.0,0.0,0,0,max_cmd_vel=0.0000
+F3,guard_stale_cmd_watchdog,143,True,0,IDLE_CMD_TIMEOUT,CMD_TIMEOUT_IDLE,True,500.0,539.86,539.53,39.53,,0.0409,0.0,0.0,0.0,0.0,0,0,Consistent steady monotonic clock; diagnostics_rate_hz=2.0 adds up to 500 ms diag reporting quantization.
+F3_repeat,guard_stale_cmd_watchdog,144,True,0,IDLE_CMD_TIMEOUT,CMD_TIMEOUT_IDLE,True,500.0,547.15,546.82,46.82,590.35,0.0423,0.0,0.0,0.0,0.0,0,0,Guard decision cmd_age_ms=545.0746. Diagnostic emitted on state change. Observer uses monotonic receipt times.
+F2_repeat,uninitialized_localization,145,True,0,FAILED,READINESS_TIMEOUT:TF_UNAVAILABLE,True,,,,,,,0.0,0.0,6.236228133174838e-05,5.0801032757146456e-08,0,0,"max_cmd_vel=0.0000, observations=268"

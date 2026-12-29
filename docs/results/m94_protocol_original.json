@@ -1,0 +1,40 @@
+{
+  "protocol_id": "m94_frozen_v1",
+  "frozen_at": "2026-12-29",
+  "git_commit_baseline": "141bbd8",
+  "robot": "Atlas AMR (differential drive, wheel_r=0.05m, sep=0.34m, 360deg planar LiDAR at z=0.22m)",
+  "environment": "warehouse.sdf (8x6 m, static shelves, headless Gazebo Harmonic, RViz disabled)",
+  "bringup_entrypoint": "ros2 launch amr_bringup bringup.launch.py mode:=mission gui:=false rviz:=false world:=warehouse",
+  "map_yaml": "src/amr_navigation/maps/warehouse.yaml",
+  "waypoints_yaml": "src/amr_mission/config/waypoints.yaml",
+  "alignment_file": "docs/results/m5_map_world_alignment.json",
+  "initialization": {
+    "initial_pose": "Aligned Gazebo GT pose at spawn with RViz-default covariance (cov[0]=0.25, cov[7]=0.25, cov[35]=0.0685389)",
+    "convergence_method": "Ordinary motion nudge via /cmd_vel_requested through velocity_guard (no /request_nomotion_update)",
+    "convergence_threshold": {"sigma_xy_m": 0.30, "sigma_yaw_rad": 0.30}
+  },
+  "tolerances": {"xy_m": 0.25, "yaw_rad": 0.25},
+  "timeouts": {
+    "nominal_goal_sim_s": 120.0,
+    "nominal_goal_wall_s": 240.0,
+    "nominal_max_retries": 0,
+    "episode_wall_cap_s": 300.0,
+    "f1_goal_sim_s": 8.0,
+    "f1_goal_wall_s": 25.0
+  },
+  "sampling": {
+    "trajectory_interval_wall_s": 0.2,
+    "ownership_ram_interval_wall_s": 2.0,
+    "lidar_safety_threshold_m": 0.14
+  },
+  "random_seed_control": "Unsupported (AMCL and Gazebo Harmonic do not expose a deterministic global seed parameter in amcl.yaml)",
+  "classification_rules": {
+    "nominal_valid": "Episode completes startup, AMCL convergence, and invokes mission_manager; all terminal outcomes (COMPLETED, FAILED, CANCELED) remain in nominal success denominator.",
+    "infra_failure": "Spawn timeout, lifecycle failure, or GT bridge crash before mission dispatch; recorded and excluded from nominal mission success denominator.",
+    "fault_experiments": "F1 (timeout cancel), F2 (uninitialized localization), F3 (velocity_guard stale-command watchdog) reported strictly separately from nominal denominator."
+  },
+  "statistics_method": {
+    "percentile": "numpy.percentile linear interpolation (p95)",
+    "std_dev": "sample standard deviation (ddof=1)"
+  }
+}

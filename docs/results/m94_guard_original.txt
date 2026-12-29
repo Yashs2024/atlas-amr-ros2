@@ -1,0 +1,6 @@
+[velocity_guard-14] [INFO] [1798558374.207071332] [velocity_guard]: velocity_guard started (20.0 Hz steady wall timer, scan_timeout=0.50s, cmd_timeout=0.50s)
+[velocity_guard-14] [INFO] [1798558374.258201060] [velocity_guard]: Guard state -> STARTUP_HOLD (WAITING_FOR_SCAN)
+[velocity_guard-14] [INFO] [1798558378.207472845] [velocity_guard]: Guard state -> IDLE_CMD_TIMEOUT (CMD_TIMEOUT_IDLE)
+[velocity_guard-14] [INFO] [1798558378.408494614] [velocity_guard]: Guard state -> NORMAL (OK)
+[velocity_guard-14] [INFO] [1798558381.257491148] [velocity_guard]: Guard state -> IDLE_CMD_TIMEOUT (CMD_TIMEOUT_IDLE)
+[ERROR] [planner_server-8]: process has died [pid 87980, exit code -6

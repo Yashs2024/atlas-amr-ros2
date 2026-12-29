@@ -1,0 +1,17 @@
+ROS 2 Jazzy, fresh temporary build and install bases, two workers, ROS_DOMAIN_ID=109.
+6 packages finished [35.6s]
+amr_bringup/Testing/20261229-1618/Test.xml: 5 tests, 0 errors, 0 failures, 0 skipped
+amr_bringup/test_results/amr_bringup/pep257.xunit.xml: 2 tests, 0 errors, 0 failures, 0 skipped
+amr_bringup/test_results/amr_bringup/test_bringup_launch.xunit.xml: 12 tests, 0 errors, 0 failures, 0 skipped
+amr_description/test_results/amr_description/test_urdf.xunit.xml: 10 tests, 0 errors, 0 failures, 0 skipped
+amr_mission/pytest.xml: 38 tests, 0 errors, 0 failures, 0 skipped
+amr_navigation/Testing/20261229-1618/Test.xml: 4 tests, 0 errors, 0 failures, 0 skipped
+amr_navigation/test_results/amr_navigation/pep257.xunit.xml: 3 tests, 0 errors, 0 failures, 0 skipped
+amr_safety/Testing/20261229-1618/Test.xml: 7 tests, 0 errors, 0 failures, 0 skipped
+amr_safety/test_results/amr_safety/cppcheck.xunit.xml: 5 tests, 0 errors, 0 failures, 5 skipped
+amr_safety/test_results/amr_safety/test_guard_logic.gtest.xml: 10 tests, 0 errors, 0 failures, 0 skipped
+amr_safety/test_results/amr_safety/uncrustify.xunit.xml: 5 tests, 0 errors, 0 failures, 0 skipped
+amr_simulation/Testing/20261229-1618/Test.xml: 4 tests, 0 errors, 0 failures, 0 skipped
+amr_simulation/test_results/amr_simulation/pep257.xunit.xml: 2 tests, 0 errors, 0 failures, 0 skipped
+Summary: 121 tests, 0 errors, 0 failures, 5 skipped
+amr_mission pytest warned about fork in a multithreaded process.

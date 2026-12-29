@@ -1,0 +1,16 @@
+episode,sigint_seen,children_sigint,other_child_errors,unexpected_exits_before_interrupt
+F1_timeout,True,0,,0
+ep_01,True,4,,0
+ep_02,True,3,,0
+ep_03,True,5,,0
+ep_04,True,6,,0
+ep_05,True,6,,0
+ep_06,True,6,,0
+ep_07,True,6,,0
+ep_08,True,6,,0
+ep_09,True,6,,0
+ep_10,True,6,lifecycle_manager:-9,0
+f2,True,1,planner_server:-6,0
+f3,True,0,planner_server:-6,0
+f2_145,True,7,planner_server:-6,0
+f3_144,True,6,planner_server:-6,0

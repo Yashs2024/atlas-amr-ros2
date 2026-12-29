@@ -157,6 +157,33 @@ colcon test --parallel-workers 2 --return-code-on-test-failure
 colcon test-result --verbose
 ```
 
+## M9.4 autonomous warehouse benchmark
+
+Atlas completed **9 of 10** independently initialized three-station missions. All 28 arrivals met the 0.25 m and 0.25 rad Gazebo limits. One stale scan caused the guard to stop episode 07 at station B. That leaves **28 of 30 planned goals** within tolerance. The mean arrival error was 0.1353 m and 0.1302 rad. The mean real-time factor was 0.515 and peak sampled WSL memory use was 55.21%.
+
+[Benchmark report](docs/results/m94_benchmark_report.md) · [Episodes](docs/results/m94_episodes.csv) · [Waypoint errors](docs/results/m94_waypoints.csv) · [Fault observations](docs/results/m94_faults.csv)
+
+![Aligned warehouse routes with the canceled approach highlighted](docs/results/m94_trajectories.png)
+
+The watchdog follow-up measured 546.82 ms from the last request to observed zero, including the 500 ms watchdog. Gazebo motion settled another 590.35 ms later. The trials recorded no sampled footprint intersections or scans below 0.14 m. These simulation checks lack contact sensing. Ten runs on one route provide limited evidence of reliability. All processes exited, though one nominal shutdown required SIGKILL and four fault teardowns logged planner aborts.
+
+Rebuild statistics and plots from the saved CSVs with Python 3, NumPy, PyYAML, Matplotlib and Pillow. For an independent simulation series, source the installed Jazzy workspace and select a new output directory. The runner skips completed IDs on restart.
+
+```bash
+# From the workspace root
+python3 docs/diagnostics/analyze_m94_benchmark.py
+
+# New simulated trials
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+export ATLAS_M94_OUTPUT="$(mktemp -d /tmp/atlas-m94.XXXXXXXX)"
+python3 docs/diagnostics/diag_m94_benchmark.py --only nominal --episodes 10
+python3 docs/diagnostics/diag_m94_benchmark.py --only faults
+python3 docs/diagnostics/diag_m94_benchmark.py --only faults --repeat-f2
+python3 docs/diagnostics/diag_m94_benchmark.py --only faults --repeat-f3
+python3 docs/diagnostics/analyze_m94_benchmark.py
+```
+
 ## Known limitations
 
 - Validation covers simulation. Sampled Gazebo poses and collision geometry provide the clearance estimates. Atlas lacks contact sensors, and ground-truth samples were 0.476 simulated seconds apart during obstacle insertion.
@@ -176,7 +203,7 @@ colcon test-result --verbose
 | M6 | Nav2 single-goal navigation and replanning | Complete |
 | M7 | C++ velocity guard | Complete |
 | M8 | Python waypoint mission manager | Complete (`M8.1`–`M8.6`, `M8.G`) |
-| M9 | Integrated bringup and reproducibility | M9.1–M9.2 committed (`3f550ab`); M9.3 complete (uncommitted); M9.4–M9.G pending |
+| M9 | Integrated bringup and reproducibility | M9.1–M9.3 committed through `141bbd8`. M9.4 measured with open shutdown issues. |
 
 ## M8 waypoint mission manager (DONE — M8.1–M8.6, M8.G)
 
