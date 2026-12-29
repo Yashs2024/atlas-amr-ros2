@@ -36,6 +36,9 @@ AMCL provides `map → odom`, Gazebo supplies `odom → base_link` through the b
 | [amr_description](src/amr_description) | URDF/Xacro chassis, differential drive, caster, simulated LiDAR and description tests |
 | [amr_simulation](src/amr_simulation) | Warehouse and empty test worlds, Gazebo spawn, bridge and simulation RViz configuration |
 | [amr_navigation](src/amr_navigation) | SLAM Toolbox, warehouse map, AMCL, Nav2 parameters, launch files and RViz views |
+| [amr_safety](src/amr_safety) | C++17 `velocity_guard` node, pure collision/watchdog library and GoogleTest suite |
+| [amr_mission](src/amr_mission) | Python `mission_manager` action client, state machine, waypoints and pytest suite |
+| [amr_bringup](src/amr_bringup) | Unified mode-based `bringup.launch.py` (`description`, `mapping`, `navigation`, `mission`) |
 
 ## Install and build
 
@@ -58,6 +61,31 @@ source install/setup.bash
 ```
 
 ## Navigate the warehouse
+
+### Unified bringup (`amr_bringup`, M9.1)
+
+Headless WSL2 defaults (`gui:=false`, `rviz:=false`, `start_mission:=false`, `world:=warehouse`) are enabled in `bringup.launch.py`. Source Jazzy and the workspace overlay in each terminal first:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/amr_ws/install/setup.bash
+
+# Robot description only (no Gazebo/SLAM/Nav2)
+ros2 launch amr_bringup bringup.launch.py mode:=description gui:=true rviz:=true
+
+# SLAM mapping (start remapped teleop in a second terminal)
+ros2 launch amr_bringup bringup.launch.py mode:=mapping gui:=false rviz:=true
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/cmd_vel_requested
+
+# Localization + guarded Nav2 (no auto-goal)
+ros2 launch amr_bringup bringup.launch.py mode:=navigation gui:=false rviz:=true
+
+# Mission stack (never auto-dispatches; initialize AMCL first, then start mission explicitly)
+ros2 launch amr_bringup bringup.launch.py mode:=mission gui:=false rviz:=true
+ros2 run amr_mission mission_manager --ros-args -p use_sim_time:=true
+```
+
+### Component-level launch (M1–M8)
 
 Use four terminals. Run these lines in **each terminal** before its command, starting from a clean shell with only the Atlas overlay.
 
@@ -144,7 +172,7 @@ colcon test-result --verbose
 | M6 | Nav2 single-goal navigation and replanning | Complete |
 | M7 | C++ velocity guard | Complete |
 | M8 | Python waypoint mission manager | Complete (`M8.1`–`M8.6`, `M8.G`) |
-| M9 | Integrated bringup and reproducibility | Planned |
+| M9 | Integrated bringup and reproducibility | M9.1–M9.2 complete (uncommitted); M9.3–M9.G pending |
 
 ## M8 waypoint mission manager (DONE — M8.1–M8.6, M8.G)
 

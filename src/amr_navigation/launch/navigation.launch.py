@@ -21,12 +21,14 @@ def generate_launch_description():
     nav_share = FindPackageShare(package='amr_navigation')
     safety_share = FindPackageShare(package='amr_safety')
     default_params = PathJoinSubstitution([nav_share, 'config', 'nav2.yaml'])
+    default_guard_params = PathJoinSubstitution([safety_share, 'config', 'guard.yaml'])
     safety_launch = PathJoinSubstitution(
         [safety_share, 'launch', 'safety.launch.py']
     )
 
     use_sim_time = LaunchConfiguration('use_sim_time')
     params_file = LaunchConfiguration('params_file')
+    guard_params_file = LaunchConfiguration('guard_params_file')
     autostart = LaunchConfiguration('autostart')
     cmd_vel_topic = LaunchConfiguration('cmd_vel_topic')
     launch_guard = LaunchConfiguration('launch_guard')
@@ -113,6 +115,7 @@ def generate_launch_description():
         condition=IfCondition(launch_guard),
         launch_arguments={
             'use_sim_time': use_sim_time,
+            'params_file': guard_params_file,
             'log_level': log_level,
         }.items(),
     )
@@ -163,6 +166,11 @@ def generate_launch_description():
                 'Launch velocity_guard as the sole /cmd_vel publisher '
                 '(set false for explicit legacy M6 or external guard)'
             ),
+        ),
+        DeclareLaunchArgument(
+            'guard_params_file',
+            default_value=default_guard_params,
+            description='Full path to velocity_guard parameters YAML file',
         ),
         DeclareLaunchArgument(
             'log_level',

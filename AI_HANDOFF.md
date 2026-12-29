@@ -1,6 +1,6 @@
 # Atlas AMR — AI Handoff
 
-**M8 (`M8.1`–`M8.6`, `M8.G`) is DONE (2026-12-29; implementation/validation committed at `e3c549e`, M8.G closure pushed to `origin/main`). M9 awaits approval.** M7 (`M7.1`–`M7.6`, `M7.G`) is DONE (`16aca45`).
+**M9.2 (live bringup integration, shutdown race fix, `guard_params_file` forwarding, mission readiness & 2× restart validation) is DONE (2026-12-29, uncommitted); M9.3 awaits approval.** M8 (`M8.1`–`M8.6`, `M8.G`) is DONE (`8060bab`, pushed to `origin/main`). M7 (`M7.1`–`M7.6`, `M7.G`) is DONE (`16aca45`).
 
 Known M8 limitations:
 - AMCL publishes `/amcl_pose` only on `/initialpose` or motion `>= update_min_d (0.10 m)` / `update_min_a (0.15 rad)`; `mission_manager` defaults `max_amcl_pose_age_s` to `30.0 s` and relies on continuous `map -> base_link` TF freshness.

@@ -1119,6 +1119,59 @@ DONE (2026-12-29; M8.1–M8.6 committed at `e3c549e`, M8.G doc closure committed
   - Portfolio demo video deferred to M9.7 (`docs/images/m86_mission_trajectory.png` and `docs/images/m82_warehouse_stations.png` archived for M8).
 - **Final status:** **M8 (`M8.1`–`M8.6`, `M8.G`) DONE**. Ready for M9 upon owner approval.
 
+—
+
+M9.1
+
+DONE (2026-12-29, uncommitted).
+
+- Created `src/amr_bringup/` (`ament_cmake` per `PROJECT_CONTEXT.md` §3):
+  - `package.xml`, `CMakeLists.txt`, `launch/bringup.launch.py`, `test/test_bringup_launch.py`.
+- Reuses verified component launches without duplicating Gazebo, `robot_state_publisher`, `velocity_guard`, lifecycle managers, or `rviz2`:
+  - `mode:=description` → `amr_description/launch/display.launch.py` (`gui`, `rviz` forwarded; `use_sim_time=false`).
+  - `mode:=mapping` → `amr_simulation/launch/simulation.launch.py` (`rviz:=false`, `world` forwarded) + `amr_safety/launch/safety.launch.py` (`use_sim_time:=true`, `guard_params_file`, `log_level`) + `amr_navigation/launch/mapping.launch.py` (`use_sim_time:=true`, `slam_params_file`) + optional single `rviz2` (`mapping.rviz`).
+  - `mode:=navigation` → `amr_simulation/launch/simulation.launch.py` (`rviz:=false`, `world`) + `amr_navigation/launch/localization.launch.py` (`map`, `amcl_params_file`, `autostart`, `use_composition`) + `amr_navigation/launch/navigation.launch.py` (`cmd_vel_topic:=/cmd_vel_requested`, `launch_guard:=true`, `nav2_params_file`, `autostart`, `log_level`) + optional single `rviz2` (`navigation.rviz`).
+  - `mode:=mission` → same as `navigation` + `amr_mission/mission_manager` **only** when `start_mission:=true` (`start_mission:=false` by default so launch never auto-dispatches a mission; `start_mission:=true` rejected outside `mode:=mission`).
+- Headless WSL2 defaults: `mode:=navigation`, `gui:=false`, `rviz:=false`, `start_mission:=false`, `world:=warehouse`. Invalid modes rejected by both `choices` and explicit `ValueError`.
+- Build & tests (`ROS_DOMAIN_ID=195`, 2 workers): `colcon build --symlink-install --parallel-workers 2 --packages-select amr_bringup` finished in `3.44 s`; `ros2 pkg prefix amr_bringup` → `/home/yash_surve/amr_ws/install/amr_bringup`; `ros2 launch amr_bringup bringup.launch.py --show-args` exposed all 14 arguments; `colcon test --packages-select amr_bringup --parallel-workers 2 --return-code-on-test-failure` passed **`22 tests, 0 errors, 0 failures, 0 skipped`** (`12` pytest cases + linters).
+- Preliminary smoke tests (headless, isolated `ROS_DOMAIN_ID`/`GZ_PARTITION`, direct `rclpy` node/publisher checks):
+  - `mode:=bogus`: rejected (`rc=1`).
+  - `mode:=description`: `rc=0`, `[/joint_state_publisher, /robot_state_publisher]`, `0` survivors.
+  - `mode:=mapping`: `[robot_state_publisher, ros_gz_bridge, slam_toolbox, velocity_guard]`, `/cmd_vel` sole publisher `['velocity_guard']`, `/cmd_vel_requested` pubs `[]`, `0` AMCL/Nav2/mission/RViz, `0` survivors (`rc=1` teardown message only from existing `world.launch.py` `on_exit=Shutdown()` adapter-shutdown race after SIGINT; all 6 processes exited cleanly and `velocity_guard` published shutdown zero `/cmd_vel`).
+  - `mode:=navigation`: `rc=0`, full localization + Nav2 + `velocity_guard` stack, `/cmd_vel` sole publisher `['velocity_guard']`, `/cmd_vel_requested` sole publisher `['velocity_smoother']`, `0` SLAM/mission/RViz, `0` survivors.
+  - `mode:=mission` (`start_mission:=false`): `rc=0`, identical to `navigation`, `0` `mission_manager` auto-launched, `/cmd_vel` sole publisher `['velocity_guard']`, `/cmd_vel_requested` sole publisher `['velocity_smoother']`, `0` survivors.
+- Known limitations: `navigation.launch.py` does not expose a `guard_params_file` arg (so `guard_params_file` applies to `mapping` mode only until modified); `mapping` mode teardown shows the existing Jazzy `on_exit=Shutdown()` adapter-shutdown `rc=1` message after SIGINT; full repeated live integration/readiness/restart validation belongs to M9.2.
+- No commits, pushes, or M9.2 work performed.
+
+—
+
+M9.2
+
+DONE (2026-12-29, uncommitted).
+
+- **Task 1 — Mapping shutdown race fixed (`src/amr_simulation/launch/world.launch.py`):**
+  - Reproduced `mapping` teardown `rc=1` with `Cannot shutdown a ROS adapter that is not running`.
+  - Root cause: `ExecuteProcess(..., on_exit=Shutdown())` emitted a second `Shutdown` event during an already-in-progress `SIGINT` teardown (after `LaunchService._shutdown()` set `context.is_shutdown = True`), racing with `launch_ros`'s `ROSAdapter.shutdown()`.
+  - Minimal fix: registered `OnProcessExit` calling `_on_gazebo_exit(event, context)`, returning `None` when `context.is_shutdown` is already `True`, and returning `Shutdown(reason=f'Gazebo exited with code {event.returncode}')` otherwise (preserving unexpected crash/close shutdown and failure propagation; zero exception suppression).
+  - Verified: `mapping` exited **`rc=0`** on repro and both restart cycles, with `velocity_guard` logging `Published shutdown zero /cmd_vel`.
+- **Task 2 — Consistent `guard_params_file` forwarding (`src/amr_navigation/launch/navigation.launch.py`, `src/amr_bringup/launch/bringup.launch.py`, `src/amr_bringup/test/test_bringup_launch.py`):**
+  - Exposed `guard_params_file` (default `<amr_safety>/config/guard.yaml`) in `navigation.launch.py` and forwarded it through `bringup.launch.py` across `mapping`, `navigation`, and `mission` modes. No safety thresholds modified; single `velocity_guard` instance preserved.
+  - Verified live custom YAML (`diagnostics_rate_hz: 4.0`) in `navigation` cycle 3: `/velocity_guard` reported `diagnostics_rate_hz = 4.0` (`custom_guard_hz_matched: true`).
+- **Tasks 3–5, 7 — Live isolation, clock/TF, safety ownership & 2× restart cycles (`docs/diagnostics/diag_m92_bringup_validation.py` → `docs/results/m92_modes_and_restarts.json`):**
+  - `description` (×2): `rc=0`, `[/joint_state_publisher, /robot_state_publisher]`, `use_sim_time=false`, `base_link->laser_link` valid, `0` survivors.
+  - `mapping` (×2): `rc=0`, `[robot_state_publisher, ros_gz_bridge, slam_toolbox, velocity_guard]`, `/clock` advancing, `use_sim_time=true`, `odom->base_link` + `map->odom` (sole `slam_toolbox`) + `base_link->laser_link`, sole `/cmd_vel` publisher `['velocity_guard']`, `/cmd_vel_requested` `[]`, idle max `0.0`, shutdown zero logged, `0` survivors.
+  - `navigation` (×2 + custom guard): `rc=0`, full localization + Nav2 + `velocity_guard` stack, `/clock` advancing, `use_sim_time=true`, `map_server`/`amcl`/`controller_server` `active [3]` (note: `planner_server` and downstream nodes intentionally wait for `/initialpose` `map->odom` before completing activation), sole `/cmd_vel` publisher `['velocity_guard']`, sole `/cmd_vel_requested` publisher `['velocity_smoother']`, idle max `0.0`, shutdown zero logged, `0` survivors.
+  - `mission` (`start_mission:=false`, ×2): `rc=0`, identical to `navigation`, `0` `mission_manager`, `0` goals dispatched, idle max `0.0`, shutdown zero logged, `0` survivors.
+- **Task 6 — Mission readiness integration (`docs/results/m92_mission_readiness.json`):**
+  - Scenario A (`start_mission:=false`): covered by `mission` cycles 1–2 (`0` goals dispatched, `0` `mission_manager`).
+  - Scenario B (`start_mission:=true`, uninitialized AMCL): `0` goals dispatched, `WAIT_FOR_SERVER -> FAILED (READINESS_TIMEOUT:TF_UNAVAILABLE)`, `max_cmd_vel=0.0`, `shutdown_rc=0`, `0` survivors.
+  - Scenario C (`mode:=mission start_mission:=true` via unified `amr_bringup`, initialized & converged AMCL via `/initialpose` + ordinary nudge `sigma_xy=0.2641 m, sigma_yaw=0.0889 rad`): `COMPLETED` (`run_id=20261229T151144Z_8c97825b`, `3/3 SUCCEEDED`, `retries=0`), aligned GT errors `station_a 0.1397 m / 0.1389 rad`, `station_b 0.1167 m / 0.1971 rad`, `station_c 0.1434 m / 0.0706 rad` (all `<= 0.25 m / 0.25 rad`), sole `/cmd_vel` publisher `['velocity_guard']` (`41/41` samples), final `/cmd_vel=[0.0, 0.0]`, `shutdown_rc=0`, `0` survivors.
+- **Task 8 — Full 6-package build & regression suite (`ROS_DOMAIN_ID=230`, 2 workers):**
+  - `colcon build --symlink-install --parallel-workers 2` finished in `4.00 s`.
+  - `colcon test --parallel-workers 2 && colcon test-result --all --verbose` → **`Summary: 121 tests, 0 errors, 0 failures, 5 skipped`** (solely `ament_cppcheck` in `amr_safety`).
+- **Known limitations:** `navigation`/`mission` cold-start probes without `/initialpose` leave `planner_server` and downstream nodes waiting for `map->odom` (expected behavior); `slam_toolbox` registers two internal `/tf` publishers on one node (no competing `map->odom` authority); fresh-overlay validation remains M9.3.
+- No commits, pushes, or M9.3 work performed.
+
 Task ID:
 
 Expected behavior:
