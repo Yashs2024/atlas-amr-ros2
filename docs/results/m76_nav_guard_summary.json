@@ -1,0 +1,264 @@
+{
+  "part_a_nav_suite": {
+    "tests": [
+      {
+        "test": "T1_short_straight",
+        "goal_x": 1.2,
+        "goal_y": 0.0,
+        "goal_yaw": 0.0,
+        "status": "SUCCEEDED",
+        "expected": "SUCCEEDED",
+        "passed": true,
+        "recoveries": 0,
+        "guard_blocked_events": 0,
+        "sim_s": 4.921,
+        "wall_s": 7.426,
+        "rtf": 0.6626,
+        "dist_m": 1.0324,
+        "gt_xy_err_m": 0.145,
+        "gt_yaw_err_rad": 0.0285,
+        "max_cmd_vx": 0.25,
+        "max_cmd_wz": 0.2286,
+        "min_scan_m": 1.0023,
+        "stopped_ok": true,
+        "mem_peak_pct": 41.58
+      },
+      {
+        "test": "T2_heading_change",
+        "goal_x": 1.2,
+        "goal_y": 0.0,
+        "goal_yaw": 1.57,
+        "status": "SUCCEEDED",
+        "expected": "SUCCEEDED",
+        "passed": true,
+        "recoveries": 0,
+        "guard_blocked_events": 0,
+        "sim_s": 7.673,
+        "wall_s": 12.885,
+        "rtf": 0.5955,
+        "dist_m": 0.022,
+        "gt_xy_err_m": 0.1411,
+        "gt_yaw_err_rad": 0.1949,
+        "max_cmd_vx": 0.0833,
+        "max_cmd_wz": 0.8,
+        "min_scan_m": 0.9935,
+        "stopped_ok": true,
+        "mem_peak_pct": 41.74
+      },
+      {
+        "test": "T3_sequential_G1",
+        "goal_x": 2.8,
+        "goal_y": 0.0,
+        "goal_yaw": 0.0,
+        "status": "SUCCEEDED",
+        "expected": "SUCCEEDED",
+        "passed": true,
+        "recoveries": 0,
+        "guard_blocked_events": 0,
+        "sim_s": 8.357,
+        "wall_s": 15.386,
+        "rtf": 0.5432,
+        "dist_m": 1.6861,
+        "gt_xy_err_m": 0.1366,
+        "gt_yaw_err_rad": 0.1876,
+        "max_cmd_vx": 0.25,
+        "max_cmd_wz": 0.8,
+        "min_scan_m": 0.8466,
+        "stopped_ok": true,
+        "mem_peak_pct": 41.81
+      },
+      {
+        "test": "T4_sequential_G2",
+        "goal_x": 0.2,
+        "goal_y": 2.3,
+        "goal_yaw": 3.14,
+        "status": "SUCCEEDED",
+        "expected": "SUCCEEDED",
+        "passed": true,
+        "recoveries": 0,
+        "guard_blocked_events": 0,
+        "sim_s": 22.692,
+        "wall_s": 33.564,
+        "rtf": 0.6761,
+        "dist_m": 4.057,
+        "gt_xy_err_m": 0.113,
+        "gt_yaw_err_rad": 0.1834,
+        "max_cmd_vx": 0.25,
+        "max_cmd_wz": 0.8,
+        "min_scan_m": 0.4816,
+        "stopped_ok": true,
+        "mem_peak_pct": 41.84
+      },
+      {
+        "test": "T5_sequential_G3",
+        "goal_x": -1.0,
+        "goal_y": -2.3,
+        "goal_yaw": 0.0,
+        "status": "SUCCEEDED",
+        "expected": "SUCCEEDED",
+        "passed": true,
+        "recoveries": 0,
+        "guard_blocked_events": 0,
+        "sim_s": 31.327,
+        "wall_s": 41.408,
+        "rtf": 0.7566,
+        "dist_m": 7.4958,
+        "gt_xy_err_m": 0.1155,
+        "gt_yaw_err_rad": 0.1704,
+        "max_cmd_vx": 0.25,
+        "max_cmd_wz": 0.8,
+        "min_scan_m": 0.3998,
+        "stopped_ok": true,
+        "mem_peak_pct": 41.78
+      },
+      {
+        "test": "T6_obstacle_replan",
+        "goal_x": 0.2,
+        "goal_y": 2.3,
+        "goal_yaw": 3.14,
+        "status": "SUCCEEDED",
+        "expected": "SUCCEEDED",
+        "passed": true,
+        "recoveries": 0,
+        "guard_blocked_events": 0,
+        "sim_s": 43.151,
+        "wall_s": 57.504,
+        "rtf": 0.7504,
+        "dist_m": 8.6732,
+        "gt_xy_err_m": 0.0626,
+        "gt_yaw_err_rad": 0.1768,
+        "max_cmd_vx": 0.25,
+        "max_cmd_wz": 0.8,
+        "min_scan_m": 0.3521,
+        "stopped_ok": true,
+        "mem_peak_pct": 41.72
+      },
+      {
+        "test": "T7_obstructed_goal",
+        "goal_x": -0.2,
+        "goal_y": -1.35,
+        "goal_yaw": 0.0,
+        "status": "ABORTED",
+        "expected": "ABORTED",
+        "passed": true,
+        "recoveries": 15,
+        "guard_blocked_events": 0,
+        "sim_s": 19.112,
+        "wall_s": 24.066,
+        "rtf": 0.7942,
+        "dist_m": 0.3385,
+        "gt_xy_err_m": 4.0044,
+        "gt_yaw_err_rad": 0.0043,
+        "max_cmd_vx": 0.15,
+        "max_cmd_wz": 0.6,
+        "min_scan_m": 0.3504,
+        "stopped_ok": true,
+        "mem_peak_pct": 41.15
+      },
+      {
+        "test": "T8_cancel_active",
+        "goal_x": 2.8,
+        "goal_y": 0.0,
+        "goal_yaw": 0.0,
+        "status": "CANCELED",
+        "expected": "CANCELED",
+        "passed": true,
+        "recoveries": 0,
+        "guard_blocked_events": 0,
+        "sim_s": 2.897,
+        "wall_s": 3.827,
+        "rtf": 0.7571,
+        "dist_m": 0.4539,
+        "gt_xy_err_m": 3.2871,
+        "gt_yaw_err_rad": 1.5499,
+        "max_cmd_vx": 0.25,
+        "max_cmd_wz": 0.8,
+        "min_scan_m": 0.3631,
+        "stopped_ok": true,
+        "mem_peak_pct": 41.16
+      }
+    ],
+    "preflight": {
+      "all_7_active": true,
+      "cmd_vel_publishers": [
+        "velocity_guard"
+      ],
+      "cmd_vel_requested_publishers": [
+        "velocity_smoother"
+      ],
+      "sole_cmd_vel_is_guard": true
+    },
+    "shutdown": [
+      {
+        "name": "navigation",
+        "rc": 0,
+        "wall_s": 0.62
+      },
+      {
+        "name": "localization",
+        "rc": 0,
+        "wall_s": 0.315
+      },
+      {
+        "name": "ground_truth",
+        "rc": 0,
+        "wall_s": 0.165
+      },
+      {
+        "name": "simulation",
+        "rc": 0,
+        "wall_s": 0.215
+      }
+    ],
+    "survivors": []
+  },
+  "part_b_physical_stop": {
+    "forward_obstacle_stop": {
+      "trigger_gt_x_m": 0.62138,
+      "rest_gt_x_m": 0.6875,
+      "physical_stopping_distance_m": 0.06612,
+      "unpadded_front_clearance_m": 0.1325,
+      "padded_front_clearance_m": 0.1125,
+      "within_conservative_bound_0.13m": true,
+      "no_contact": true
+    },
+    "safe_retreat_live": {
+      "start_x_m": 0.6875,
+      "end_x_m": 0.279,
+      "retreated_m": 0.4085,
+      "passed": true
+    },
+    "estop_and_no_stale_restart": {
+      "estop_latched_zero": true,
+      "no_stale_restart_after_release": true,
+      "passed": true
+    },
+    "cmd_timeout_live": {
+      "diag_state": "IDLE_CMD_TIMEOUT",
+      "cmd_out": [
+        0.0,
+        0.0
+      ],
+      "passed": true
+    },
+    "shutdown": [
+      {
+        "name": "safety",
+        "rc": 0,
+        "wall_s": 0.316
+      },
+      {
+        "name": "ground_truth",
+        "rc": 0,
+        "wall_s": 0.165
+      },
+      {
+        "name": "simulation",
+        "rc": 0,
+        "wall_s": 0.366
+      }
+    ],
+    "survivors": []
+  },
+  "all_passed": true
+}

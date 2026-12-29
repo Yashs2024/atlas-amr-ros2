@@ -1,0 +1,58 @@
+{
+  "live_reverse_obstacle_stop": {
+    "box_east_face_x_m": -0.9,
+    "trigger_gt_x_m": -0.50487,
+    "rest_gt_x_m": -0.5675,
+    "physical_stopping_distance_m": 0.06262,
+    "unpadded_rear_clearance_m": 0.1525,
+    "padded_rear_clearance_m": 0.1325,
+    "within_conservative_bound_0.13m": true,
+    "no_contact": true,
+    "passed": true
+  },
+  "live_sudden_obstacle_insertion": {
+    "spawn_robot_gt_x_m": -0.32937,
+    "box_west_face_x_m": 0.32063,
+    "trigger_gt_x_m": -0.06912,
+    "rest_gt_x_m": -0.00575,
+    "physical_stopping_distance_m": 0.06337,
+    "unpadded_front_clearance_m": 0.14638,
+    "padded_front_clearance_m": 0.12638,
+    "within_conservative_bound_0.13m": true,
+    "no_contact": true,
+    "passed": true
+  },
+  "live_rotation_obstacle_stop": {
+    "diag_state_on_rot": "OBSTACLE_BLOCKED",
+    "yaw_drift_rad": 0.0,
+    "rot_blocked": true,
+    "straight_allowed_note": true,
+    "passed": true
+  },
+  "live_combined_arc_obstacle_stop": {
+    "diag_state_on_arc": "OBSTACLE_BLOCKED",
+    "disp_m": 0.0,
+    "arc_blocked": true,
+    "passed": true
+  },
+  "sigkill_crash_limitation_evidence": {
+    "sigkill_rc": -9,
+    "drift_after_sigkill_0.6s_m": 0.0912,
+    "diffdrive_retained_velocity": true,
+    "note": "Demonstrates documented limitation: Gazebo DiffDrive has no built-in command timeout and keeps moving after abrupt guard SIGKILL until external stop."
+  },
+  "shutdown": [
+    {
+      "name": "ground_truth",
+      "rc": 0,
+      "wall_s": 0.165
+    },
+    {
+      "name": "simulation",
+      "rc": 0,
+      "wall_s": 0.215
+    }
+  ],
+  "survivors": [],
+  "all_stop_tests_passed": true
+}

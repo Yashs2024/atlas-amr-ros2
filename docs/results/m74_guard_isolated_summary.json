@@ -1,0 +1,53 @@
+{
+  "checks": {
+    "sole_cmd_vel_publisher": true,
+    "startup_zero": true,
+    "normal_passthrough": true,
+    "velocity_clamping": true,
+    "forward_obstacle_blocked": true,
+    "reverse_after_forward_block": true,
+    "reverse_obstacle_blocked": true,
+    "narrow_corridor_straight": true,
+    "rotation_obstacle_blocked": true,
+    "combined_arc_blocked": true,
+    "safe_retreat": true,
+    "nan_scan_fault": true,
+    "invalid_sector_fault": true,
+    "wrong_frame_fault": true,
+    "clock_freeze_fault": true,
+    "duplicate_scans_do_not_recover": true,
+    "fresh_cmd_after_fault_recovery": true,
+    "estop_latch_reset_release": true,
+    "shutdown_zero_received_by_subscriber": true
+  },
+  "latency": {
+    "obstacle_stop": {
+      "count": 20,
+      "min_ms": 28.084,
+      "mean_ms": 28.981,
+      "p99_ms": 29.979,
+      "max_ms": 29.979,
+      "pass_p99_le_150ms": true
+    },
+    "cmd_watchdog": {
+      "count": 5,
+      "min_ms": 528.163,
+      "p99_ms": 528.949,
+      "max_ms": 528.949,
+      "pass_max_le_600ms": true
+    },
+    "scan_watchdog": {
+      "count": 5,
+      "min_ms": 527.502,
+      "p99_ms": 528.544,
+      "max_ms": 528.544,
+      "pass_max_le_600ms": true
+    }
+  },
+  "shutdown": {
+    "rc": 0,
+    "wall_s": 0.734
+  },
+  "survivors": [],
+  "all_passed": true
+}

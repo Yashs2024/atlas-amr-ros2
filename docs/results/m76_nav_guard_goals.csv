@@ -1,0 +1,9 @@
+test,goal_x,goal_y,goal_yaw,status,expected,passed,recoveries,guard_blocked_events,sim_s,wall_s,rtf,dist_m,gt_xy_err_m,gt_yaw_err_rad,max_cmd_vx,max_cmd_wz,min_scan_m,stopped_ok,mem_peak_pct
+T1_short_straight,1.2,0.0,0.0,SUCCEEDED,SUCCEEDED,True,0,0,4.921,7.426,0.6626,1.0324,0.145,0.0285,0.25,0.2286,1.0023,True,41.58
+T2_heading_change,1.2,0.0,1.57,SUCCEEDED,SUCCEEDED,True,0,0,7.673,12.885,0.5955,0.022,0.1411,0.1949,0.0833,0.8,0.9935,True,41.74
+T3_sequential_G1,2.8,0.0,0.0,SUCCEEDED,SUCCEEDED,True,0,0,8.357,15.386,0.5432,1.6861,0.1366,0.1876,0.25,0.8,0.8466,True,41.81
+T4_sequential_G2,0.2,2.3,3.14,SUCCEEDED,SUCCEEDED,True,0,0,22.692,33.564,0.6761,4.057,0.113,0.1834,0.25,0.8,0.4816,True,41.84
+T5_sequential_G3,-1.0,-2.3,0.0,SUCCEEDED,SUCCEEDED,True,0,0,31.327,41.408,0.7566,7.4958,0.1155,0.1704,0.25,0.8,0.3998,True,41.78
+T6_obstacle_replan,0.2,2.3,3.14,SUCCEEDED,SUCCEEDED,True,0,0,43.151,57.504,0.7504,8.6732,0.0626,0.1768,0.25,0.8,0.3521,True,41.72
+T7_obstructed_goal,-0.2,-1.35,0.0,ABORTED,ABORTED,True,15,0,19.112,24.066,0.7942,0.3385,4.0044,0.0043,0.15,0.6,0.3504,True,41.15
+T8_cancel_active,2.8,0.0,0.0,CANCELED,CANCELED,True,0,0,2.897,3.827,0.7571,0.4539,3.2871,1.5499,0.25,0.8,0.3631,True,41.16

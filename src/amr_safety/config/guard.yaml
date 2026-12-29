@@ -1,0 +1,37 @@
+# Atlas AMR — velocity_guard parameters (M7.3)
+velocity_guard:
+  ros__parameters:
+    control_rate_hz: 20.0
+    diagnostics_rate_hz: 2.0
+    scan_timeout_s: 0.50
+    cmd_timeout_s: 0.50
+    max_linear_vel: 0.25
+    max_reverse_vel: 0.25
+    max_angular_vel: 0.80
+    conservative_linear_decel_mps2: 0.40
+    conservative_angular_decel_radps2: 1.20
+    latency_budget_s: 0.20
+    footprint_half_x: 0.18
+    footprint_half_y: 0.19
+    footprint_padding: 0.02
+    longitudinal_margin: 0.05
+    lateral_margin: 0.02
+    max_retreat_linear_vel: 0.15
+    max_retreat_angular_vel: 0.50
+    retreat_min_clearance_gain_m: 0.005
+    laser_offset_x: 0.0
+    laser_offset_y: 0.0
+    laser_offset_yaw: 0.0
+    expected_scan_frame: "laser_link"
+    allow_positive_inf: true
+    max_invalid_beam_ratio: 0.25
+    max_contiguous_invalid_beams: 10
+    min_close_points: 1
+    min_scan_beams: 60
+    min_scan_fov_rad: 5.5
+    enforce_scan_stamp_monotonic: true
+    max_duplicate_stamps: 3
+    max_scan_stamp_gap_s: 0.50
+    recovery_valid_scans: 3
+    clear_debounce_scans: 2
+    latch_sensor_faults: false

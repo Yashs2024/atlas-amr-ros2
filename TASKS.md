@@ -827,6 +827,148 @@ CONDITIONAL PASS (2026-12-28; 7/8 tests passed; `T6_obstacle_replan` defect diag
 - Clean Jazzy two-worker build (`1.55 s`) and `colcon test` passed (`30` results, `0` errors/failures/skips); clean `SIGINT` shutdown (`0` survivors).
 - No production parameters modified, no M7 started, no commit created.
 
+—
+
+M7.1
+
+DONE (2026-12-29, uncommitted; scaffold only).
+
+- Reviewed `ai_reviews/GEMINI_,M7_DESIGN.md` (note comma typo in filename) and recorded ChatGPT's M7 review corrections to carry into M7.2–M7.5:
+  1. **Conservative momentum tracking:** track an internal worst-case velocity bound decayed at approved decel (`0.5 m/s²` linear, `1.5 rad/s²` angular) when evaluating braking distance during rapid speed reductions.
+  2. **Distinct-scan recovery:** count recovery scans only on genuinely distinct new scans (reject duplicate/replayed timestamps or identical stale payloads).
+  3. **Fresh commands after faults:** require a fresh `/cmd_vel_requested` message arriving *after* fault clearance before resuming non-zero output.
+  4. **Guarded routing at M7.5:** enforce `/cmd_vel_requested` → `velocity_guard` → `/cmd_vel` routing at M7.5 while preserving M6 standalone launch compatibility until then.
+- Created `src/amr_safety/` (`ament_cmake`, C++17, Apache-2.0):
+  - `package.xml` (`diagnostic_msgs`, `geometry_msgs`, `rclcpp`, `sensor_msgs`, `std_srvs`, `launch`, `launch_ros`, `ament_index_python`, `ament_cmake_gtest`, `ament_lint_auto`, `ament_lint_common`)
+  - `CMakeLists.txt` (`guard_logic` pure C++17 library with zero ROS link deps, `velocity_guard` executable, `ament_add_gtest(test_guard_logic ...)`, installs for `include/`, `config/`, `launch/`)
+  - Scaffold headers/sources: `include/amr_safety/guard_logic.hpp`, `src/guard_logic.cpp`, `include/amr_safety/velocity_guard_node.hpp`, `src/velocity_guard.cpp`
+  - Parameter scaffold: `config/guard.yaml` (records review corrections; finalized in M7.2/M7.3)
+  - `launch/.gitkeep` (`safety.launch.py` deferred to M7.3)
+  - GoogleTest scaffold: `test/test_guard_logic.cpp` (`GuardLogicScaffold.LinksAndInitializes`)
+- Clean Jazzy two-worker build passed `amr_safety` (`10.4 s`); `colcon test --packages-select amr_safety --parallel-workers 2 --return-code-on-test-failure` passed (`48 tests, 0 errors, 0 failures, 5 skipped` across gtest + ament lint).
+- Verified package resolution: `ros2 pkg prefix amr_safety` → `/home/yash_surve/amr_ws/install/amr_safety`; `velocity_guard` and `guard.yaml` symlink-installed.
+- No M7.2 logic implementation, Nav2 routing changes, simulation motion tests, or commits performed.
+
+—
+
+M7.2
+
+DONE (2026-12-29, uncommitted).
+
+- Implemented pure C++17 `guard_logic` (`include/amr_safety/guard_logic.hpp`, `src/guard_logic.cpp`) with zero ROS dependencies and injectable steady-clock time:
+  - Finite 6-axis command validation (`CMD_NON_FINITE`) and differential-drive clamping (`vx ∈ [-0.25, +0.25] m/s`, `wz ∈ [-0.80, +0.80] rad/s`, unused axes zeroed).
+  - LaserScan metadata, geometry, range, and coverage validation (`SCAN_EMPTY`, `SCAN_WRONG_FRAME`, `SCAN_NON_FINITE_META`, `SCAN_INVALID_META`, `SCAN_INSUFFICIENT_COVERAGE` `< 60` beams or `< 5.5 rad` span, `SCAN_BLIND_ZONE_HIT` `< range_min`, `SCAN_INVALID_RANGES` `> 25%` invalid, `+Inf` treated as clear free space).
+  - Sim-clock anomaly checks (`CLOCK_BACKWARD_JUMP`, `CLOCK_FROZEN`, `CLOCK_GAP`).
+  - Direction-aware swept-footprint collision checking across forward, reverse, in-place rotation, and combined arcs, with fine sub-stepping (`<= 0.02 m`, `<= 0.03 rad`) and inter-pose chord padding (`0.5 * step`) to prevent points slipping between sampled poses.
+  - Safe retreat (`SAFE_RETREAT`, capped to `0.15 m/s`, `0.50 rad/s`) requiring strict clearance gain from encroaching points without introducing any new collision or penetrating the unpadded hull.
+  - Conservative linear/angular momentum envelope tracking (`0.40 m/s²` linear, `1.20 rad/s²` angular — more conservative than `0.50 / 1.50` max decel) covering rapid deceleration and direction reversals.
+  - Steady-clock watchdogs (`scan_timeout_s = 0.50`, `cmd_timeout_s = 0.50`), E-stop latch (`ESTOP_LATCHED`), fault recovery requiring `3` distinct new scans (rejecting duplicate sequence/stamps), and fresh-command-after-fault gating (`WAITING_FOR_FRESH_CMD`).
+- Implemented `test/test_guard_logic.cpp` (`10` GoogleTest cases covering startup hold, pass-through/clamping, non-finite commands & fresh-cmd gating, direction-aware forward/reverse/narrow-corridor/rotation, combined arc, safe & blocked retreat, conservative momentum on rapid decel & reversal, malformed scans & insufficient coverage, clock resets/frozen stamps/distinct-scan recovery, steady-clock watchdogs & E-stop).
+- Clean Jazzy two-worker build passed `amr_safety` (`3.43 s`, zero compiler warnings); `colcon test --packages-select amr_safety --parallel-workers 2 --return-code-on-test-failure` passed `27 tests, 0 errors, 0 failures, 5 skipped` (`test_guard_logic.gtest.xml`: `10` tests, `0` failures, `0` skipped; all `5` skipped items are `ament_cppcheck` in `cppcheck.xunit.xml` because `cppcheck` is not installed; `uncrustify` and `lint_cmake`/`xmllint` passed).
+- No ROS adapter (`M7.3`), Nav2 routing changes, or commits performed.
+
+—
+
+M7.3
+
+DONE (2026-12-29, uncommitted).
+
+- Fixed contiguous invalid-beam sector blind spot in `guard_logic` (`include/amr_safety/guard_logic.hpp`, `src/guard_logic.cpp`): added `max_contiguous_invalid_beams` (`10`, including circular wrap-around) failing closed with `SCAN_INVALID_SECTOR` even when total invalid ratio is `< 25%`, plus targeted GTest `MalformedScansAndInsufficientCoverageFailClosed` check.
+- Implemented `VelocityGuardNode` (`include/amr_safety/velocity_guard_node.hpp`, `src/velocity_guard.cpp`) reusing pure `GuardLogic`:
+  - Subscribes `/cmd_vel_requested` (`geometry_msgs/msg/Twist`, `QoS(10)`), `/scan` (`sensor_msgs/msg/LaserScan`, `SensorDataQoS` `BEST_EFFORT`).
+  - Publishes `/cmd_vel` (`geometry_msgs/msg/Twist`, `QoS(10)`) and `/diagnostics` (`diagnostic_msgs/msg/DiagnosticArray`, `2.0 Hz` + on state transitions).
+  - Services `/safety/estop` (`std_srvs/srv/SetBool`) and `/safety/reset` (`std_srvs/srv/Trigger`) with `ServicesQoS`.
+  - `20 Hz` `create_wall_timer` using `std::chrono::steady_clock`; `std::mutex` protects callbacks, services, and timer state.
+  - Parameter loading and validation against `config/guard.yaml` (`std::invalid_argument` on invalid rates/limits/bounds).
+  - Graceful shutdown zero publication registered via `ctx->add_pre_shutdown_callback(...)` (before ROS context invalidation).
+- Populated `src/amr_safety/config/guard.yaml` and created `src/amr_safety/launch/safety.launch.py` (`use_sim_time`, `params_file`, `log_level`).
+- Clean Jazzy two-worker build passed `amr_safety` (`16.7 s`, zero warnings); `colcon test` passed (`31 tests, 0 errors, 0 failures, 5 skipped` — `5` skipped solely `ament_cppcheck` as `cppcheck` is absent; `test_guard_logic`, `uncrustify`, `flake8`, `lint_cmake`, `xmllint` passed).
+- Isolated ROS 2 smoke test (`docs/diagnostics/diag_m73_guard_smoke.py`, `docs/results/m73_guard_smoke.json`, no Gazebo/motion): verified topic types/QoS (`BEST_EFFORT` on `/scan`), `/safety/estop` & `/safety/reset` ready, `32` startup zero `/cmd_vel` outputs under active `/cmd_vel_requested` without `/scan`, `WARN`/`STARTUP_HOLD` diagnostics, pre-invalidation shutdown zero `/cmd_vel` (`zero_published_on_shutdown: true`), `rc=0` (`0.515 s`), and `0` survivors.
+- M1–M6 files untouched; Nav2 routing (`M7.5`), `M7.4`, and commits not performed.
+
+—
+
+M7.4
+
+DONE (2026-12-29, uncommitted).
+
+- Bug fixed during fault-injection verification (`src/amr_safety/src/guard_logic.cpp`): `CLOCK_BACKWARD_JUMP` now resets `last_recovery_stamp_s_ = -1e9` so distinct-scan recovery is not blocked by a higher pre-jump timestamp.
+- Created `docs/diagnostics/diag_m74_guard_isolated.py` (no Gazebo); preserved `docs/results/m74_guard_isolated_summary.json` and `docs/results/m74_guard_latency.csv`.
+- All `19/19` automated isolated ROS 2 checks passed (`all_passed: true`):
+  - Sole `/cmd_vel` publisher: `velocity_guard`; startup zero; normal pass-through `(0.20, -0.30)`; velocity clamping `(1.0, 2.0) -> (0.25, 0.80)`.
+  - Forward, reverse, narrow-corridor straight, rotation, and combined-arc obstacle blocking; safe retreat (`-0.25 -> -0.15`, `SAFE_RETREAT`).
+  - Malformed scans: `>25%` NaN (`SCAN_INVALID_RANGES`), contiguous invalid sector (`SCAN_INVALID_SECTOR`), wrong frame (`SCAN_WRONG_FRAME`).
+  - Sim clock freeze (`CLOCK_FROZEN`), backward jump (`CLOCK_BACKWARD_JUMP`), duplicate-scan non-recovery, and fresh-command-after-fault recovery (`WAITING_FOR_FRESH_CMD` -> `NORMAL`).
+  - E-stop latching, `/safety/reset` rejection while latched, and clean release.
+  - Shutdown zero `/cmd_vel` received by active subscriber (`rc=0`, `0.734 s`), `0` surviving processes.
+- Measured stopping-command wall latencies:
+  - Obstacle stop (`n=20`): `min = 28.084 ms`, `mean = 28.981 ms`, `p99 = 29.979 ms`, `max = 29.979 ms` (target `p99 <= 150 ms`).
+  - Command watchdog (`n=5`): `min = 528.163 ms`, `p99 = 528.949 ms`, `max = 528.949 ms` (target `<= 600 ms`).
+  - Scan watchdog (`n=5`): `min = 527.502 ms`, `p99 = 528.544 ms`, `max = 528.544 ms` (target `<= 600 ms`).
+- Clean Jazzy two-worker build (`1.85 s`) and `colcon test` passed (`31 tests, 0 errors, 0 failures, 5 skipped` — `5` skipped solely `ament_cppcheck` as `cppcheck` is absent).
+- No M7.5, Nav2 routing changes, or commits performed.
+
+—
+
+M7.5
+
+DONE (2026-12-29, uncommitted).
+
+- Updated `src/amr_navigation/package.xml` to add `<exec_depend>amr_safety</exec_depend>` (no circular dependency).
+- Updated `src/amr_navigation/launch/navigation.launch.py`:
+  - Changed default `cmd_vel_topic` to `'/cmd_vel_requested'`.
+  - Added `launch_guard` argument (default `'true'`) including `amr_safety/launch/safety.launch.py` (`use_sim_time`, `log_level`) so `velocity_guard` is the sole `/cmd_vel` publisher by default.
+  - Preserved explicit legacy M6 standalone compatibility via `launch_guard:=false cmd_vel_topic:=/cmd_vel` and added a `LogInfo` warning when `cmd_vel_topic == '/cmd_vel'` (explicit bypass).
+- Guarded manual teleop route (stop Nav2 first; do not run Nav2 concurrently with teleop): `ros2 launch amr_safety safety.launch.py use_sim_time:=true` and `ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/cmd_vel_requested`.
+- **Guard-process-crash limitation:** graceful `SIGINT`/`SIGTERM` publishes zero `/cmd_vel` before context invalidation (`M7.3`/`M7.4`), but an abrupt crash (`SIGKILL`/segfault/OOM) stops `/cmd_vel` without a zero message; Gazebo Harmonic DiffDrive has no built-in command timeout and retains the last velocity until stopped externally. `velocity_guard` is a simulation software gate, not certified physical safety.
+- Automated verification (`docs/diagnostics/diag_m75_routing_check.py`, `docs/results/m75_routing_check.json`): **`all_passed: true`**:
+  - `guarded_default`: all 7 nodes `active [3]`, `/navigate_to_pose` ready, sole `/cmd_vel` pub `velocity_guard` (`Twist`), sole `/cmd_vel_requested` pub `velocity_smoother` (`Twist`) & sole sub `velocity_guard`, `/cmd_vel_nav` sub `velocity_smoother`, `/scan` `BEST_EFFORT` on `amcl`/`global_costmap`/`local_costmap`/`velocity_guard`, `map -> odom -> base_link -> laser_link` TF complete, `0` duplicates/excluded servers, clean `SIGINT` shutdown (`0` survivors).
+  - `legacy_m6_bypass` (`launch_guard:=false cmd_vel_topic:=/cmd_vel`): all 7 nodes `active [3]`, `velocity_guard` absent, sole `/cmd_vel` pub `velocity_smoother` (`Twist`), bypass warning logged, clean `SIGINT` shutdown (`0` survivors).
+- Clean Jazzy two-worker build and regression tests passed: `amr_safety` (`2.48 s` build; `31 tests, 0 errors, 0 failures, 5 skipped` — `5` `cppcheck` skips only) and `amr_navigation` (`1.34 s` build; `10 tests, 0 errors, 0 failures, 0 skipped`).
+- No M7.6 or commit performed.
+
+—
+
+M7.6
+
+DONE (2026-12-29, uncommitted).
+
+- Automated headless Gazebo + AMCL + Nav2 + `velocity_guard` suite (`docs/diagnostics/diag_m76_nav_guard.py`; saved `docs/results/m76_nav_guard_summary.json`, `m76_nav_guard_goals.csv`, `m76_physical_stop.json`): **`all_passed: true`**.
+- **Part A — Full 8/8 M6 navigation suite with `velocity_guard` enabled** (default guarded `navigation.launch.py`, sole `/cmd_vel` publisher `velocity_guard`, frozen M5 `m5_map_world_alignment.json`, `XY <= 0.20 m`, `yaw <= 0.25 rad`, **`0` false `OBSTACLE_BLOCKED` stops**):
+  - `T1_short_straight` `(1.20, 0.00, 0.00)`: `SUCCEEDED` — GT `0.145 m` / `0.029 rad`, `0` rec, `0` guard blk, `min_scan 1.0023 m`, `RTF 0.6626`.
+  - `T2_heading_change` `(1.20, 0.00, 1.57)`: `SUCCEEDED` — GT `0.141 m` / `0.195 rad`, `0` rec, `0` guard blk, `min_scan 0.9935 m`, `RTF 0.5955`.
+  - `T3_sequential_G1` `(2.80, 0.00, 0.00)`: `SUCCEEDED` — GT `0.137 m` / `0.188 rad`, `0` rec, `0` guard blk, `min_scan 0.8466 m`, `RTF 0.5432`.
+  - `T4_sequential_G2` `(0.20, 2.30, 3.14)`: `SUCCEEDED` — GT `0.113 m` / `0.183 rad`, `0` rec, `0` guard blk, `min_scan 0.4816 m`, `RTF 0.6761`.
+  - `T5_sequential_G3` `(-1.00, -2.30, 0.00)`: `SUCCEEDED` — GT `0.115 m` / `0.170 rad`, `0` rec, `0` guard blk, `min_scan 0.3998 m`, `RTF 0.7566`.
+  - `T6_obstacle_replan` `(0.20, 2.30, 3.14)` with blocker `(0.20, 1.35, 0.30, 1.10×0.40×0.60 m)`: `SUCCEEDED` — GT `0.063 m` / `0.177 rad`, `0` rec, `0` guard blk, `min_scan 0.3521 m`, `RTF 0.7504`.
+  - `T7_obstructed_goal` `(-0.20, -1.35, 0.00)`: `ABORTED` — `15` rec, `0` guard blk, `min_scan 0.3504 m`, `RTF 0.7942`.
+  - `T8_cancel_active` `(2.80, 0.00, 0.00)` canceled after `0.45 m`: `CANCELED` — `0` rec, `0` guard blk, `min_scan 0.3631 m`, `RTF 0.7571`.
+- **Part B — Live Gazebo ground-truth physical stopping & guard tests** (Nav2 stopped, standalone `velocity_guard` + remapped `/cmd_vel_requested` publisher):
+  - Forward obstacle stop (`0.25 m/s` toward box west face at `x=1.00 m`): trigger `gt_x=0.62138 m`, rest `gt_x=0.68750 m`, **actual physical stopping distance `0.06612 m`** (`<= 0.13 m` conservative bound), unpadded front clearance **`0.13250 m`** (`no_contact: true`), padded clearance `0.11250 m`.
+  - Live safe retreat: reversed from `0.68750 m` to `0.27900 m` (**`0.40850 m`** retreated).
+  - Live E-stop & fresh-command gating: `ESTOP_LATCHED` stopped output to `0.0`, release waited for fresh command (`WAITING_FOR_FRESH_CMD`, no stale-command restart).
+  - Live command timeout: `IDLE_CMD_TIMEOUT`, `[0.0, 0.0]`.
+  - Clean `SIGINT` shutdown on both Part A and Part B (`0` surviving processes).
+- **Limitations:** collision evidence relies on planar LiDAR range and Gazebo GT (no contact sensors). Scan-loss, malformed-scan, and sim-clock faults were verified automatically in isolated M7.4 (not duplicated inside Gazebo). `SIGKILL`/crash limitation remains (DiffDrive has no built-in command timeout).
+- Full workspace Jazzy two-worker build (`0.74 s`) and `colcon test` passed: **`61 tests, 0 errors, 0 failures, 5 skipped`** (`5` skipped solely `ament_cppcheck`).
+- No commits or M8 started.
+
+—
+
+M7.G
+
+DONE (2026-12-29, owner-authorized independent review & checkpoint commit).
+
+- Independent review verified M7 source code and M7.1–M7.6 evidence against `ai_reviews/GEMINI_,M7_DESIGN.md` and ChatGPT's review corrections (conservative momentum tracking, distinct-scan recovery, fresh-command-after-fault gating, guarded default `/cmd_vel_requested -> /cmd_vel` routing).
+- Closed remaining live Gazebo stopping evidence gaps (`docs/diagnostics/diag_m7g_live_gaps.py`, `docs/results/m7g_live_stopping_gaps.json`): **`all_stop_tests_passed: true`**, `0` survivors:
+  - Live reverse obstacle stop (`-0.25 m/s`): trigger `-0.50487 m`, rest `-0.56750 m`, **physical stop `0.06262 m`** (`<= 0.13 m`), unpadded rear clearance **`0.15250 m`** (`no_contact: true`).
+  - Live sudden-obstacle insertion (`0.25 m/s`): trigger `-0.06912 m`, rest `-0.00575 m`, **physical stop `0.06337 m`** (`<= 0.13 m`), unpadded front clearance **`0.14638 m`** (`no_contact: true`).
+  - Live rotation obstacle stop: `OBSTACLE_BLOCKED`, `yaw_drift = 0.0 rad` (straight motion past side pillar allowed).
+  - Live combined-motion arc stop (`0.25 m/s, +0.80 rad/s`): `OBSTACLE_BLOCKED`, `disp = 0.0 m`.
+  - Live `SIGKILL` crash demonstration (`sigkill_rc: -9`): robot drifted **`0.09120 m`** over `0.6 s` (`diffdrive_retained_velocity: true`) before harness stopped it, empirically confirming Gazebo DiffDrive has no built-in command timeout.
+- Documented limitations: no Gazebo contact sensors (collision inferred via LiDAR/GT); `5` skipped `colcon test` checks are solely `ament_cppcheck` (`cppcheck` absent; all GTest cases ran with `0` skipped); abrupt guard crash (`SIGKILL`/segfault/OOM) leaves DiffDrive holding last velocity. `velocity_guard` is a simulation software gate, **not** certified industrial safety.
+- All M7 tasks (`M7.1`–`M7.6`, `M7.G`) **DONE**. Commit authorized: `feat(safety): integrate C++ velocity guard and validate fail-safe navigation`. Do not start M8.
+
 Task ID:
 
 Expected behavior:

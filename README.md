@@ -146,4 +146,16 @@ colcon test-result --verbose
 | M8 | Python waypoint mission manager | Planned |
 | M9 | Integrated bringup and reproducibility | Planned |
 
+## M7 velocity guard routing & validation (DONE — M7.1–M7.6, M7.G)
+
+- By default, `ros2 launch amr_navigation navigation.launch.py` outputs Nav2 velocity commands to `/cmd_vel_requested` and launches `amr_safety/velocity_guard` as the sole `/cmd_vel` publisher (`controller_server`/`behavior_server` → `/cmd_vel_nav` → `velocity_smoother` → `/cmd_vel_requested` → `velocity_guard` → `/cmd_vel`).
+- **Integrated M7.6 & M7.G results (`docs/results/m76_nav_guard_summary.json`, `docs/results/m7g_live_stopping_gaps.json`, `docs/results/m74_guard_isolated_summary.json`):**
+  - `8/8` M6 navigation tests passed with `velocity_guard` enabled (`0` false `OBSTACLE_BLOCKED` stops, GT `0.063–0.145 m` XY, `RTF 0.5432–0.7942`).
+  - Live Gazebo GT stopping distances (all `<= 0.13 m` conservative bound, zero contact): forward **`0.06612 m`** (`0.13250 m` clr), reverse **`0.06262 m`** (`0.15250 m` clr), sudden obstacle insertion **`0.06337 m`** (`0.14638 m` clr); rotation (`0.0 rad`) and combined arc (`0.0 m`) blocked cleanly; safe retreat moved `0.40850 m`.
+  - Isolated ROS 2 latencies (`m74_guard_latency.csv`): obstacle stop `p99 = 29.979 ms` (`<= 150 ms`), cmd watchdog `max = 528.949 ms` (`<= 600 ms`), scan watchdog `max = 528.866 ms` (`<= 600 ms`).
+  - Full workspace build & tests passed (`61` tests, `0` errors, `0` failures, `5` skipped — solely `ament_cppcheck` as `cppcheck` is absent).
+- **Legacy M6 standalone bypass (explicit only):** `ros2 launch amr_navigation navigation.launch.py launch_guard:=false cmd_vel_topic:=/cmd_vel` (logs a bypass warning).
+- **Guarded manual teleop (stop Nav2 first):** run `ros2 launch amr_safety safety.launch.py use_sim_time:=true` alongside `ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/cmd_vel_requested`.
+- **Guard-process-crash & limitations:** graceful `SIGINT`/`SIGTERM` publishes zero `/cmd_vel` before ROS context invalidation, but an abrupt crash (`SIGKILL`/segfault/OOM) leaves Gazebo DiffDrive holding the last received velocity (empirically confirmed: **`0.09120 m`** drift in `0.6 s` after `SIGKILL`). Collision checks rely on planar LiDAR/GT (no contact sensors). `velocity_guard` is a simulation software gate, **not** certified industrial safety.
+
 [Design decisions](PROJECT_CONTEXT.md) · [Development plan](PLAN.md) · [Milestone evidence](TASKS.md)

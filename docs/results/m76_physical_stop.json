@@ -1,0 +1,48 @@
+{
+  "forward_obstacle_stop": {
+    "trigger_gt_x_m": 0.62138,
+    "rest_gt_x_m": 0.6875,
+    "physical_stopping_distance_m": 0.06612,
+    "unpadded_front_clearance_m": 0.1325,
+    "padded_front_clearance_m": 0.1125,
+    "within_conservative_bound_0.13m": true,
+    "no_contact": true
+  },
+  "safe_retreat_live": {
+    "start_x_m": 0.6875,
+    "end_x_m": 0.279,
+    "retreated_m": 0.4085,
+    "passed": true
+  },
+  "estop_and_no_stale_restart": {
+    "estop_latched_zero": true,
+    "no_stale_restart_after_release": true,
+    "passed": true
+  },
+  "cmd_timeout_live": {
+    "diag_state": "IDLE_CMD_TIMEOUT",
+    "cmd_out": [
+      0.0,
+      0.0
+    ],
+    "passed": true
+  },
+  "shutdown": [
+    {
+      "name": "safety",
+      "rc": 0,
+      "wall_s": 0.316
+    },
+    {
+      "name": "ground_truth",
+      "rc": 0,
+      "wall_s": 0.165
+    },
+    {
+      "name": "simulation",
+      "rc": 0,
+      "wall_s": 0.366
+    }
+  ],
+  "survivors": []
+}

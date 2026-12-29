@@ -1,0 +1,56 @@
+{
+  "scan_subs": [
+    {
+      "node": "velocity_guard",
+      "type": "sensor_msgs/msg/LaserScan",
+      "reliability": "2"
+    }
+  ],
+  "scan_best_effort": true,
+  "cmd_vel_requested_subs": [
+    {
+      "node": "velocity_guard",
+      "type": "geometry_msgs/msg/Twist",
+      "reliability": "1"
+    }
+  ],
+  "cmd_vel_pubs": [
+    {
+      "node": "velocity_guard",
+      "type": "geometry_msgs/msg/Twist",
+      "reliability": "1"
+    }
+  ],
+  "diagnostics_pubs": [
+    {
+      "node": "velocity_guard",
+      "type": "diagnostic_msgs/msg/DiagnosticArray"
+    }
+  ],
+  "estop_service_ready": true,
+  "reset_service_ready": true,
+  "cmd_vel_count": 32,
+  "all_startup_cmds_zero": true,
+  "last_diag": {
+    "level": 1,
+    "message": "STARTUP_HOLD: WAITING_FOR_SCAN",
+    "values": {
+      "state": "STARTUP_HOLD",
+      "reason_code": "WAITING_FOR_SCAN",
+      "scan_age_ms": "0.0000",
+      "cmd_age_ms": "48.7316",
+      "min_valid_range_m": "0.0000",
+      "min_swept_clearance_m": "0.0000",
+      "invalid_beams": "0",
+      "output_vx": "0.0000",
+      "output_wz": "0.0000",
+      "clamped": "false"
+    }
+  },
+  "shutdown": {
+    "rc": 0,
+    "wall_s": 0.515,
+    "zero_published_on_shutdown": true
+  },
+  "survivors": []
+}
