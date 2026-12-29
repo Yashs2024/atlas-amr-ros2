@@ -21,3 +21,26 @@ __pycache__/
 *~
 .DS_Store
 .ros/
+
+# Workspace-local settings, caches and temporary files
+.vscode/
+.idea/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.env
+.env.*
+*.tmp
+*.temp
+*.bak
+/tmp/
+*.db3
+*.mcap
+*.bag.active
+*.mp4
+*.webm
+
+# Stray local terminal output at the workspace root
+/AMR workspace and description package"
