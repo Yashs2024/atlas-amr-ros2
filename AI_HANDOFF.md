@@ -1,6 +1,12 @@
 # Atlas AMR — AI Handoff
 
-**M8.6 (headless Gazebo + AMCL + Nav2 + `velocity_guard` + `mission_manager` end-to-end validation) is DONE (2026-12-29, uncommitted); M8.G awaits owner review/commit.** M7 (`M7.1`–`M7.6`, `M7.G`) is DONE (`16aca45`, pushed to `origin/main`).
+**M8 (`M8.1`–`M8.6`, `M8.G`) is DONE (2026-12-29; implementation/validation committed at `e3c549e`, M8.G closure pushed to `origin/main`). M9 awaits approval.** M7 (`M7.1`–`M7.6`, `M7.G`) is DONE (`16aca45`).
+
+Known M8 limitations:
+- AMCL publishes `/amcl_pose` only on `/initialpose` or motion `>= update_min_d (0.10 m)` / `update_min_a (0.15 rad)`; `mission_manager` defaults `max_amcl_pose_age_s` to `30.0 s` and relies on continuous `map -> base_link` TF freshness.
+- Collision checks use a LiDAR minimum-range proxy (`min_scan_range_m`, threshold `0.14 m`) rather than Gazebo contact sensors.
+- Five regression tests are skipped solely from `ament_cppcheck` in `amr_safety` (`cppcheck` not installed).
+- Simulation-only validation; portfolio demo video is deferred to M9.7.
 
 Both scan sources rejected the 0.22 m laser at a 0.0 m maximum height. The reproducer returned SUCCEEDED 1.3599 m from the goal with 0.1969 rad yaw error. Setting both scan maxima to 2.0 m restored marking and reduced the original route errors to 0.1000 m and 0.1950 rad. Fresh-spawn XY/yaw errors reached 0.1274 m / 0.1928 rad without the box, 0.1497 m / 0.0768 rad with it preplaced and 0.1663 m / 0.1654 rad with insertion during motion.
 

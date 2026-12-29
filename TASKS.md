@@ -1,6 +1,6 @@
 TASKS.md — Atlas AMR
 
-M0 through M6 are complete. The owner approved M6.G with documented limitations. M7 awaits separate authorization.
+M0 through M8 are complete. M8.G passed and was pushed to `origin/main`. M9 awaits separate authorization.
 
 Authoritative design: PROJECT_CONTEXT.md (sections 2.1, 3.1); review notes: ai_reviews/GEMINI_M1_DESIGN.md, ai_reviews/CLAUDE_M1_REVIEW.md, ai_reviews/CLAUDE_M2_REVIEW.md and ai_reviews/HYDROGEN_M2_INVESTIGATION.md; detailed commands and gates: PLAN.md.
 
@@ -1100,6 +1100,24 @@ DONE (2026-12-29, uncommitted).
 - Visual evidence saved and inspected: `docs/images/m86_mission_trajectory.png` (via `docs/diagnostics/plot_m86_trajectory.py`).
 - Full 5-package two-worker build & regression suite (`ROS_DOMAIN_ID=194`): `colcon build --symlink-install --parallel-workers 2` finished in `3.43 s`; `colcon test --parallel-workers 2 && colcon test-result --all --verbose` → **`Summary: 99 tests, 0 errors, 0 failures, 5 skipped`** (solely `ament_cppcheck` in `amr_safety`).
 - No commits or M9 work performed.
+
+—
+
+M8.G
+
+DONE (2026-12-29; M8.1–M8.6 committed at `e3c549e`, M8.G doc closure committed separately).
+
+- **M8 acceptance gate audit:**
+  - Verified branch `main`, HEAD `e3c549e`, remote `origin` (`https://github.com/Yashs2024/atlas-amr-ros2.git`), clean working tree, and zero tracked `__pycache__`, `.pyc`, `build/`, `install/`, or `log/` files (`.log` entries under `docs/results/` are historical M2–M6 validation logs).
+  - Consistent evidence across `mission_logic.py`, `mission_manager.py`, `config/waypoints.yaml`, `m82_waypoints_verification.json`, `m86_nominal_*`, `m86_fault_*`, `m86_mission_trajectory.png`, and the 5-package regression suite (`99 tests, 0 errors, 0 failures, 5 skipped`).
+  - Verified velocity ownership (`velocity_guard` sole `/cmd_vel` publisher, `velocity_smoother` sole `/cmd_vel_requested` publisher), sequential non-overlapping 3-station completion (`station_a -> station_b -> station_c`), aligned Gazebo GT accuracy (`0.1200–0.1298 m` XY `<= 0.25 m`, `0.0303–0.1978 rad` yaw `<= 0.25 rad`), confirmed timeout cancellation (`CANCELED` / `GOAL_TIMEOUT_CANCELED`), zero subsequent waypoint dispatch, and physical stopping (`|v|=0.0 m/s`, `|w|=0.0 rad/s`).
+- **Known limitations:**
+  - Motion-triggered AMCL `/amcl_pose` publication (`update_min_d = 0.10 m`, `update_min_a = 0.15 rad`) with `max_amcl_pose_age_s = 30.0 s` default; live localization freshness relies on continuous `map -> base_link` TF updates.
+  - LiDAR minimum-range collision proxy (`min_scan_range_m = 0.3976 m`, `0` events `< 0.14 m`) rather than Gazebo contact-sensor verification.
+  - Five skipped regression tests (`ament_cppcheck` in `amr_safety`, as `cppcheck` is not installed).
+  - Simulation-only validation (no hardware).
+  - Portfolio demo video deferred to M9.7 (`docs/images/m86_mission_trajectory.png` and `docs/images/m82_warehouse_stations.png` archived for M8).
+- **Final status:** **M8 (`M8.1`–`M8.6`, `M8.G`) DONE**. Ready for M9 upon owner approval.
 
 Task ID:
 

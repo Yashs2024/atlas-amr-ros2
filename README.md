@@ -143,10 +143,10 @@ colcon test-result --verbose
 | M5 | AMCL localization | Complete |
 | M6 | Nav2 single-goal navigation and replanning | Complete |
 | M7 | C++ velocity guard | Complete |
-| M8 | Python waypoint mission manager | M8.1–M8.6 complete (M8.G pending commit) |
+| M8 | Python waypoint mission manager | Complete (`M8.1`–`M8.6`, `M8.G`) |
 | M9 | Integrated bringup and reproducibility | Planned |
 
-## M8 waypoint mission manager (M8.1–M8.6 complete, uncommitted)
+## M8 waypoint mission manager (DONE — M8.1–M8.6, M8.G)
 
 - Package [amr_mission](src/amr_mission) supervises sequential `NavigateToPose` patrols strictly above Nav2 and `velocity_guard`, with zero velocity publishers.
 - **Verified stations (`config/waypoints.yaml`):** `station_a (2.80, 0.00, 0.00)`, `station_b (0.20, 2.30, 3.14)`, `station_c (-1.00, -2.30, 0.00)` (`>= 0.65 m` clearance).
@@ -155,6 +155,7 @@ colcon test-result --verbose
   - **Aligned Gazebo GT accuracy (frozen M5 alignment, threshold `<= 0.25 m / 0.25 rad`):** `station_a` `0.1200 m / 0.0303 rad`, `station_b` `0.1245 m / 0.1978 rad`, `station_c` `0.1298 m / 0.1222 rad`.
   - **Timeout cancellation test (`m86_timeout_01`, `8.0 s` sim limit):** `rc=1`, `CANCELED` (`GOAL_TIMEOUT_CANCELED`), `1` CSV row (zero subsequent goals), settled GT `|v|=0.0 m/s`, `|w|=0.0 rad/s`, `RTF=0.674`, `0` survivors.
   - **Full regression suite (5 packages, 2 workers):** `99 tests, 0 errors, 0 failures, 5 skipped` (solely `ament_cppcheck`).
+- **Known M8 limitations:** motion-triggered AMCL `/amcl_pose` updates (`update_min_d=0.10 m`, `update_min_a=0.15 rad`) with `max_amcl_pose_age_s=30.0 s` default; LiDAR-based collision proxy (no contact sensors); `5` skipped `ament_cppcheck` tests; simulation-only validation; demo video deferred to M9.7.
 
 ![M8.6 autonomous 3-station mission and timeout cancellation trajectory](docs/images/m86_mission_trajectory.png)
 
