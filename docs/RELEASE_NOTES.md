@@ -26,7 +26,9 @@ Atlas AMR is a simulation-first differential-drive autonomous mobile robot built
 - Original M9.4 dataset includes `ep_07` `SCAN_STALE` (transient WSL2 stall; `0.50 s` watchdog retained), `ep_10` forced `lifecycle_manager` `SIGKILL (-9)`, and F2/F3 upstream Jazzy `planner_server` `SIGABRT (-6)`.
 - Mean headless RTF (`0.522` M9.5 / `0.515` M9.4) is below the `PLAN.md` `0.55` target.
 - `5` upstream Jazzy `ament_cppcheck` skips with `cppcheck 2.13.0` (direct `cppcheck --library=googletest` passes with `0` errors/warnings).
-- Manual demo video, 3 screenshots, and live Mermaid visual rendering verification remain pending.
+- **Live demo video & screenshots (`M9.7`):** Short 54-second highlight cut (`docs/assets/Atlas_AMR_Short_Demo.mp4`, `2.22 MiB`, `1280×720` H.264), thumbnail (`docs/assets/Atlas_AMR_Thumbnail.png`), and 3 raw WSLg screenshots (`docs/assets/m97_*.png`) are recorded and linked in `README.md`. All `9` Mermaid diagrams pass structural validation (`0` issues); live rendering verification on GitHub web remains a quick manual check (`mmdc` not installed).
+- **Suggested GitHub repository description:** `Simulated warehouse AMR in ROS 2 Jazzy, Gazebo Harmonic & Nav2 featuring SLAM, AMCL, a C++17 fail-safe velocity guard, and multi-station mission autonomy (simulation-only).`
+- **Suggested GitHub topics:** `ros2`, `ros2-jazzy`, `gazebo-harmonic`, `nav2`, `slam-toolbox`, `amcl`, `autonomous-mobile-robot`, `robotics`, `cpp17`, `python`, `simulation`
 
 ## Documentation
 

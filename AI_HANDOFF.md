@@ -1,6 +1,8 @@
 # Atlas AMR — AI Handoff
 
-**M9.G Final Release Audit is complete — verdict: `CONDITIONAL` (2026-12-29, uncommitted; no push, no `v1.0.0` tag).** M9.7 committed at `045fbde`; M9.6 at `d8110de`; M9.5 at `423ff76`; M9.4 original baseline at `c926640`; M9.3 at `141bbd8`; M9.1/M9.2 at `3f550ab`; M8 at `8060bab`.
+**M9.7 is complete (live demo video & 3 screenshots recorded, `8fc1597` pushed); M9.G Final Release Audit remains `CONDITIONAL` (2026-12-29, `85a8fe7`; no `v1.0.0` tag, no repository visibility change).** M9.6 at `d8110de`; M9.5 at `423ff76`; M9.4 original baseline at `c926640`; M9.3 at `141bbd8`; M9.1/M9.2 at `3f550ab`; M8 at `8060bab`.
+
+M9.7 final audit (2026-12-29): `9/9` Mermaid blocks structurally valid (`0` issues; live GitHub render check pending manually, `mmdc` absent), `82/82` local links/images valid (`0` broken), `315` files audited (`0` secrets, `0` build/temp files, `0` `/home/yash_surve` paths in `src/`). Committed M9.7 portfolio screenshots (`docs/assets/m97_*.png`), reusable demo scripts (`docs/diagnostics/record_m97_demo.py`, `build_m97_video.py`), and updated `TASKS.md`, `RELEASE_READINESS.md`, `RELEASE_NOTES.md`, and `AI_HANDOFF.md`. `demo_output/` (full `3.13 min` video, raw clips, logs) stays untracked locally.
 
 Final audit: [docs/FINAL_RELEASE_AUDIT.md](docs/FINAL_RELEASE_AUDIT.md) · Draft notes: [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md). All software/build/test/runtime gates pass (`121` tests: `116` passed, `5` upstream skips; `m9g_final` `3/3 SUCCEEDED`, `RTF 0.58`, `0` survivors; `M9.G` `3.27 s` build was incremental — `M9.3` `27.468 s` remains the clean-build baseline). Retained open items: M9.4 `ep_07` `SCAN_STALE`, `ep_10` `SIGKILL`, F2/F3 `planner_server` `SIGABRT`, M9.5 headless mean RTF `0.522 < 0.55`, simulation-only & `velocity_guard` `SIGKILL` crash limitation (DiffDrive retains last command, `0.09120 m` drift in `0.6 s`), and pending manual video/3 screenshots/Mermaid visual check.
 

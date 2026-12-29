@@ -17,8 +17,8 @@ Status as of **M9.6 (2026-12-29)**. Do **not** tag `v1.0.0` until M9.7 and M9.G 
 - [x] **M9.3** — Clean isolated-overlay build (`6/6` packages), `rosdep` audit & `121`-test regression gate (`141bbd8`)
 - [x] **M9.5** — Controlled A/B/C/D WSL2 performance characterization & root-cause analysis (`423ff76`)
 - [x] **M9.6** — README, architecture guide (8 Mermaid diagrams), quickstart & release readiness docs (`d8110de`)
-- [ ] **M9.7 (PARTIAL, committed at `045fbde`)** — `DEMO_GUIDE.md`, `PORTFOLIO.md`, `INTERVIEW_GUIDE.md` (32 Q&As) and asset manifest complete; **manual demo video, 3 screenshots, and live Mermaid visual rendering check pending owner action**.
-- [ ] **M9.G (CONDITIONAL, uncommitted)** — Final audit complete ([FINAL_RELEASE_AUDIT.md](FINAL_RELEASE_AUDIT.md), [RELEASE_NOTES.md](RELEASE_NOTES.md)); awaiting owner review/approval before tagging `v1.0.0`.
+- [x] **M9.7 (DONE, `045fbde` + `8fc1597`)** — `DEMO_GUIDE.md`, `PORTFOLIO.md`, `INTERVIEW_GUIDE.md` (32 Q&As), 3 raw live screenshots (`docs/assets/m97_*.png`), thumbnail, and 54 s live demo video (`docs/assets/Atlas_AMR_Short_Demo.mp4`) linked in `README.md`. All 9 Mermaid diagrams pass structural check (`0` issues); live GitHub rendering remains a quick manual spot-check (`mmdc` not installed).
+- [ ] **M9.G (CONDITIONAL, `85a8fe7`)** — Final audit complete ([FINAL_RELEASE_AUDIT.md](FINAL_RELEASE_AUDIT.md), [RELEASE_NOTES.md](RELEASE_NOTES.md)); **no `v1.0.0` tag or visibility change** until explicit owner approval.
 
 ## Partial Acceptance & Open Issues
 
@@ -33,10 +33,10 @@ Status as of **M9.6 (2026-12-29)**. Do **not** tag `v1.0.0` until M9.7 and M9.G 
 ## Remaining Work
 
 ### M9.7 — Portfolio Demo & Final Packaging
-- [ ] Record 60–90 s demo video (URDF/TF → Gazebo scan → map → AMCL → RViz Nav2 goal/obstacle → 3-station mission → `velocity_guard` tests/diagnostics).
-- [ ] Link final demo video in `README.md` (currently noted as planned for M9.7).
-- [ ] Archive representative compact CSV, map, and screenshots; ensure no large bags or credentials exist.
-- [ ] Verify resume bullets describe only measured results.
+- [x] Record live demo video (URDF/TF → Gazebo warehouse → SLAM → AMCL → Nav2 goal → 3-station mission → `velocity_guard` checks) and 3 raw screenshots (`docs/assets/m97_*.png`).
+- [x] Link 54 s live demo video (`docs/assets/Atlas_AMR_Short_Demo.mp4`) and thumbnail in `README.md` (`8fc1597`).
+- [x] Verify `0` secrets, `0` build artifacts, `0` broken local links (`82/82`), and `9/9` structural Mermaid checks.
+- [ ] Quick manual visual spot-check of rendered Mermaid diagrams on GitHub web (`mmdc` not installed locally).
 
 ### M9.G — Final Release Gate
 - [ ] Owner review of partial M9.4 items, WSL2 RTF limits, and M9.7 deliverables.

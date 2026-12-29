@@ -1253,15 +1253,16 @@ DONE (2026-12-29, uncommitted; M9.5 committed at `423ff76`, not pushed).
 
 M9.7
 
-PARTIAL (2026-12-29, uncommitted; M9.6 committed at `d8110de`, not pushed; manual demo recording & 3 screenshots pending owner action).
+DONE (2026-12-29; M9.6 committed at `d8110de`, demo guide/portfolio committed at `045fbde`, 54 s live demo video + thumbnail pushed at `8fc1597`).
 
-- **Task 1 — M9.6 checkpoint committed:** `d8110de` (`docs: finalize Atlas architecture and reproducibility guides`, `6` files, `+508 / -177`).
-- **Task 2 — Mermaid & link validation:** structural check across all `9` Mermaid blocks (`1` in `README.md`, `8` in `docs/ARCHITECTURE.md`) found `0` structural syntax issues (valid headers, balanced quotes/brackets/parens). Local `mmdc`/`mermaid-cli` is not installed, so **actual visual rendering remains pending manual verification** (GitHub preview or Mermaid Live Editor).
-- **Tasks 3–4 — Demo guide & storyboard:** created `docs/DEMO_GUIDE.md` with exact source-verified commands for all 8 scenarios (zero direct `/cmd_vel` publishing), a `180 s` (`3 min`) recording storyboard, separate Gazebo/RViz recording advice, playback-speed label rule, and manual owner checklist.
-- **Tasks 5–6 — Portfolio & asset manifest:** created `docs/PORTFOLIO.md` with verified achievements/limitations, 5 ATS-friendly resume bullets, GitHub description/topics, LinkedIn draft, 60-second interview pitch, and complete asset manifest (9 existing genuine assets verified; 3 screenshots + demo video marked missing/pending manual capture).
-- **Task 7 — Interview preparation:** created `docs/INTERVIEW_GUIDE.md` with **32 project-specific Q&As** grounded in actual implementation files and measured bugs/trade-offs.
-- **Pending manual items (why M9.7 is PARTIAL):** `m97_description_rviz.png`, `m97_gazebo_warehouse.png`, `m97_nav2_planning.png`, 3-minute demo video recording, and visual Mermaid rendering check.
-- No source code changes, commits, pushes, tags, or M9.G work performed.
+- **Mermaid & link validation:** all `9` Mermaid blocks (`1` in `README.md`, `8` in `docs/ARCHITECTURE.md`) passed structural validation (`0` issues: valid headers, balanced `subgraph`/`end`, even quotes, no unquoted parens in node labels). Local `mmdc` is not installed, so **live visual rendering remains a quick manual check on GitHub web**. All `82` local links and image paths across `22` Markdown files resolved with **`0` broken**.
+- **Demo guide, portfolio & interview prep:** `docs/DEMO_GUIDE.md` (`180 s` storyboard, 8 source-verified scenarios), `docs/PORTFOLIO.md` (5 ATS bullets, description/topics, LinkedIn draft, 60 s pitch, asset manifest), and `docs/INTERVIEW_GUIDE.md` (`32` Q&As).
+- **Live recorded media (`libX11` `XGetImage` on WSLg, zero production source edits):**
+  - 3 raw screenshots saved under `docs/assets/`: `m97_description_rviz.png` (`1200×800`), `m97_gazebo_warehouse.png` (`1000×845`), `m97_nav2_planning.png` (`1280×1108`).
+  - `docs/assets/Atlas_AMR_Short_Demo.mp4` (`53.9 s`, `1280×720`, `30 FPS`, `H.264 avc1`, `2.22 MiB`) and `docs/assets/Atlas_AMR_Thumbnail.png` (`1280×720`, `120.6 KiB`) added to `README.md` (`8fc1597`).
+  - Full `3.13 min` demo (`demo_output/Atlas_AMR_Demo.mp4`) and raw clips remain untracked locally (reproducible via `docs/diagnostics/record_m97_demo.py` and `build_m97_video.py`).
+- **Repository audit:** `315` files audited — `0` suspicious filenames, `0` secret hits, `0` `/home/yash_surve` paths in `src/`.
+- **M9.G verdict remains `CONDITIONAL`** (all historical limitations preserved; no `v1.0.0` tag, no visibility change).
 
 —
 
