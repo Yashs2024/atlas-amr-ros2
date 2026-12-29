@@ -1,0 +1,379 @@
+{
+  "milestone": "M9.5",
+  "date": "2026-12-29",
+  "m94_baseline_commit": "c926640",
+  "machine": {
+    "cpu_model": "AMD Ryzen 5 5500U with Radeon Graphics",
+    "physical_cores": 6,
+    "logical_cpus": 12,
+    "wsl_ram_total_mib": 7619,
+    "wsl_swap_total_mib": 2048,
+    "os": "Ubuntu 24.04.4 LTS (WSL2)",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "ros_distro": "jazzy",
+    "gazebo": "Gazebo Harmonic (version 8)",
+    "display_env": "DISPLAY=:0, WAYLAND_DISPLAY=wayland-0 (WSLg active)",
+    "render_engine": "ogre2 (warehouse.sdf)"
+  },
+  "simulation_config": {
+    "physics_max_step_size_s": 0.001,
+    "physics_target_rtf": 1.0,
+    "lidar_type": "gpu_lidar",
+    "lidar_update_rate_sim_hz": 10,
+    "lidar_samples": 360,
+    "lidar_range_m": [
+      0.12,
+      8.0
+    ],
+    "lidar_resolution_m": 0.01,
+    "odom_joint_pub_hz": 25,
+    "nav2_controller_hz": 10.0,
+    "guard_control_hz": 20.0,
+    "guard_scan_timeout_wall_s": 0.5
+  },
+  "methodology": {
+    "workload": "20 s wall-clock steady-state alternating +/-0.12 m/s via /cmd_vel_requested through velocity_guard after /initialpose and full 7-node lifecycle activation",
+    "trials_per_config": 3,
+    "sampling_interval_s": 1.0,
+    "memory_distinction": "Whole-WSL memory (MemTotal - MemAvailable) recorded separately from Atlas process-tree VmRSS sum."
+  },
+  "plan_rtf_reference": 0.55,
+  "configs": {
+    "A": {
+      "label": "A: Headless RViz Off",
+      "gui": "false",
+      "rviz": "false",
+      "trials_ok": 3,
+      "rtf": {
+        "n": 3,
+        "mean": 0.5218,
+        "median": 0.55,
+        "sd": 0.0692,
+        "min": 0.4429,
+        "max": 0.5724
+      },
+      "scan_hz_wall": {
+        "n": 3,
+        "mean": 5.2147,
+        "median": 5.498,
+        "sd": 0.6714,
+        "min": 4.448,
+        "max": 5.698
+      },
+      "max_scan_gap_ms": {
+        "n": 3,
+        "mean": 346.82,
+        "median": 302.14,
+        "sd": 82.4443,
+        "min": 296.36,
+        "max": 441.96
+      },
+      "startup_wall_s": {
+        "n": 3,
+        "mean": 13.2163,
+        "median": 13.811,
+        "sd": 1.9155,
+        "min": 11.074,
+        "max": 14.764
+      },
+      "shutdown_wall_s": {
+        "n": 3,
+        "mean": 0.7773,
+        "median": 0.73,
+        "sd": 0.1836,
+        "min": 0.622,
+        "max": 0.98
+      },
+      "cpu_sys_avg_pct": {
+        "n": 3,
+        "mean": 57.32,
+        "median": 58.38,
+        "sd": 2.2188,
+        "min": 54.77,
+        "max": 58.81
+      },
+      "cpu_tree_avg_pct": {
+        "n": 3,
+        "mean": 553.14,
+        "median": 559.42,
+        "sd": 20.0902,
+        "min": 530.66,
+        "max": 569.34
+      },
+      "wsl_mem_peak_mb": {
+        "n": 3,
+        "mean": 3859.2333,
+        "median": 3858.1,
+        "sd": 2.318,
+        "min": 3857.7,
+        "max": 3861.9
+      },
+      "tree_rss_peak_mb": {
+        "n": 3,
+        "mean": 1018.1,
+        "median": 1018.5,
+        "sd": 1.5395,
+        "min": 1016.4,
+        "max": 1019.4
+      },
+      "guard_scan_stale_events_total": 0,
+      "controller_missed_warnings_total": 0,
+      "cmd_vel_ownership_all_ok": true,
+      "guard_shutdown_zero_all_ok": true,
+      "shutdown_rc_all_zero": true,
+      "survivors_total": 0
+    },
+    "B": {
+      "label": "B: Headless RViz On",
+      "gui": "false",
+      "rviz": "true",
+      "trials_ok": 3,
+      "rtf": {
+        "n": 3,
+        "mean": 0.3508,
+        "median": 0.3616,
+        "sd": 0.0299,
+        "min": 0.317,
+        "max": 0.3739
+      },
+      "scan_hz_wall": {
+        "n": 3,
+        "mean": 3.497,
+        "median": 3.596,
+        "sd": 0.2648,
+        "min": 3.197,
+        "max": 3.698
+      },
+      "max_scan_gap_ms": {
+        "n": 3,
+        "mean": 394.4833,
+        "median": 383.8,
+        "sd": 78.9291,
+        "min": 321.44,
+        "max": 478.21
+      },
+      "startup_wall_s": {
+        "n": 3,
+        "mean": 14.8067,
+        "median": 13.811,
+        "sd": 2.7644,
+        "min": 12.678,
+        "max": 17.931
+      },
+      "shutdown_wall_s": {
+        "n": 3,
+        "mean": 4.345,
+        "median": 5.301,
+        "sd": 2.6639,
+        "min": 1.335,
+        "max": 6.399
+      },
+      "cpu_sys_avg_pct": {
+        "n": 3,
+        "mean": 74.1167,
+        "median": 74.39,
+        "sd": 1.3214,
+        "min": 72.68,
+        "max": 75.28
+      },
+      "cpu_tree_avg_pct": {
+        "n": 3,
+        "mean": 744.3233,
+        "median": 750.17,
+        "sd": 11.7653,
+        "min": 730.78,
+        "max": 752.02
+      },
+      "wsl_mem_peak_mb": {
+        "n": 3,
+        "mean": 4022.8333,
+        "median": 4013.8,
+        "sd": 16.7846,
+        "min": 4012.5,
+        "max": 4042.2
+      },
+      "tree_rss_peak_mb": {
+        "n": 3,
+        "mean": 1300.9333,
+        "median": 1301.0,
+        "sd": 0.1155,
+        "min": 1300.8,
+        "max": 1301.0
+      },
+      "guard_scan_stale_events_total": 0,
+      "controller_missed_warnings_total": 0,
+      "cmd_vel_ownership_all_ok": true,
+      "guard_shutdown_zero_all_ok": true,
+      "shutdown_rc_all_zero": true,
+      "survivors_total": 0
+    },
+    "C": {
+      "label": "C: Gz GUI RViz Off",
+      "gui": "true",
+      "rviz": "false",
+      "trials_ok": 3,
+      "rtf": {
+        "n": 3,
+        "mean": 0.4258,
+        "median": 0.435,
+        "sd": 0.017,
+        "min": 0.4061,
+        "max": 0.4362
+      },
+      "scan_hz_wall": {
+        "n": 3,
+        "mean": 4.2487,
+        "median": 4.348,
+        "sd": 0.1729,
+        "min": 4.049,
+        "max": 4.349
+      },
+      "max_scan_gap_ms": {
+        "n": 3,
+        "mean": 336.3233,
+        "median": 332.41,
+        "sd": 50.2544,
+        "min": 288.14,
+        "max": 388.42
+      },
+      "startup_wall_s": {
+        "n": 3,
+        "mean": 11.9723,
+        "median": 11.984,
+        "sd": 0.2747,
+        "min": 11.692,
+        "max": 12.241
+      },
+      "shutdown_wall_s": {
+        "n": 3,
+        "mean": 1.0597,
+        "median": 1.077,
+        "sd": 0.0318,
+        "min": 1.023,
+        "max": 1.079
+      },
+      "cpu_sys_avg_pct": {
+        "n": 3,
+        "mean": 69.7533,
+        "median": 69.72,
+        "sd": 0.3014,
+        "min": 69.47,
+        "max": 70.07
+      },
+      "cpu_tree_avg_pct": {
+        "n": 3,
+        "mean": 700.7267,
+        "median": 698.97,
+        "sd": 5.9044,
+        "min": 695.9,
+        "max": 707.31
+      },
+      "wsl_mem_peak_mb": {
+        "n": 3,
+        "mean": 4266.6,
+        "median": 4261.9,
+        "sd": 15.7839,
+        "min": 4253.7,
+        "max": 4284.2
+      },
+      "tree_rss_peak_mb": {
+        "n": 3,
+        "mean": 1592.3333,
+        "median": 1591.9,
+        "sd": 8.1586,
+        "min": 1584.4,
+        "max": 1600.7
+      },
+      "guard_scan_stale_events_total": 0,
+      "controller_missed_warnings_total": 0,
+      "cmd_vel_ownership_all_ok": true,
+      "guard_shutdown_zero_all_ok": true,
+      "shutdown_rc_all_zero": true,
+      "survivors_total": 0
+    },
+    "D": {
+      "label": "D: Gz GUI RViz On",
+      "gui": "true",
+      "rviz": "true",
+      "trials_ok": 3,
+      "rtf": {
+        "n": 3,
+        "mean": 0.3037,
+        "median": 0.3103,
+        "sd": 0.0223,
+        "min": 0.2789,
+        "max": 0.322
+      },
+      "scan_hz_wall": {
+        "n": 3,
+        "mean": 3.0297,
+        "median": 3.097,
+        "sd": 0.2083,
+        "min": 2.796,
+        "max": 3.196
+      },
+      "max_scan_gap_ms": {
+        "n": 3,
+        "mean": 435.59,
+        "median": 432.82,
+        "sd": 49.5431,
+        "min": 387.49,
+        "max": 486.46
+      },
+      "startup_wall_s": {
+        "n": 3,
+        "mean": 14.539,
+        "median": 14.396,
+        "sd": 0.313,
+        "min": 14.323,
+        "max": 14.898
+      },
+      "shutdown_wall_s": {
+        "n": 3,
+        "mean": 5.0013,
+        "median": 6.762,
+        "sd": 3.0513,
+        "min": 1.478,
+        "max": 6.764
+      },
+      "cpu_sys_avg_pct": {
+        "n": 3,
+        "mean": 77.87,
+        "median": 78.31,
+        "sd": 0.7708,
+        "min": 76.98,
+        "max": 78.32
+      },
+      "cpu_tree_avg_pct": {
+        "n": 3,
+        "mean": 805.1367,
+        "median": 810.03,
+        "sd": 10.2929,
+        "min": 793.31,
+        "max": 812.07
+      },
+      "wsl_mem_peak_mb": {
+        "n": 3,
+        "mean": 4414.7333,
+        "median": 4415.6,
+        "sd": 3.7754,
+        "min": 4410.6,
+        "max": 4418.0
+      },
+      "tree_rss_peak_mb": {
+        "n": 3,
+        "mean": 1874.3333,
+        "median": 1872.9,
+        "sd": 5.1033,
+        "min": 1870.1,
+        "max": 1880.0
+      },
+      "guard_scan_stale_events_total": 0,
+      "controller_missed_warnings_total": 0,
+      "cmd_vel_ownership_all_ok": true,
+      "guard_shutdown_zero_all_ok": true,
+      "shutdown_rc_all_zero": true,
+      "survivors_total": 0
+    }
+  }
+}

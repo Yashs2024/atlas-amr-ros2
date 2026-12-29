@@ -1,6 +1,8 @@
 # Atlas AMR — AI Handoff
 
-**M9.4 measurements complete, acceptance partial.** The M9.3 clean-build checkpoint is `141bbd8`. M9.4 is uncommitted. The ten valid missions are recorded. Episode 07 failed on SCAN_STALE at B. Keep it in the 9/10 result. All 28 reached goals passed independent position and yaw limits. The other two planned goals were canceled and undispatched. [Benchmark report](docs/results/m94_benchmark_report.md)
+**M9.5 (WSL2 A/B/C/D performance trials, `SCAN_STALE` & shutdown root-cause analysis) is DONE (2026-12-29, uncommitted); M9.6 awaits approval.** M9.4 original baseline committed at `c926640` (`9/10` missions, `28/30` planned waypoints, untouched; partial acceptance due to `ep_07` `SCAN_STALE` and shutdown anomalies). M9.3 committed at `141bbd8`; M9.1/M9.2 at `3f550ab`; M8 at `8060bab`.
+
+Key M9.5 finding: even headless Config A (`mean RTF 0.522`) sees wall-time scan gaps up to `441.96 ms` against the `500 ms` steady-clock `scan_timeout_s` (`486.46 ms` in Config D with Gazebo GUI + RViz). `scan_timeout_s` was NOT increased. Recommended launch: Config A (`gui:=false rviz:=false`) for benchmarks/reliability; Config B (`gui:=false rviz:=true`) for interactive demos. [M9.5 report](docs/results/m95_performance_report.md)
 
 All three deliberate faults ran separately. Preserve the original fault CSV and use F2_repeat for observed GT motion and F3_repeat for speed windows. Configured watchdog 500 ms, decision command age 545.075 ms, zero observed 546.82 ms after last request, physical settling 590.35 ms after zero. Internal processing latency is unresolved at callback resolution. Episode 10 required a lifecycle manager kill on shutdown. F2 and F3 planner exits included SIGABRT. Zero remaining processes. [Shutdown audit](docs/results/m94_shutdown.csv)
 

@@ -1,0 +1,13 @@
+config,trial,gui,rviz,domain_id,ok,startup_wall_s,steady_wall_s,steady_sim_s,rtf,scan_hz_wall,scan_count,max_scan_gap_ms,guard_scan_stale_events,controller_missed_warnings,cpu_sys_avg_pct,cpu_tree_avg_pct,wsl_mem_avg_mb,wsl_mem_peak_mb,wsl_mem_peak_pct,tree_rss_avg_mb,tree_rss_peak_mb,cmd_vel_ownership_ok,guard_shutdown_zero_logged,shutdown_rc,shutdown_wall_s,survivors,notes
+A,1,false,false,150,True,13.811,20.008,11.452,0.5724,5.698,114,296.36,0,0,58.38,559.42,3855.4,3861.9,50.69,1016.0,1016.4,True,True,0,0.622,0,"Headless Gazebo, RViz off"
+A,2,false,false,151,True,14.764,20.007,11.005,0.55,5.498,110,302.14,0,0,58.81,569.34,3852.5,3857.7,50.63,1018.0,1018.5,True,True,0,0.73,0,"Headless Gazebo, RViz off"
+A,3,false,false,152,True,11.074,20.007,8.862,0.4429,4.448,89,441.96,0,0,54.77,530.66,3854.0,3858.1,50.64,1019.0,1019.4,True,True,0,0.98,0,"Headless Gazebo, RViz off"
+B,1,false,true,153,True,13.811,20.017,6.345,0.317,3.197,64,478.21,0,0,72.68,730.78,4008.2,4013.8,52.68,1300.5,1301.0,True,True,0,1.335,0,"Headless Gazebo, RViz on"
+B,2,false,true,154,True,12.678,20.023,7.241,0.3616,3.596,72,383.8,0,0,74.39,752.02,4006.5,4012.5,52.66,1300.1,1300.8,True,True,0,5.301,0,"Headless Gazebo, RViz on"
+B,3,false,true,155,True,17.931,20.011,7.483,0.3739,3.698,74,321.44,0,0,75.28,750.17,4035.7,4042.2,53.05,1300.3,1301.0,True,True,0,6.399,0,"Headless Gazebo, RViz on"
+C,1,true,false,156,True,11.984,20.007,8.125,0.4061,4.049,81,388.42,0,0,69.47,695.9,4273.3,4284.2,56.23,1600.1,1600.7,True,True,0,1.023,0,"Gazebo GUI on, RViz off"
+C,2,true,false,157,True,11.692,20.007,8.726,0.4362,4.349,87,288.14,0,0,69.72,698.97,4256.3,4261.9,55.94,1591.4,1591.9,True,True,0,1.079,0,"Gazebo GUI on, RViz off"
+C,3,true,false,158,True,12.241,20.011,8.705,0.435,4.348,87,332.41,0,0,70.07,707.31,4248.8,4253.7,55.83,1583.0,1584.4,True,True,0,1.077,0,"Gazebo GUI on, RViz off"
+D,1,true,true,159,True,14.396,20.024,6.447,0.322,3.196,64,387.49,0,0,78.32,810.03,4408.3,4410.6,57.89,1872.2,1872.9,True,True,0,6.764,0,"Gazebo GUI on, RViz on"
+D,2,true,true,160,True,14.898,20.019,6.211,0.3103,3.097,62,432.82,0,0,78.31,812.07,4415.2,4418.0,57.98,1878.7,1880.0,True,True,0,6.762,0,"Gazebo GUI on, RViz on"
+D,3,true,true,161,True,14.323,20.027,5.585,0.2789,2.796,56,486.46,0,0,76.98,793.31,4411.3,4415.6,57.95,1869.7,1870.1,True,True,0,1.478,0,"Gazebo GUI on, RViz on"

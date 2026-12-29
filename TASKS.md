@@ -1207,6 +1207,33 @@ M9.4 — Benchmark data collected, acceptance PARTIAL (uncommitted)
 - Zero survivors. Graceful shutdown remains open after ep_10 lifecycle SIGKILL and four fault planner SIGABRT exits. [Shutdown evidence](docs/results/m94_shutdown.csv)
 - Rebuild the evidence with `python3 docs/diagnostics/analyze_m94_benchmark.py`. The [README](README.md) includes the bounded, resumable collection commands.
 
+—
+
+M9.5
+
+DONE (2026-12-29, uncommitted; M9.4 baseline committed at `c926640`, not pushed; M9.4 acceptance remains partial as originally recorded).
+
+- **Task 1 — M9.4 baseline preserved:** committed `c926640` (`test(benchmark): record Atlas navigation and fault-response baseline`). Original `9/10` (`90.0%`) dataset untouched.
+- **Task 2 — `ep_07` `SCAN_STALE` investigation (confirmed mechanism, suspected transient WSL2 CPU stall):**
+  - `src/amr_safety/src/guard_logic.cpp:495` checks steady monotonic wall-clock `scan_age_s > 0.50 s` (`scan_timeout_s = 0.50 s`, `20 Hz` guard timer).
+  - In `ep_07`, `velocity_guard` entered `FAULT (SCAN_STALE)` at `1798560472.015`, `controller_server` logged a missed loop `116 ms` later, and the guard recovered `0.99 s` later (`WAITING_FOR_FRESH_CMD -> NORMAL ZERO_CMD`).
+  - M9.5 measured worst wall-time scan gaps even under light alternating motion: `A = 441.96 ms`, `B = 478.21 ms`, `C = 388.42 ms`, `D = 486.46 ms` — leaving only `13.5–58.0 ms` margin under `500 ms`.
+  - **`scan_timeout_s` was NOT increased**; fail-safe stopping preserved.
+- **Task 3 — Shutdown anomalies investigated:**
+  - `ep_10` `lifecycle_manager` `SIGKILL (-9)`: upstream ROS 2 Jazzy `nav2_lifecycle_manager` exceeded the `10.0 s` `SIGTERM` grace window during concurrent shutdown (classified honestly as forced termination, not graceful; `0` survivors).
+  - F2/F3 `planner_server` `SIGABRT (-6)`: upstream ROS 2 Jazzy `nav2_planner` / `class_loader` abort when `SIGINT` interrupts `planner_server` blocked inside `on_activate` waiting for `map->base_link` (uninitialized AMCL). Never occurred in `ep_01`–`ep_10` or any of the `12/12` M9.5 initialized trials.
+- **Tasks 4–6 — Controlled A/B/C/D WSL2 performance trials (`docs/diagnostics/diag_m95_perf_trials.py` → `docs/results/m95_performance_trials.csv`, `m95_performance_summary.json`, `m95_performance_comparison.png`, `m95_performance_report.md`, `m95_stability_report.json`):**
+  - Host: AMD Ryzen 5 5500U (6C/12T), `7619 MiB` WSL2 RAM / `2048 MiB` swap, Ubuntu 24.04.4 LTS (`6.6.87.2-microsoft-standard-WSL2`), WSLg active (`DISPLAY=:0`), `ogre2`.
+  - Workload: 3 trials per config, 20 s steady-state alternating `±0.12 m/s` through `velocity_guard` after `/initialpose` and 7/7 active lifecycle nodes.
+    - **A (Headless, RViz off):** mean RTF **`0.522`** (`SD 0.069`), `5.21 Hz` scan, worst gap `441.96 ms`, tree RSS peak `1018.1 MiB`, whole-WSL peak `3859.2 MiB`, tree CPU `553.1%`, `3/3 rc=0 / 0 surv`.
+    - **B (Headless, RViz on):** mean RTF **`0.351`**, `3.50 Hz` scan, worst gap `478.21 ms`, tree RSS peak `1300.9 MiB`, whole-WSL peak `4022.8 MiB`, tree CPU `744.3%`, `3/3 rc=0 / 0 surv`.
+    - **C (Gz GUI, RViz off):** mean RTF **`0.426`**, `4.25 Hz` scan, worst gap `388.42 ms`, tree RSS peak `1592.3 MiB`, whole-WSL peak `4266.6 MiB`, tree CPU `700.7%`, `3/3 rc=0 / 0 surv`.
+    - **D (Gz GUI, RViz on):** mean RTF **`0.304`**, `3.03 Hz` scan, worst gap `486.46 ms`, tree RSS peak `1874.3 MiB`, whole-WSL peak `4414.7 MiB`, tree CPU `805.1%`, `3/3 rc=0 / 0 surv`.
+  - `0` `SCAN_STALE` events, `0` controller missed-rate warnings, `12/12` exclusive `velocity_guard` `/cmd_vel` ownership, `12/12` shutdown zero logged, `12/12` `rc=0`, `0` survivors.
+- **Tasks 7–8:** No production robot/nav/safety code modified (original M9.4 benchmark preserved untouched; no 10-episode rerun warranted). Recommended config: **Config A** (`mode:=navigation|mission gui:=false rviz:=false`) for reliable autonomy/benchmarks; **Config B** for interactive RViz demos.
+- **Limitations:** Only Config A approaches the `PLAN.md` `0.55` RTF target (`0.522` mean, `2/3` trials `>= 0.55`); B/C/D fall below `0.55` on Ryzen 5 5500U WSL2. Simulation-only without contact sensors.
+- No commits, pushes, or M9.6 work performed.
+
 
 Task ID:
 

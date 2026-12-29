@@ -1,0 +1,35 @@
+{
+  "milestone": "M9.5",
+  "m94_baseline_commit": "c926640",
+  "scan_stale_investigation": {
+    "episode": "ep_07",
+    "status": "confirmed_mechanism_suspected_wsl2_cpu_stall",
+    "configured_scan_timeout_s": 0.5,
+    "clock_domain": "Steady monotonic wall clock (20 Hz guard timer in src/amr_safety/src/guard_logic.cpp:495)",
+    "evidence": [
+      "1798560472.014562: velocity_guard entered FAULT (SCAN_STALE) while navigating station_b at ep_07 RTF=0.501.",
+      "1798560472.130246: controller_server logged \"Control loop missed its desired rate of 10.0000 Hz\" (simultaneous stall).",
+      "1798560473.009168: velocity_guard recovered cleanly (WAITING_FOR_FRESH_CMD -> NORMAL ZERO_CMD) ~0.99 s later.",
+      "M9.5 measured max wall-time scan gaps even without heavy navigation load: A=441.96 ms, B=478.21 ms, C=388.42 ms, D=486.46 ms (only 13.5-58.0 ms below the 500.0 ms wall-time watchdog)."
+    ],
+    "threshold_changed": false,
+    "rationale": "scan_timeout_s kept at 0.50 s per fail-safe policy; never weaken safety watchdogs to mask WSL2 scheduling stalls."
+  },
+  "shutdown_investigations": {
+    "ep_10_lifecycle_manager_sigkill": {
+      "origin": "Upstream ROS 2 Jazzy nav2_lifecycle_manager",
+      "classification": "forced_termination_not_graceful",
+      "evidence": "process[lifecycle_manager-13] failed to terminate 10.0 s after SIGTERM and escalated to SIGKILL (-9); 0 survivors remained.",
+      "m95_retest": "12/12 M9.5 trials exited rc=0 with 0 survivors and guard shutdown zero logged."
+    },
+    "fault_planner_server_sigabrt": {
+      "origin": "Upstream ROS 2 Jazzy nav2_planner / class_loader",
+      "classification": "upstream_mid_activation_abort",
+      "evidence": "In F2/F3/F2_145/F3_144 (no /initialpose), SIGINT arrived while planner_server was blocked inside on_activate waiting for map->base_link; global_costmap failed transition 3, class_loader warned about live heap objects, and std::terminate() raised SIGABRT (-6).",
+      "note": "Never occurred in ep_01..ep_10 or any of the 12 M9.5 initialized trials."
+    }
+  },
+  "m94_original_results_preserved": true,
+  "production_code_modified": false,
+  "recommendation": "Use Config A (mode:=navigation|mission gui:=false rviz:=false) for headless benchmarks and reliable autonomy; use Config B (gui:=false rviz:=true) for interactive demos when needed (expect ~0.35 RTF and higher SCAN_STALE risk on Ryzen 5 5500U WSL2)."
+}

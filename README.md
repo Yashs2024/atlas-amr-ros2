@@ -203,7 +203,7 @@ python3 docs/diagnostics/analyze_m94_benchmark.py
 | M6 | Nav2 single-goal navigation and replanning | Complete |
 | M7 | C++ velocity guard | Complete |
 | M8 | Python waypoint mission manager | Complete (`M8.1`–`M8.6`, `M8.G`) |
-| M9 | Integrated bringup and reproducibility | M9.1–M9.3 committed through `141bbd8`. M9.4 measured with open shutdown issues. |
+| M9 | Integrated bringup and reproducibility | M9.1–M9.4 committed (`3f550ab`, `141bbd8`, `c926640`); M9.5 complete (uncommitted); M9.6–M9.G pending |
 
 ## M8 waypoint mission manager (DONE — M8.1–M8.6, M8.G)
 
