@@ -1,6 +1,8 @@
 # Atlas AMR — AI Handoff
 
-**M9.7 (demo guide, portfolio, 32-Q&A interview guide & asset manifest) is PARTIAL (2026-12-29, uncommitted; awaiting manual video/3 screenshots & Mermaid visual render check).** M9.6 committed at `d8110de`; M9.5 at `423ff76`; M9.4 original baseline at `c926640` (`9/10` missions, partial acceptance preserved); M9.3 at `141bbd8`; M9.1/M9.2 at `3f550ab`; M8 at `8060bab`.
+**M9.G Final Release Audit is complete — verdict: `CONDITIONAL` (2026-12-29, uncommitted; no push, no `v1.0.0` tag).** M9.7 committed at `045fbde`; M9.6 at `d8110de`; M9.5 at `423ff76`; M9.4 original baseline at `c926640`; M9.3 at `141bbd8`; M9.1/M9.2 at `3f550ab`; M8 at `8060bab`.
+
+Final audit: [docs/FINAL_RELEASE_AUDIT.md](docs/FINAL_RELEASE_AUDIT.md) · Draft notes: [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md). All software/build/test/runtime gates pass (`121` tests: `116` passed, `5` upstream skips; `m9g_final` `3/3 SUCCEEDED`, `RTF 0.58`, `0` survivors; `M9.G` `3.27 s` build was incremental — `M9.3` `27.468 s` remains the clean-build baseline). Retained open items: M9.4 `ep_07` `SCAN_STALE`, `ep_10` `SIGKILL`, F2/F3 `planner_server` `SIGABRT`, M9.5 headless mean RTF `0.522 < 0.55`, simulation-only & `velocity_guard` `SIGKILL` crash limitation (DiffDrive retains last command, `0.09120 m` drift in `0.6 s`), and pending manual video/3 screenshots/Mermaid visual check.
 
 Key M9.5 finding: even headless Config A (`mean RTF 0.522`) sees wall-time scan gaps up to `441.96 ms` against the `500 ms` steady-clock `scan_timeout_s` (`486.46 ms` in Config D with Gazebo GUI + RViz). `scan_timeout_s` was NOT increased. Recommended launch: Config A (`gui:=false rviz:=false`) for benchmarks/reliability; Config B (`gui:=false rviz:=true`) for interactive demos. [M9.5 report](docs/results/m95_performance_report.md)
 

@@ -1263,6 +1263,22 @@ PARTIAL (2026-12-29, uncommitted; M9.6 committed at `d8110de`, not pushed; manua
 - **Pending manual items (why M9.7 is PARTIAL):** `m97_description_rviz.png`, `m97_gazebo_warehouse.png`, `m97_nav2_planning.png`, 3-minute demo video recording, and visual Mermaid rendering check.
 - No source code changes, commits, pushes, tags, or M9.G work performed.
 
+—
+
+M9.G
+
+CONDITIONAL (2026-12-29, uncommitted; M9.7 committed at `045fbde`, not pushed, no release tag).
+
+- **Checkpoint M9.7 committed:** `045fbde` (`docs: prepare Atlas portfolio and demonstration guides`, `6` files, `+323 / -2`).
+- **Repository audit:** `304` tracked files, `0` build/temp artifacts, `0` secrets, `0` hardcoded `/home/yash` paths in `src/`, all `6` packages `Apache-2.0`, `0` broken links across `README.md` and `docs/*.md`, `9` Mermaid blocks structurally valid (live rendering pending manual check).
+- **Final regression (`ROS_DOMAIN_ID=105`):** `rosdep check` satisfied; **incremental** `colcon build --symlink-install --parallel-workers 2` → `6/6` in `3.27 s` (reused existing `build/`/`install/`; `M9.3` `27.468 s` remains the verified fresh clean-build baseline); `colcon test` → **`121 tests, 116 passed, 0 errors, 0 failures, 5 skipped`** (upstream Jazzy `ament_cppcheck` 2.13.0).
+- **Final runtime check (`docs/results/m9g_regression_mission.json`, `ROS_DOMAIN_ID=107`):**
+  - Concurrent cold-start check proved `/cmd_vel_requested` ownership gate (`0` goals dispatched, `rc=0`, `0` survivors).
+  - Sequential nominal `m9g_final`: **`COMPLETED`** (`3/3 SUCCEEDED`, `retries=0`, `overlap=0`, `69.492 s` sim / `119.903 s` wall, **`RTF = 0.58`**, `min_scan=0.3769 m`, GT errors `0.1454/0.0553`, `0.1192/0.2006`, `0.1706/0.1255`, `cmd_vel_ownership_ok=true`, final cmd/GT `0.0`, `shutdown_rc=0`, `0` survivors).
+- **Created:** `docs/FINAL_RELEASE_AUDIT.md`, `docs/RELEASE_NOTES.md`, `docs/results/m9g_regression_mission.json`.
+- **Retained open items (`CONDITIONAL` recommendation):** M9.4 `ep_07` `SCAN_STALE`, `ep_10` forced `lifecycle_manager` `SIGKILL`, F2/F3 `planner_server` `SIGABRT`, mean headless RTF `0.522` (`< 0.55`), `5` `ament_cppcheck` skips, simulation-only limits, and pending manual screenshots/demo video/Mermaid visual render check.
+- No production source changes, push, or `v1.0.0` tag performed.
+
 
 Task ID:
 
